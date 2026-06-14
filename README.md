@@ -2,7 +2,6 @@
 
 Personal site used for information about myself and blog.
 
-
 ## Development
 
 With dependencies installed, you can utilize the following npm scripts to manage your project's development lifecycle:
@@ -12,14 +11,12 @@ With dependencies installed, you can utilize the following npm scripts to manage
 
 For detailed help with Astro CLI commands, visit [Astro's documentation](https://docs.astro.build/en/reference/cli-reference/).
 
-
 ## Thanks
 
 Based the site on: [gblog-template](https://github.com/godruoyi/gblog/tree/gblog-template) and [ScrewFast](https://github.com/mearashadowfax/ScrewFast)
 
 Using Icons from [Icons8](https://icons8.com/)
 
-
 ## License
 
-This project is released under the MIT License. Please read the [LICENSE](https://gitea.alexlebens.dev/alexlebens/site-profile/src/LICENSE.md) file for more details.
+This project is released under the MIT License. Please read the [LICENSE](https://gitea.alexlebens.dev/alexlebens/blog/src/LICENSE.md) file for more details.

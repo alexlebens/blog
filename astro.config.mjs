@@ -2,6 +2,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
+import mdx from "@astrojs/mdx";
 
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
@@ -13,12 +14,7 @@ export default defineConfig({
   site: getSiteURL(),
 
   image: {
-    dangerouslyProcessSVG: true,
-    remotePatterns: [
-      { protocol: 'https', hostname: '*.alexlebens.net' },
-      { protocol: 'https', hostname: '*.jsdelivr.net' },
-      { protocol: 'https', hostname: '*.icons8.com' },
-    ],
+    dangerouslyProcessSVG: false,
     service: {
       entrypoint: 'astro/assets/services/sharp',
     }
@@ -28,6 +24,7 @@ export default defineConfig({
 
   integrations: [
     sitemap(),
+    mdx(),
     icon({
       include: {
         mdi: ['*'],
@@ -52,14 +49,14 @@ export default defineConfig({
           minifyJS: true,
         },
       },
-      Image: false,
+      Image: true,
       SVG: true,
     }),
   ],
 
   fonts: [{
     provider: fontProviders.fontsource(),
-    name: "Rubik",
+    name: "Inter",
     cssVariable: "--font-base",
   }],
 

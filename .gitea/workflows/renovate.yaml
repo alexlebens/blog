@@ -2,24 +2,28 @@ name: renovate
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: "0 */6 * * *"
+
+  push:
+    branches:
+      - main
 
   workflow_dispatch:
 
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    container: ghcr.io/renovatebot/renovate:43
+    container: ghcr.io/renovatebot/renovate:43@sha256:459b7e28aa54fa2fa7db83df6a2d6ad26de416a054ee554e7833203adf3d9a47
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.0.3
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
 
       - name: Renovate
         run: renovate
         env:
           RENOVATE_PLATFORM: gitea
           RENOVATE_ENDPOINT: ${{ vars.INSTANCE_URL }}
-          RENOVATE_REPOSITORIES: alexlebens/site-profile
+          RENOVATE_REPOSITORIES: alexlebens/blog
           RENOVATE_GIT_AUTHOR: Renovate Bot <renovate-bot@alexlebens.net>
           RENOVATE_REDIS_URL: ${{ vars.RENOVATE_REDIS_URL }}
           LOG_LEVEL: debug

@@ -1,22 +1,13 @@
 {
-  "name": "site-profile",
+  "name": "blog",
   "type": "module",
   "version": "3.22.3",
   "homepage": "https://www.alexlebens.dev",
-  "bugs": {
-    "url": "https://gitea.alexlebens.dev/alexlebens/site-profile/issues",
-    "email": "alexander.lebens@gmail.com"
-  },
   "repository": {
     "type": "git",
-    "url": "https://gitea.alexlebens.dev/alexlebens/site-profile"
+    "url": "https://gitea.alexlebens.dev/alexlebens/blog"
   },
   "license": "MIT",
-  "author": {
-    "name": "Alex Lebens",
-    "email": "alexander.lebens@gmail.com",
-    "url": "https://www.alexlebens.dev"
-  },
   "scripts": {
     "dev": "astro dev",
     "full-dev": "rm -rf dist node_modules .astro && bun install && astro build && astro dev",

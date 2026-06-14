@@ -1,41 +1,24 @@
 {
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:recommended",
-        "mergeConfidence:all-badges",
-        ":rebaseStalePrs"
-    ],
-    "timezone": "America/Chicago",
-    "labels": [],
-    "prHourlyLimit": 0,
-    "prConcurrentLimit": 0,
-    "rangeStrategy": "pin",
-    "packageRules": [
-        {
-            "description": "Label dependency",
-            "matchDatasources": [
-                "npm"
-            ],
-            "addLabels": [
-                "dependency"
-            ],
-            "automerge": false,
-            "minimumReleaseAge": "1 days"
-        },
-        {
-            "description": "Automerge dependency patch",
-            "matchDatasources": [
-                "npm"
-            ],
-            "matchUpdateTypes": [
-                "patch"
-            ],
-            "addLabels": [
-                "dependency",
-                "automerge"
-            ],
-            "automerge": true,
-            "minimumReleaseAge": "1 days"
-        }
-    ]
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "mergeConfidence:all-badges", ":rebaseStalePrs"],
+  "timezone": "America/Chicago",
+  "labels": [],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "pinDigests": true,
+  "baseBranchPatterns": ["main"],
+  "packageRules": [
+    {
+      "description": "Label dependency",
+      "matchPackageNames": ["*"],
+      "addLabels": ["{{{datasource}}}"]
+    },
+    {
+      "description": "Automerge dependency patch and minor",
+      "matchUpdateTypes": ["patch", "minor"],
+      "addLabels": ["{{{datasource}}}", "automerge"],
+      "automerge": true,
+      "minimumReleaseAge": "7 days"
+    }
+  ]
 }
