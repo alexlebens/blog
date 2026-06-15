@@ -8,14 +8,14 @@
     "paths": {
       "@/*": ["./src/*"],
       "@src/*": ["./src/*"],
-      "@lib/*": ["./src/lib/*"],
       "@components/*": ["./src/components/*"],
       "@content/*": ["./src/content/*"],
+      "@images/*": ["./src/assets/images/*"],
       "@layouts/*": ["./src/layouts/*"],
-      "@styles/*": ["./src/styles/*"],
       "@pages/*": ["./src/pages/*"],
-      "@support/*": ["./src/scripts/*"],
-      "@images/*": ["./src/images/*"]
+      "@scripts/*": ["./src/scripts/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@types/*": ["./src/types/*"] 
     }
   }
 }
