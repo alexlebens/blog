@@ -1,16 +1,14 @@
 ---
 import { Image } from 'astro:assets';
-import { readSingleton } from '@directus/sdk';
 
-import logo from '@images/brand_logo.png';
-import directus from '@lib/directus';
+import { Global } from '@src/config';
 
-const global = await directus.request(readSingleton('site_global'));
+import logo from '@images/favicon.png';
 ---
 
-<Image 
+<Image
   src={logo}
-  alt={global.name}
+  alt={Global.name}
   draggable="false"
   loading="eager"
   inferSize={true}
