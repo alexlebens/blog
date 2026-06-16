@@ -1,86 +1,85 @@
 ---
 import { Image } from 'astro:assets';
-
-import type { Post } from '@lib/directusTypes';
+import type { CollectionEntry } from 'astro:content';
 
 import ReadMoreButton from '@components/buttons/ReadMoreButton.astro';
 import PostMetadataSnippet from '@/components/snippets/PostMetadataSnippet.astro';
-import { getDirectusImageURL } from '@/scripts/url';
 
 interface Props {
-  post: Post;
+  post: CollectionEntry<'blog'>;
 }
 
 const { post } = Astro.props;
 ---
 
-<div class="smooth-reveal flex flex-col px-4 py-10 mx-auto w-full">
+<div class="smooth-reveal mx-auto flex w-full flex-col px-4 py-10">
   <a
-    class="md:card-base-hidden group flex flex-col-reverse md:grid md:items-center md:grid-cols-2 lg:grid lg:grid-cols-2 md:gap-8 xl:gap-16 w-full md:px-8 md:py-8"
-    href={`/blog/${post.slug}`}
+    class="md:card-base-hidden group flex w-full flex-col-reverse md:grid md:grid-cols-2 md:items-center md:gap-8 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
+    href={`/blog/${post.id}`}
     data-astro-prefetch
   >
-    <div class="card-base-hidden-md flex flex-col p-6 gap-4">
+    <div class="card-base-hidden-md flex flex-col gap-4 p-6">
       <h2 class="card-text-header">
-        {post.title}
+        {post.data.title}
       </h2>
-      <p class="card-text-title font-light text-pretty sm:text-lg max-w-prose">
-        {post.description}
+      <p class="card-text-title max-w-prose font-light text-pretty sm:text-lg">
+        {post.data.description}
       </p>
-      <div class="flex md:flex-col-reverse lg:flex-row items-center md:items-start lg:items-center justify-between w-full md:gap-4">
-        <div class="hidden md:block shrink-0 mt-4">
-          <ReadMoreButton/>
+      <div
+        class="flex w-full items-center justify-between md:flex-col-reverse md:items-start md:gap-4 lg:flex-row lg:items-center"
+      >
+        <div class="mt-4 hidden shrink-0 md:block">
+          <ReadMoreButton />
         </div>
         <div class="mt-2 lg:mt-4">
-          <PostMetadataSnippet
-            post={post}
-            enableCategoryLink={false}
-          />
+          <PostMetadataSnippet post={post} enableCategoryLink={false} />
         </div>
       </div>
     </div>
-    {!post.image_second ? (
-    <div class="h-full">
-      <Image
-        class="rounded-2xl rounded-b-none md:rounded-2xl md:shadow-2xl w-full h-full sm:max-h-80 md:max-h-90 object-cover"
-        src={getDirectusImageURL(post.image)}
-        alt={post.image_alt}
-        draggable="false"
-        loading="lazy"
-        inferSize={true}
-      />
-    </div>
-    ) : (
-    <div class="h-full">
-      <div class="md:hidden">
-        <Image
-          class="rounded-2xl rounded-b-none shadow-2xl w-full h-full sm:max-h-80 object-cover"
-          src={getDirectusImageURL(post.image)}
-          alt={post.image_alt}
-          draggable="false"
-          loading="lazy"
-          inferSize={true}
-        />
-      </div>
-      <div class="hidden md:flex md:items-start">
-        <Image
-          class="rounded-xl z-10 shadow-2xl w-3/5 h-full object-cover"
-          src={getDirectusImageURL(post.image)}
-          alt={post.image_alt}
-          draggable="false"
-          loading="lazy"
-          inferSize={true}
-        />
-        <Image
-          class="rounded-xl shadow-2xl w-3/5 h-full -ml-16 mt-12 object-cover"
-          src={getDirectusImageURL(post.image_second)}
-          alt={post.image_second_alt}
-          draggable="false"
-          loading="lazy"
-          inferSize={true}
-        />
-      </div>
-    </div>
-    )}
+    {
+      !post.data.imageSecond ? (
+        <div class="h-full">
+          <Image
+            class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+            src={post.data.image!}
+            alt={post.data.imageAlt || post.data.title}
+            draggable="false"
+            loading="lazy"
+            inferSize={!post.data.image}
+          />
+        </div>
+      ) : (
+        <div class="h-full">
+          <div class="md:hidden">
+            <Image
+              class="h-full w-full rounded-2xl rounded-b-none object-cover shadow-2xl sm:max-h-80"
+              src={post.data.image!}
+              alt={post.data.imageAlt || post.data.title}
+              draggable="false"
+              loading="lazy"
+              inferSize={!post.data.image}
+            />
+          </div>
+          <div class="hidden md:flex md:items-start">
+            <Image
+              class="z-10 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+              src={post.data.image!}
+              alt={post.data.imageAlt || post.data.title}
+              draggable="false"
+              loading="lazy"
+              inferSize={!post.data.image}
+            />
+            <Image
+              class="mt-12 -ml-16 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+              src={post.data.imageSecond!}
+              alt={post.data.imageSecondAlt || post.data.title}
+              draggable="false"
+              loading="lazy"
+              inferSize={!post.data.imageSecond}
+            />
+          </div>
+        </div>
+      )
+    }
   </a>
 </div>

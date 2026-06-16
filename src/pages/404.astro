@@ -1,71 +1,47 @@
 ---
-import { readSingleton } from '@directus/sdk';
-
 import GoBackButton from '@/components/buttons/GoBackButton.astro';
 import GoHomeButton from '@/components/buttons/GoHomeButton.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import directus from '@lib/directus';
 
-const global = await directus.request(readSingleton('site_global'));
+import { Global, getSEO } from '@src/config';
 ---
 
-<BaseLayout
-  title="Page Not Found"
-  description="Page Not Found"
-  structuredData={{
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    inLanguage: 'en-US',
-    '@id': Astro.url.href,
-    url: Astro.url.href,
-    name: `Page Not Found | ${global.name}`,
-    description: 'Page Not Found',
-    isPartOf: {
-      '@type': 'WebSite',
-      url: global.site_url,
-      name: global.name,
-      description: global.about,
-    },
-  }}
->
-
-  <section class="grid place-content-center mt-20">
-    <div class="max-w-7xl px-4 lg:px-6 py-8 lg:py-16 mx-auto">
-      <div class="text-center max-w-screen-sm mx-auto">
+<BaseLayout {...getSEO('404', 'Page Not Found', Astro.url)}>
+  <section class="mt-20 grid place-content-center">
+    <div class="mx-auto max-w-7xl px-4 py-8 lg:px-6 lg:py-16">
+      <div class="mx-auto max-w-screen-sm text-center">
         <div class="glitch-wrapper smooth-reveal">
           <h1
-            class="glitch text-header text-9xl font-bold leading-none sm:text-[12rem]"
+            class="glitch text-header text-9xl leading-none font-bold sm:text-[12rem]"
             data-text="404"
           >
             Not Found
           </h1>
         </div>
-        <h1 class="smooth-reveal text-yellow-500 dark:text-yellow-400 text-4xl md:text-5xl font-bold leading-tight tracking-tight text-balance mt-30">
+        <h1
+          class="smooth-reveal mt-30 text-4xl leading-tight font-bold tracking-tight text-balance text-yellow-500 md:text-5xl dark:text-yellow-400"
+        >
           Page Not Found:
         </h1>
         <h1 class="smooth-reveal card-text-header mt-8 mb-30">
           {Astro.url.pathname.replace('/', '')}
         </h1>
-        <div class="smooth-reveal card-base max-w-md p-6 mx-auto mt-16">
-          <h3 class="card-text-title text-sm tracking-wider uppercase">
-            Did you know?
-          </h3>
-          <p
-            id="fun-fact"
-            class="text-secondary text-sm mt-4 mb-2"
-          >
+        <div class="smooth-reveal card-base mx-auto mt-16 max-w-md p-6">
+          <h3 class="card-text-title text-sm tracking-wider uppercase">Did you know?</h3>
+          <p id="fun-fact" class="text-secondary mt-4 mb-2 text-sm">
             The 404 error code originated when CERN's web server displayed room 404 (their server
             room) as the error message when a file wasn't found.
           </p>
         </div>
-        <div class="smooth-reveal flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-          <GoBackButton/>
-          <GoHomeButton url={global.site_url} />
+        <div
+          class="smooth-reveal mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+        >
+          <GoBackButton />
+          <GoHomeButton url={Global.siteUrl} />
         </div>
       </div>
     </div>
   </section>
-
 </BaseLayout>
 
 <script>

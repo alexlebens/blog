@@ -12,11 +12,11 @@ const { dayName, label, icon, temp } = Astro.props;
 <div class="smooth-reveal-2 group flex flex-col">
   <div class="card-base w-32 sm:w-40">
     <div class="p-5 text-center">
-      <span class="card-text-description block font-bold text-xs uppercase tracking-widest">
+      <span class="card-text-description block text-xs font-bold tracking-widest uppercase">
         {dayName}
       </span>
-      <div class="flex justify-center my-2">
-        <img 
+      <div class="my-2 flex justify-center">
+        <img
           src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
           alt={label}
           class="card-hover-icon-scale h-12 w-12"

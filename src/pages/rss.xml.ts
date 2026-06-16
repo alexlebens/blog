@@ -1,36 +1,34 @@
 // From https://github.com/delucis/astro-blog-full-text-rss
 
-import rss, { type RSSFeedItem } from '@astrojs/rss';
+import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
+import rss, { type RSSFeedItem } from '@astrojs/rss';
+
 import { transform, walk } from 'ultrahtml';
 import sanitize from 'ultrahtml/transformers/sanitize';
 import MarkdownIt from 'markdown-it';
 
-import { readItems, readSingleton } from '@directus/sdk';
+import { Global } from '@src/config';
+import aboutData from '@content/data/about.json';
 
-import directus from '@lib/directus';
-
-const global = await directus.request(readSingleton('site_global'));
+const description = aboutData.me.body || '';
 
 export async function GET(context: APIContext) {
-  let baseUrl = context.site?.href || global.site_url;
+  let baseUrl = context.site?.href || Global.siteUrl;
   const parser = new MarkdownIt();
 
   if (baseUrl.at(-1) === '/') {
     baseUrl = baseUrl.slice(0, -1);
   }
 
-  const posts = await directus.request(
-    readItems('posts', {
-      filter: { published: { _eq: true } },
-      fields: ['*'],
-      sort: ['-published_date'],
-    })
-  );
+  const posts = await getCollection('blog', ({ data }) => {
+    return data.published !== false;
+  });
+  posts.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
 
   const feedItems: RSSFeedItem[] = [];
   for (const post of posts) {
-    const content = await transform(parser.render(post.content), [
+    const content = await transform(parser.render(post.body || ''), [
       async (node) => {
         await walk(node, (node) => {
           if (node.name === 'a' && node.attributes.href?.startsWith('/')) {
@@ -44,12 +42,18 @@ export async function GET(context: APIContext) {
       },
       sanitize({ dropElements: ['script', 'style'] }),
     ]);
-    feedItems.push({ ...post, link: `/blog/${post.slug}/`, content });
+    feedItems.push({ 
+      title: post.data.title,
+      description: post.data.description,
+      pubDate: post.data.publishedDate,
+      link: `/blog/${post.id}/`, 
+      content 
+    });
   }
 
   return rss({
-    title: global.name,
-    description: global.about,
+    title: Global.name,
+    description: description,
     site: baseUrl,
     items: feedItems,
   });

@@ -1,20 +1,20 @@
 ---
-import type { Post } from '@lib/directusTypes';
+import type { CollectionEntry } from 'astro:content';
 
 import LargeBlogLeftCard from '@components/cards/LargeBlogLeftCard.astro';
 import LargeBlogRightCard from '@components/cards/LargeBlogRightCard.astro';
 
 interface Props {
-  posts: Post[];
+  posts: CollectionEntry<'blog'>[];
 }
 
 const { posts } = Astro.props;
 ---
 
 <section class="smooth-reveal-cards flex flex-col gap-4 md:mb-20">
-  {posts.map((post, index) => index % 2 === 0 ? (
-  <LargeBlogLeftCard post={post}/>
-  ) : (
-  <LargeBlogRightCard post={post}/>
-  ))}
+  {
+    posts.map((post, index) =>
+      index % 2 === 0 ? <LargeBlogLeftCard post={post} /> : <LargeBlogRightCard post={post} />
+    )
+  }
 </section>

@@ -1,5 +1,5 @@
 ---
-import Logo from "@components/images/Logo.astro"
+import Logo from '@components/images/Logo.astro';
 
 type SocialPlatform = {
   name: string;
@@ -37,23 +37,25 @@ const socialPlatforms: SocialPlatform[] = [
 ---
 
 <div class="inline-flex items-center gap-x-2">
-  {socialPlatforms.map((platform) => (
-  <a
-    class="button-base-hidden group inline-flex rounded-lg gap-x-2"
-    href={platform.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    title={`Share on ${platform.name}`}
-  >
-    <div class="button-text-title-hidden flex relative items-center text-center">
-      <Logo
-        srcLight={platform.iconLight}
-        srcDark={platform.iconDark}
-        alt={platform.name}
-        width="24"
-        height="24"
-      />
-    </div>
-  </a>
-  ))}
+  {
+    socialPlatforms.map((platform) => (
+      <a
+        class="button-base-hidden group inline-flex gap-x-2 rounded-lg"
+        href={platform.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={`Share on ${platform.name}`}
+      >
+        <div class="button-text-title-hidden relative flex items-center text-center">
+          <Logo
+            srcLight={platform.iconLight}
+            srcDark={platform.iconDark}
+            alt={platform.name}
+            width="24"
+            height="24"
+          />
+        </div>
+      </a>
+    ))
+  }
 </div>

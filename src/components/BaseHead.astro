@@ -1,13 +1,11 @@
 ---
 import { getImage } from 'astro:assets';
-import { readSingleton } from '@directus/sdk';
 
-import directus from '@lib/directus';
-import { SEO } from '@/config';
+import { Global, getSEO } from '@/config';
 
-import brandSrc from '@images/brand_logo.png';
-import faviconSvgSrc from '@images/favicon_icon.svg';
-import faviconSrc from '@images/favicon_icon.png';
+import brandSrc from '@assets/images/favicon.png';
+import faviconSvgSrc from '@assets/images/favicon.svg';
+import faviconSrc from '@assets/images/favicon.png';
 
 interface Props {
   title: string;
@@ -26,10 +24,8 @@ let {
   ogImage,
   ogTitle = title,
   ogDescription = description,
-  structuredData = SEO.structuredData,
+  structuredData = getSEO(title, description, Astro.url).structuredData,
 } = Astro.props;
-
-const global = await directus.request(readSingleton('site_global'));
 
 let card = 'summary_large_image';
 if (!ogImage) {
@@ -48,43 +44,133 @@ if (!socialImage.startsWith('http')) {
 ---
 
 <!-- Inject structured data https://developers.google.com/search/docs/advanced/structured-data/intro-structured-data -->{
-  structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  structuredData && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
+  )
 }
 
 <!-- Global Metadata -->
-<meta name="title" content={title} />
-<meta name="description" content={description} />
+<meta
+  name="title"
+  content={title}
+/>
+<meta
+  name="description"
+  content={description}
+/>
 <meta charset="utf-8" />
-<meta name="web_author" content={global.name} />
+<meta
+  name="web_author"
+  content={Global.name}
+/>
 <meta
   name="viewport"
   content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0"
 />
-<meta name="generator" content={Astro.generator} />
-<meta http-equiv="X-UA-Compatible" content="ie=edge" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#facc15" />
-<meta name="robots" content="index, follow" />
+<meta
+  name="generator"
+  content={Astro.generator}
+/>
+<meta
+  http-equiv="X-UA-Compatible"
+  content="ie=edge"
+/>
+<meta
+  name="mobile-web-app-capable"
+  content="yes"
+/>
+<meta
+  name="theme-color"
+  content="#facc15"
+/>
+<meta
+  name="robots"
+  content="index, follow"
+/>
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={ogTitle} />
-<meta property="og:site_name" content={global.name} />
-<meta property="og:description" content={ogDescription} />
-<meta property="og:image" content={socialImage} />
-<meta content="1200" property="og:image:width" />
-<meta content="600" property="og:image:height" />
-<meta content="image/png" property="og:image:type" />
+<meta
+  property="og:type"
+  content="website"
+/>
+<meta
+  property="og:locale"
+  content="en_US"
+/>
+<meta
+  property="og:url"
+  content={Astro.url}
+/>
+<meta
+  property="og:title"
+  content={ogTitle}
+/>
+<meta
+  property="og:site_name"
+  content={Global.name}
+/>
+<meta
+  property="og:description"
+  content={ogDescription}
+/>
+<meta
+  property="og:image"
+  content={socialImage}
+/>
+<meta
+  content="1200"
+  property="og:image:width"
+/>
+<meta
+  content="600"
+  property="og:image:height"
+/>
+<meta
+  content="image/png"
+  property="og:image:type"
+/>
 
 <!-- Links -->
-<link href={canonicalURL} rel="canonical" />
-<link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={title} href="/rss.xml" />
+<link
+  href={canonicalURL}
+  rel="canonical"
+/>
+<link
+  rel="sitemap"
+  href="/sitemap-index.xml"
+/>
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={title}
+  href="/rss.xml"
+/>
 <!--<link href="/manifest.json" rel="manifest" />-->
-<link href="/favicon.ico" rel="icon" sizes="any" type="image/x-icon" />
-<link href={faviconSvg.src} rel="icon" type="image/svg+xml" sizes="any" />
-<link href={appleTouchIcon.src} rel="apple-touch-icon" />
-<link href={appleTouchIcon.src} rel="shortcut icon" />
-<link rel="preconnect" href="https://461ZQ3AX3S-dsn.algolia.net" crossorigin />
+<link
+  href="/favicon.ico"
+  rel="icon"
+  sizes="any"
+  type="image/x-icon"
+/>
+<link
+  href={faviconSvg.src}
+  rel="icon"
+  type="image/svg+xml"
+  sizes="any"
+/>
+<link
+  href={appleTouchIcon.src}
+  rel="apple-touch-icon"
+/>
+<link
+  href={appleTouchIcon.src}
+  rel="shortcut icon"
+/>
+<link
+  rel="preconnect"
+  href="https://461ZQ3AX3S-dsn.algolia.net"
+  crossorigin
+/>

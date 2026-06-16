@@ -1,54 +1,32 @@
 ---
-import { readItems, readSingleton } from '@directus/sdk';
+import { getCollection } from 'astro:content';
 
+import BaseLayout from '@layouts/BaseLayout.astro';
 import HeaderSection from '@components/sections/HeaderSection.astro';
 import BlogCard from '@components/cards/BlogCard.astro';
-import BaseLayout from '@layouts/BaseLayout.astro';
-import directus from '@lib/directus';
 
-const global = await directus.request(readSingleton('site_global'));
-const posts = await directus.request(
-  readItems('posts', {
-    filter: { published: { _eq: true } },
-    fields: ['*', { category: ['*'] }],
-    sort: ['-published_date'],
-  })
-);
+import { getSEO } from '@src/config';
+import aboutData from '@content/data/about.json';
+
+const entry = { data: { title: aboutData.all.title }, body: aboutData.all.body };
+const posts = await getCollection('blog', ({ data }) => {
+  return data.published !== false;
+});
+posts.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
 ---
 
-<BaseLayout
-  title="All Posts"
-  description="Browse all articles from every category."
-  structuredData={{
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    inLanguage: 'en-US',
-    '@id': Astro.url.href,
-    url: Astro.url.href,
-    name: `All Posts | ${global.name}`,
-    description: "Browse all articles from every category.",
-    isPartOf: {
-      url: `${global.site_url}`,
-      name: global.name,
-      description: global.about,
-    },
-  }}
->
-
+<BaseLayout {...getSEO(entry?.data.title || 'All Posts', entry?.body || '', Astro.url)}>
   <HeaderSection
-    title="All Posts"
-    subTitle="Browse all posts from every category."
+    title={entry?.data.title || 'All Posts'}
+    subTitle={entry?.body || ''}
     btnExists
     btnTitle="To Categories"
     btnURL="/categories"
   />
 
-  <section class="max-w-340 2xl:max-w-full mb-10 px-4 sm:px-6 lg:px-8 py-8 mx-auto mt-10">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {posts.map((b) => 
-      <BlogCard post={b} />
-      )}
+  <section class="mx-auto mt-10 mb-10 max-w-340 px-4 py-8 sm:px-6 lg:px-8 2xl:max-w-full">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((b) => <BlogCard post={b} />)}
     </div>
   </section>
-
 </BaseLayout>

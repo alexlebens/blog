@@ -1,13 +1,9 @@
 ---
 import { Image } from 'astro:assets';
-import { readItems } from '@directus/sdk';
-
-import type { HeaderImage } from '@lib/directusTypes';
+import type { ImageMetadata } from 'astro';
 
 import GoLinkPrimaryButton from '@components/buttons/GoLinkPrimaryButton.astro';
 import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.astro';
-import directus from '@lib/directus';
-import { getDirectusImageURL } from '@/scripts/url';
 
 interface Props {
   title: string;
@@ -20,55 +16,62 @@ interface Props {
 
 const { title, subTitle, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL } = Astro.props;
 
-const imagesData = ((await directus.request(
-  readItems('header_images', {
-    fields: ['*'],
-  })
-)) as unknown) as HeaderImage[];
-
-const images = await Promise.all(imagesData.map(async (img) => ({
-  ...img,
-  src: await getDirectusImageURL(img.image)
-})));
+const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
+const images = Object.entries(imageModules).map(([path, mod]) => ({
+  src: mod.default,
+  imageAlt: path.split('/').pop()?.split('.')[0] || "Header Image",
+}));
 ---
 
-<section class="grid md:grid-cols-2 md:items-center gap-4 md:gap-8 max-w-340 2xl:max-w-full px-4 py-14 sm:px-6 lg:px-8">
+<section class="grid max-w-340 gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">
   <div class="md:ml-12">
     <h1 class="smooth-reveal card-text-header block lg:text-7xl">
       <Fragment set:html={title} />
     </h1>
-    {subTitle && (
-    <p class="smooth-reveal card-text-header-description lg:w-4/5 mt-6">
-      {subTitle}
-    </p>
-    )}
-    <div class="smooth-reveal grid sm:inline-flex mt-7 w-full gap-3">
-      {primaryBtn && <GoLinkPrimaryButton title={primaryBtn} url={primaryBtnURL} />}
-      {secondaryBtn && <GoLinkSecondaryButton title={secondaryBtn} url={secondaryBtnURL} />}
+    {subTitle && <p class="smooth-reveal card-text-header-description mt-6 lg:w-4/5">{subTitle}</p>}
+    <div class="smooth-reveal mt-7 grid w-full gap-3 sm:inline-flex">
+      {
+        primaryBtn && (
+          <GoLinkPrimaryButton
+            title={primaryBtn}
+            url={primaryBtnURL}
+          />
+        )
+      }
+      {
+        secondaryBtn && (
+          <GoLinkSecondaryButton
+            title={secondaryBtn}
+            url={secondaryBtnURL}
+          />
+        )
+      }
     </div>
   </div>
-  <div class="smooth-reveal-fade md:block w-full hidden md:mr-12">
+  <div class="smooth-reveal-fade hidden w-full md:mr-12 md:block">
     <div
-      class="flex justify-center w-full top-12 md:ml-4 overflow-hidden no-js-fallback"
+      class="no-js-fallback top-12 flex w-full justify-center overflow-hidden md:ml-4"
       id="hero-image-container"
     >
-      {images.map((img, index) => (
-      <div
-        class="hero-image hidden justify-center w-full h-full"
-        data-index={index}
-      >
-        <Image
-          class="h-full w-105 scale-100 object-cover object-center"
-          src={img.src}
-          alt={img.image_alt}
-          draggable="false"
-          loading="eager"
-          format="webp"
-          widths={[840]}
-          inferSize={true}
-        />
-      </div>
-      ))}
+      {
+        images.map((img, index) => (
+          <div
+            class="hero-image hidden h-full w-full justify-center"
+            data-index={index}
+          >
+            <Image
+              class="h-full w-105 scale-100 object-cover object-center"
+              src={img.src}
+              alt={img.imageAlt}
+              draggable="false"
+              loading="eager"
+              format="webp"
+              widths={[840]}
+              inferSize={true}
+            />
+          </div>
+        ))
+      }
     </div>
     <style>
       .no-js-fallback .hero-image:first-child {
@@ -86,7 +89,7 @@ const images = await Promise.all(imagesData.map(async (img) => ({
     const container = document.getElementById('hero-image-container');
     if (container) {
       const images = container.querySelectorAll('.hero-image');
-      images.forEach(img => {
+      images.forEach((img) => {
         img.classList.remove('flex');
         img.classList.add('hidden');
       });
@@ -103,6 +106,6 @@ const images = await Promise.all(imagesData.map(async (img) => ({
     initHeroImage();
   }
   if ((window as any).swup) {
-    (window as any).swup.hooks.on('page:view', initHeroImage); 
+    (window as any).swup.hooks.on('page:view', initHeroImage);
   }
 </script>
