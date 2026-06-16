@@ -1,0 +1,62 @@
+{
+  "anthropocene": {
+    "title": "Anthropocene",
+    "description": "Reviews of the Anthropocene's books, movie, games, and more.",
+    "logoLight": "anthropocene.png",
+    "logoDark": "anthropocene-dark.png"
+  },
+  "cloud": {
+    "title": "Cloud",
+    "description": "Its just someone else's server.",
+    "logoLight": "cloud.png",
+    "logoDark": "cloud-dark.png"
+  },
+  "homelab": {
+    "title": "Homelab",
+    "description": "Some of the things I have going on in my homelab.",
+    "logoLight": "homelab.png",
+    "logoDark": "homelab-dark.png"
+  },
+  "kubernetes": {
+    "title": "Kubernetes",
+    "description": "The container orchestration system.",
+    "logoLight": "kubernetes.png",
+    "logoDark": "kubernetes-dark.png"
+  },
+  "life": {
+    "title": "Life",
+    "description": "Just random musings on everyday stuff.",
+    "logoLight": "life.png",
+    "logoDark": "life-dark.png"
+  },
+  "minnesota": {
+    "title": "Minnesota",
+    "description": "Land of 10,000 Lakes.",
+    "logoLight": "minnesota.png",
+    "logoDark": "minnesota-dark.png"
+  },
+  "hiking": {
+    "title": "Hiking",
+    "description": "Letting my feet do the work once in a while.",
+    "logoLight": "hiking.png",
+    "logoDark": "hiking-dark.png"
+  },
+  "travel": {
+    "title": "Travel",
+    "description": "Places I've been to, things I've seen.",
+    "logoLight": "travel.png",
+    "logoDark": "travel-dark.png"
+  },
+  "tool": {
+    "title": "Tool",
+    "description": "Usually just the software kind, sometimes a hardware one.",
+    "logoLight": "tool.png",
+    "logoDark": "tool-dark.png"
+  },
+  "what-is": {
+    "title": "What Is?",
+    "description": "Something I used to not know about, but now I do.",
+    "logoLight": "what-is.png",
+    "logoDark": "what-is-dark.png"
+  }
+}

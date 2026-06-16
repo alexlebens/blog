@@ -1,0 +1,20 @@
+[
+  {
+    "id": "393eb944-0e70-4cca-99b4-4cca02af5d1b",
+    "name": "Azure Fundamentals",
+    "issuer": "Microsoft",
+    "url": "https://learn.microsoft.com/api/credentials/share/en-us/AlexanderLebens-6068/654A6D3C23AFD400?sharingId=B71806FD9938E7A9",
+    "issuerDate": "2025-09-26T12:00:00",
+    "logo": "microsoft-azure.webp",
+    "logoDark": "microsoft-azure.webp"
+  },
+  {
+    "id": "53cdd101-5de6-49e0-97f8-845036507cca",
+    "name": "Cloud+",
+    "issuer": "CompTIA",
+    "url": "https://www.comptia.org/en-us/",
+    "issuerDate": "2025-01-01T12:00:00",
+    "logo": "comptia-cloud-plus.webp",
+    "logoDark": "comptia-cloud-plus.webp"
+  }
+]

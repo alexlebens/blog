@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Typescript",
+    "icon": "mdi:language-typescript",
+    "level": 40
+  },
+  {
+    "title": "SQL",
+    "icon": "simple-icons:postgresql",
+    "level": 40
+  },
+  {
+    "title": "GitOps",
+    "icon": "mdi:git",
+    "level": 70
+  },
+  {
+    "title": "AWS",
+    "icon": "mdi:aws",
+    "level": 80
+  },
+  {
+    "title": "Kubernetes",
+    "icon": "mdi:kubernetes",
+    "level": 60
+  },
+  {
+    "title": "Windows",
+    "icon": "mdi:microsoft-windows",
+    "level": 50
+  },
+  {
+    "title": "Python",
+    "icon": "mdi:language-python",
+    "level": 40
+  },
+  {
+    "title": "Technical Writing",
+    "icon": "mdi:pencil",
+    "level": 60
+  },
+  {
+    "title": "Azure",
+    "icon": "mdi:microsoft-azure",
+    "level": 30
+  }
+]
