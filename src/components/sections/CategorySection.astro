@@ -106,6 +106,8 @@ const categories = categoriesArray
         url="/all"
         count={posts.length}
         publishDate={formatFromNow(posts[0]?.data.publishedDate)}
+        logoLight={resolveLogo('all-posts.png')!}
+        logoDark={resolveLogo('all-posts-dark.png')!}
       />
     </div>
   </div>
