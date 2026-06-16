@@ -4,15 +4,15 @@
     "body": "Here you can forgoe the organization and browse everything I've posted."
   },
   "blog": {
-    "title": "About Blog",
+    "title": "Blog",
     "body": "Like most blogs, this is just posts I've thought writing about. A combination of tech and life mostly."
   },
   "categories": {
-    "title": "About Categories",
+    "title": "Categories",
     "body": "I have a few different topics, ranging from technical homelab guides to various things I've thought about writing. So I have some different categories to keep things organized."
   },
   "description": {
-    "title": "About Description",
+    "title": "Home",
     "body": "When I'm not working on cloud infrastructure or optimizing my homelab, I'm usually out exploring Minnesota, reading a book, or driving around with my jeep."
   },
   "me": {
