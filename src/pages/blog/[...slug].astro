@@ -71,7 +71,7 @@ const { post, global, content } = Astro.props;
 <BaseLayout
   title={post.data.title}
   description={post.data.description}
-  ogImage={post.data.image?.src || ''}
+  ogImage={post.data.image || ''}
   structuredData={{
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
