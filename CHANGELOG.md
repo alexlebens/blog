@@ -1,3 +1,42 @@
+# [3.24.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.23.0...3.24.0) (2026-06-17)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo to v6.4.7 ([f6f8f15](https://gitea.alexlebens.dev/alexlebens/blog/commit/f6f8f15e71c8e295de53c4a1771757edf3c8588a))
+* **deps:** update dependency sharp to v0.35.1 ([e6dc478](https://gitea.alexlebens.dev/alexlebens/blog/commit/e6dc478ab685a37482b8833178008386fc9d0819))
+* **deps:** update tailwindcss monorepo to v4.3.1 ([76fa602](https://gitea.alexlebens.dev/alexlebens/blog/commit/76fa602a3785ba3e8277889f024fdcc183ed5a84))
+* missing logo ([2c8f33e](https://gitea.alexlebens.dev/alexlebens/blog/commit/2c8f33e4a0d218b1fd80666c7954e52640803a14))
+* wrong image loading ([d827c5c](https://gitea.alexlebens.dev/alexlebens/blog/commit/d827c5c27e0c8ae4879cd321c18b14d44e6eeefd))
+* wrong titles ([d04de60](https://gitea.alexlebens.dev/alexlebens/blog/commit/d04de60106f08e91be77eda9e92b89c5a9ce5575))
+* wrong variable to parse date ([a7e89ab](https://gitea.alexlebens.dev/alexlebens/blog/commit/a7e89ab860411453a6676bee741aef997f93a93f))
+
+
+### Features
+
+* add blog posts from directus ([4ba76f7](https://gitea.alexlebens.dev/alexlebens/blog/commit/4ba76f7066f2639b396d9cf5c79a34418886f021))
+* add mdx ([e3bc4ff](https://gitea.alexlebens.dev/alexlebens/blog/commit/e3bc4ffe42601c2fbf3df9334e1d6c220968d0d4))
+* add script to dynamically load logo images ([693bc39](https://gitea.alexlebens.dev/alexlebens/blog/commit/693bc3930ddcce43adec7bda1657d56e8f752168))
+* add selected property ([f0aac76](https://gitea.alexlebens.dev/alexlebens/blog/commit/f0aac76bdc92818dfb5671bad4db2909e716078a))
+* add types for data and config ([92cbd7e](https://gitea.alexlebens.dev/alexlebens/blog/commit/92cbd7e335454736ca9f7c88821ce50997cb7dde))
+* change image to asset path ([434bffc](https://gitea.alexlebens.dev/alexlebens/blog/commit/434bffcaa2b9a2fec855ad9a8e8059540a4f1368))
+* consolidate config ([b595b5f](https://gitea.alexlebens.dev/alexlebens/blog/commit/b595b5f92e66574c8b99135108cae2d440ec02e0))
+* create blog collection ([e77ef8f](https://gitea.alexlebens.dev/alexlebens/blog/commit/e77ef8fc84ec621e55eef3fd60ce4cee0046ead9))
+* enable using alternate image for hero section ([ef08d62](https://gitea.alexlebens.dev/alexlebens/blog/commit/ef08d6263df40ea1567594c1df2b2daf652af6bf))
+* import getSiteUrl from config ([a8e0a0b](https://gitea.alexlebens.dev/alexlebens/blog/commit/a8e0a0b32ba5624a9216dbcbbb38d8da2fe52f70))
+* merge ([60b1851](https://gitea.alexlebens.dev/alexlebens/blog/commit/60b1851be17bff6ef17fe50154e2cffb481e887d))
+* move content and image handling from directus to local ([7d98ae9](https://gitea.alexlebens.dev/alexlebens/blog/commit/7d98ae9b97d4ef3ef6e6e2d025c040c208c771d5))
+* move content from directus to local ([c68b5b9](https://gitea.alexlebens.dev/alexlebens/blog/commit/c68b5b9b14ad4eb9b0f8e8d00c3f5601de927276))
+* move images from directus to local ([3685399](https://gitea.alexlebens.dev/alexlebens/blog/commit/3685399436a3dc60bf275d4969dd47aebf6f3a15))
+* remove directus sdk ([326db78](https://gitea.alexlebens.dev/alexlebens/blog/commit/326db78941b926e447b11699a34d6b4604273799))
+* remove directus specific handling ([e1c8ac3](https://gitea.alexlebens.dev/alexlebens/blog/commit/e1c8ac3957809f67b1476c813bf0d9ef49e347fb))
+* rename to blog ([c4bdc4e](https://gitea.alexlebens.dev/alexlebens/blog/commit/c4bdc4e3bb56de5427f92ce43f726a7da6c66c2e))
+* reorganize image paths ([0883f79](https://gitea.alexlebens.dev/alexlebens/blog/commit/0883f796471b96d07e929319e5645393b3d9ea05))
+* sort and update import paths ([d9d04b1](https://gitea.alexlebens.dev/alexlebens/blog/commit/d9d04b1e64a2e21e5c0685dfde82f298939a2d48))
+* support two images for markdown posts ([df5894b](https://gitea.alexlebens.dev/alexlebens/blog/commit/df5894b04ead0122a2f24b4c11c9368ec67ac4f8))
+* use local images for social links ([1d5dc34](https://gitea.alexlebens.dev/alexlebens/blog/commit/1d5dc34c7fdd248bf1d29001940d12bdfd6eab43))
+* use resolveLogo script ([dc540aa](https://gitea.alexlebens.dev/alexlebens/blog/commit/dc540aaefaa00a4326d7b1b4c2daaf1e2c5ba1ba))
+
 # [3.23.0](https://gitea.alexlebens.dev/alexlebens/site-profile/compare/3.22.3...3.23.0) (2026-06-11)
 
 
