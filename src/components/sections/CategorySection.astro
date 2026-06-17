@@ -1,23 +1,20 @@
 ---
-import { readItems, readSingleton } from '@directus/sdk';
+import type { CategoryData } from '@types/data';
 
-import type { Post } from '@lib/directusTypes';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 import CategoryCard from '@components/cards/CategoryCard.astro';
 import LargeCategoryCard from '@components/cards/LargeCategoryCard.astro';
-import directus from '@lib/directus';
 import { formatFromNow } from '@/scripts/time';
+import { resolveLogo } from '@/scripts/logos';
 
-const global = await directus.request(readSingleton('site_global'));
+import aboutData from '@content/data/about.json';
+import categoriesJsonRaw from '@content/data/categories.json';
 
-const posts = await directus.request(
-  readItems('posts', {
-    filter: { published: { _eq: true } },
-    fields: ['*', { category: ['*'] }],
-    sort: ['-published_date'],
-  })
-);
-
+const entry = { data: { title: aboutData.all.title }, body: aboutData.all.body };
+const posts = await getCollection('blog', ({ data }) => {
+  return data.published !== false;
+});
 const layoutPattern = [
   { col: 2, row: 2 },
   { col: 2, row: 1 },
@@ -30,32 +27,34 @@ const layoutPattern = [
   { col: 1, row: 1 },
   { col: 1, row: 1 },
 ];
-
-const postMap: Map<string, Post[]> = posts
-  .sort((a: Post, b: Post) => b.published_date.valueOf() - a.published_date.valueOf())
+const postMap: Map<string, CollectionEntry<'blog'>[]> = posts
+  .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
   .reduce((acc, obj) => {
-    const categorySlug = obj.category?.slug;
+    const categorySlug = obj.data.category;
     if (!categorySlug) return acc;
 
-    let posts = acc.get(categorySlug);
-    if (!posts) {
-      posts = [];
+    let catPosts = acc.get(categorySlug);
+    if (!catPosts) {
+      catPosts = [];
     }
-    posts.push(obj);
+    catPosts.push(obj);
 
-    acc.set(categorySlug, posts);
+    acc.set(categorySlug, catPosts);
 
     return acc;
-  }, new Map<string, Post[]>());
+  }, new Map<string, CollectionEntry<'blog'>[]>());
 
-const categories = (await directus.request(readItems('categories')))
+const categoriesJson = categoriesJsonRaw as CategoryData;
+const categoriesArray = Object.entries(categoriesJson).map(([id, data]) => ({ id, data }));
+
+const categories = categoriesArray
   .sort((a, b) => {
-    const aCount = postMap.get(a.slug)?.length ?? 0;
-    const bCount = postMap.get(b.slug)?.length ?? 0;
+    const aCount = postMap.get(a.id)?.length ?? 0;
+    const bCount = postMap.get(b.id)?.length ?? 0;
     return bCount - aCount;
   })
   .map((c, index) => {
-    const posts = postMap.get(c.slug);
+    const catPosts = postMap.get(c.id);
     const pattern = layoutPattern[index % layoutPattern.length];
     const smColSpan = Math.min(pattern.col, 1);
     const mdColSpan = Math.min(pattern.col, 2);
@@ -65,7 +64,7 @@ const categories = (await directus.request(readItems('categories')))
     const gridItemClass = `col-span-${smColSpan} md:col-span-${mdColSpan} lg:col-span-${lgColSpan} ${rowSpanClass}`;
     return {
       ...c,
-      posts,
+      catPosts,
       gridItemClass,
       layoutPattern: {
         smCol: smColSpan,
@@ -79,34 +78,36 @@ const categories = (await directus.request(readItems('categories')))
 ---
 
 <section class="mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14 lg:pt-10 2xl:max-w-full">
-  <div class="grid grid-flow-row-dense grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-    {categories.map((category) => {
-    return (
-    <div
-      class={category.gridItemClass}
-      style={category.layoutPattern.row > 1 ? 'grid-row: span 2 / span 2;' : ''}
-    >
-      <CategoryCard
-        slug={category.slug}
-        title={category.title}
-        description={category.description}
-        logoLight={category.logoLight}
-        logoDark={category.logoDark}
-        count={postMap.get(category.slug)?.length ?? 0}
-        publishDate={formatFromNow(postMap.get(category.slug)?.[0]?.published_date)}
-      />
-    </div>
-    );
-    })}
+  <div class="grid grid-flow-row-dense grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+    {
+      categories.map((category) => {
+        return (
+          <div
+            class={category.gridItemClass}
+            style={category.layoutPattern.row > 1 ? 'grid-row: span 2 / span 2;' : ''}
+          >
+            <CategoryCard
+              slug={category.id}
+              title={category.data.title}
+              description={category.data.description}
+              logoLight={resolveLogo(category.data.logoLight)!}
+              logoDark={resolveLogo(category.data.logoDark || category.data.logoLight)!}
+              count={postMap.get(category.id)?.length ?? 0}
+              publishDate={formatFromNow(postMap.get(category.id)?.[0]?.data.publishedDate)}
+            />
+          </div>
+        );
+      })
+    }
     <div class="col-span-full mt-8">
       <LargeCategoryCard
-        title="All Posts"
-        description="Here you can forgoe the organization and browse everything I've posted"
+        title={entry?.data.title || 'All Posts'}
+        description={entry?.body || ''}
         url="/all"
-        logoLight={global.all_logoLight}
-        logoDark={global.all_logoDark}
         count={posts.length}
-        publishDate={formatFromNow(posts[0]?.published_date)}
+        publishDate={formatFromNow(posts[0]?.data.publishedDate)}
+        logoLight={resolveLogo('all-posts.png')!}
+        logoDark={resolveLogo('all-posts-dark.png')!}
       />
     </div>
   </div>

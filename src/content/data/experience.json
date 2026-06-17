@@ -1,0 +1,93 @@
+[
+  {
+    "startDate": "2019-10-20T12:00:00",
+    "endDate": "2023-11-10T12:00:00",
+    "position": "Cloud Engineer",
+    "name": "Amazon Web Services",
+    "url": "https://aws.amazon.com/",
+    "location": "Denver, CO",
+    "location_type": "Hybrid",
+    "summary": "Architected and maintained multi-region AWS environments, overseeing the deployment of complex edge and connectivity services including Snowball and IoT.",
+    "responsibilities": [
+      "Oncall responding to outages, customer issues and requests, and managing code reviews.",
+      "Monitored system metrics and logs to identify and resolve anomalies before they impacted operations.",
+      "Created and continuously updated system documentation to keep pace with changing infrastructure and internal workflows.",
+      "Scaled and supported cross-region AWS infrastructure to ensure global availability and fault tolerance."
+    ],
+    "achievements": ["Built new nofitication system to speed responses to customer requests and issues."],
+    "skills": ["mdi:language-python", "mdi:aws", "simple-icons:typescript"]
+  },
+  {
+    "startDate": "2016-08-01T12:00:00",
+    "endDate": "2019-10-01T12:00:00",
+    "position": "Systems Engineer",
+    "name": "Absolute Business Solutions Corp",
+    "url": "https://absc-us.com/",
+    "location": "Alexandria, VA",
+    "location_type": "Office",
+    "summary": "Administers and maintains enterprise class servers and storage technologies to include installation and configuration, performance monitoring, optimization, patching, and updating.",
+    "responsibilities": [
+      "In depth knowledge of PowerShell scripting to automate repetitive tasks, administer Windows systems, and performance and status monitoring.",
+      "Understanding of Desired State Configuration for applying configuration management and deploying software and websites in both push and pull setups.",
+      "Develops and maintains documentation including SOPs, TTPs, System Architecture Guides, and diagrams for all related system and hardware configuration adhering to organization templates."
+    ],
+    "achievements": [
+      "Built custom monitoring tool to simplify work on reporting requirements.",
+      "Built automation for SharePoint and database upgrades."
+    ],
+    "skills": ["mdi:microsoft-sharepoint", "mdi:microsoft-windows", "mdi:powershell"]
+  },
+  {
+    "startDate": "2014-05-01T12:00:00",
+    "endDate": "2014-05-01T12:00:00",
+    "position": "Infrastructure Watch Operations",
+    "name": "United States Air Force",
+    "url": "https://www.airforce.com/",
+    "location": "San Antonio, TX",
+    "location_type": "Office",
+    "summary": "Cyber Intelligence support for Computer Network Operations, responsible for operations across multiple air-grapped networks.",
+    "responsibilities": [
+      "Oncall responding to outages, customer issues and requests, and managing code reviews.",
+      "Monitored system metrics and logs to identify and resolve anomalies before they impacted operations.",
+      "Created and continuously updated system documentation to keep pace with changing infrastructure and internal workflows.",
+      "Scaled and supported cross-region AWS infrastructure to ensure global availability and fault tolerance."
+    ],
+    "achievements": ["Built new nofitication system to speed responses to customer requests and issues."],
+    "skills": ["mdi:redhat", "mdi:local-area-network", "simple-icons:vmware"]
+  },
+  {
+    "startDate": "2013-03-01T12:00:00",
+    "endDate": "2014-05-01T12:00:00",
+    "position": "Unix System Administrator",
+    "name": "United States Air Force",
+    "url": "https://www.airforce.com/",
+    "location": "Osan AB, Korea",
+    "location_type": "Hybrid",
+    "summary": "Management of local hardware and infrastructure health for of critical messaging, voice, and email traffic.",
+    "responsibilities": [
+      "Oncall responding to outages, customer issues and requests, and managing code reviews.",
+      "Monitored system metrics and logs to identify and resolve anomalies before they impacted operations.",
+      "Created and continuously updated system documentation to keep pace with changing infrastructure and internal workflows.",
+      "Scaled and supported cross-region AWS infrastructure to ensure global availability and fault tolerance."
+    ],
+    "achievements": ["Built new nofitication system to speed responses to customer requests and issues."],
+    "skills": ["mdi:local-area-network", "mdi:server-security"]
+  },
+  {
+    "startDate": "2011-03-01T12:00:00",
+    "endDate": "2013-03-01T12:00:00",
+    "position": "System Administrator",
+    "name": "United States Air Force",
+    "url": "https://www.airforce.com/",
+    "location": "Yokota AB, Japan",
+    "location_type": "Office",
+    "summary": "Diagnose and troubleshoot a large range of issues across multiple platforms including Windows, Linux, Blackberry, and VMware.",
+    "responsibilities": [
+      "Systems Administrator for NIPR/SIPR networks, over 4,000 client computers on base network.",
+      "Install, configure, troubleshoot, and secure Windows 2008 and 2012 operating systems and networks.",
+      "Monitoring of hardware for failures, diagnosing and tracking failures, repairing failed equipment."
+    ],
+    "achievements": ["Applied computer updates and patches through SCCM and custom PowerShell scripts."],
+    "skills": ["mdi:powershell", "mdi:microsoft-windows", "mdi:map-outline"]
+  }
+]

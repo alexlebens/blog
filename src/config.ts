@@ -1,43 +1,57 @@
-import { readSingleton } from '@directus/sdk';
+import type { GlobalConfig, WeatherConfig, NavigationLink } from "@types/config";
 
-import directus from '@lib/directus';
+const getSiteURL = () => {
+  return 'https://www.alexlebens.dev';
+};
 
-export interface NavigationLink {
-  name: string;
-  url: string;
+const Global: GlobalConfig = {
+  name: "Alex Lebens",
+  initials: "AL",
+  email: "alexander.lebens@gmail.com",
+  siteUrl: getSiteURL(),
+  rybbitSiteID: "232866b11a77"
 }
 
-const global = await directus.request(readSingleton('site_global'));
+const Weather: WeatherConfig = {
+  location: "St. Paul, Minnesota",
+  timezone: "America/Chicago",
+  latitude: 44.9537,
+  longitude: -93.0900
+};
 
-export const NavigationLinks: NavigationLink[] = [
+const getSEO = (title: string, description: string, url: string | URL) => {
+  return {
+    title: title,
+    description: description,
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      inLanguage: 'en-US',
+      '@id': url.toString(),
+      url: url.toString(),
+      name: `${title} | ${Global.name}`,
+      description: description,
+      isPartOf: {
+        '@type': 'WebSite',
+        url: Global.siteUrl,
+        name: Global.name,
+        description: description,
+      },
+    },
+  };
+};
+
+const NavigationLinks: NavigationLink[] = [
   { name: 'Home', url: '/' },
   { name: 'Blog', url: '/blog/' },
   { name: 'Categories', url: '/categories/' },
   { name: 'About Me', url: '/about/' },
 ];
 
-export const FooterLinks: NavigationLink[] = [
+const FooterLinks: NavigationLink[] = [
   { name: 'RSS', url: '/rss.xml' },
   { name: 'Gitea', url: 'https://gitea.alexlebens.dev' },
   { name: 'Docs', url: 'https://docs.alexlebens.dev' },
 ];
 
-export const SEO = {
-  title: global.name,
-  description: global.about,
-  structuredData: {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    inLanguage: 'en-US',
-    '@id': global.site_url,
-    url: global.site_url,
-    name: global.name,
-    description: global.about,
-    isPartOf: {
-      '@type': 'WebSite',
-      url: global.site_url,
-      name: global.name,
-      description: global.about,
-    },
-  },
-};
+export { getSiteURL, Global, Weather, getSEO, NavigationLinks, FooterLinks };

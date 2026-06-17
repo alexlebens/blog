@@ -9,22 +9,14 @@ const { url } = Astro.props;
 ---
 
 <a
-  class="button-base button-bg-gitea group inline-flex rounded-full gap-x-2"
+  class="button-base button-bg-gitea group inline-flex gap-x-2 rounded-full"
   href={url}
   target="_blank"
   rel="noopener noreferrer"
 >
-  <div class="button-text-title flex relative items-center text-center">
-    <Icon
-      name="pajamas:gitea"
-      class="h-4 w-4 md:h-6 md:w-6"
-    />
-    <span class="ml-2">
-      Continue to Gitea
-    </span>
-    <Icon
-      name="mdi:keyboard-arrow-right"
-      class="button-hover-arrow"
-    />
+  <div class="button-text-title relative flex items-center text-center">
+    <Icon name="pajamas:gitea" class="h-4 w-4 md:h-6 md:w-6" />
+    <span class="ml-2"> Continue to Gitea </span>
+    <Icon name="mdi:keyboard-arrow-right" class="button-hover-arrow" />
   </div>
 </a>

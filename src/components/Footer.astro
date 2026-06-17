@@ -1,14 +1,16 @@
 ---
+import type { AboutData } from '@types/data';
+
 import { Image } from 'astro:assets';
-import { readSingleton } from '@directus/sdk';
 
 import BrandLogo from '@components/images/BrandLogo.astro';
-import directus from '@lib/directus';
-import { NavigationLinks, FooterLinks } from '@/config';
 
-import footerImg from '@images/flowers.png';
+import { Global, NavigationLinks, FooterLinks } from '@/config';
+import aboutDataRaw from '@content/data/about.json';
 
-const global = await directus.request(readSingleton('site_global'));
+import footerImg from '@assets/images/flowers.png';
+
+const aboutData = aboutDataRaw as AboutData;
 
 const currentYear = new Date().getFullYear();
 ---
@@ -17,111 +19,112 @@ const currentYear = new Date().getFullYear();
   class="bg-background-accent w-full overflow-hidden"
   transition:animate="none"
 >
-  <div class="relative px-4 sm:px-6 pt-16 pb-12">
-    <div class="max-w-340 mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+  <div class="relative px-4 pt-16 pb-12 sm:px-6">
+    <div class="mx-auto max-w-340">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
         <!-- Brand section -->
         <div class="col-span-1 md:col-span-3">
-          <a href="/" class="group inline-block">
+          <a
+            href="/"
+            class="group inline-block"
+          >
             <div class="flex items-center">
               <div class="mx-auto aspect-square overflow-hidden">
-                <BrandLogo class="rounded-lg max-h-10 max-w-10"/>
+                <BrandLogo class="max-h-10 max-w-10 rounded-lg" />
               </div>
-              <span class="text-header text-lg lg:text-2xl font-semibold leading-tight tracking-tight text-balance ml-3">
-                {global.name}
+              <span
+                class="text-header ml-3 text-lg leading-tight font-semibold tracking-tight text-balance lg:text-2xl"
+              >
+                {Global.name}
               </span>
             </div>
           </a>
-          <p class="text-primary text-sm lg:text-base text-pretty leading-relaxed mt-4">
-            {global.about}
+          <p class="text-primary mt-4 text-sm leading-relaxed text-pretty lg:text-base">
+            {aboutData.me.body}
           </p>
         </div>
         <!-- Left links -->
         <div class="col-span-1 md:col-span-2">
-          <h3 class="relative inline-block text-header after:bg-main text-sm uppercase font-semibold tracking-wider pb-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']">
+          <h3
+            class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']"
+          >
             Site
           </h3>
           <ul class="mt-4 space-y-3">
-            {NavigationLinks.map((link) => (
-            <li>
-              <a
-                href={link.url}
-                class="inline-flex items-center text-secondary hover:text-secondary-hover text-base transition-all duration-300 overflow-hidden"
-              >
-                {link.name}
-              </a>
-            </li>
-            ))}
+            {
+              NavigationLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.url}
+                    class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </div>
         <!-- Right links -->
         <div class="col-span-1 md:col-span-3">
-          <h3 class="relative inline-block text-header after:bg-main text-sm uppercase font-semibold tracking-wider pb-2 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']">
+          <h3
+            class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']"
+          >
             Other
           </h3>
           <ul class="mt-4 space-y-3">
-           {FooterLinks.map((link) => (
-            <li>
-              <a
-                href={link.url}
-                class="inline-flex items-center text-secondary hover:text-secondary-hover text-base transition-all duration-300 overflow-hidden"
-              >
-                {link.name}
-              </a>
-            </li>
-           ))}
+            {
+              FooterLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.url}
+                    class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </div>
         <!-- Right image -->
-        <div class="flex justify-center col-span-4 mt-10 md:mt-0">
-          <div class="md:block max-h-115 max-w-55 -mt-10 scale-80 hidden">
+        <div class="col-span-4 mt-10 flex justify-center md:mt-0">
+          <div class="-mt-10 hidden max-h-115 max-w-55 scale-80 md:block">
             <Image
               src={footerImg}
-              alt={global.footer_image_alt}
+              alt="Decorative flowers"
               class="h-full w-full object-cover object-center"
               draggable="false"
               loading="eager"
-              format="webp"
-              quality="low"
-              widths={[440]}
-              inferSize={true}
             />
           </div>
         </div>
       </div>
       <!-- Bottom section -->
-      <div class="border-t border-divider pt-8 mt-12">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="border-divider mt-12 border-t pt-8">
+        <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
           <p class="text-secondary text-sm">
             &copy; {currentYear} All rights reserved.
           </p>
           <div class="flex items-center">
-            <span class="text-secondary text-sm">
-              Weather provided by
-            </span>
+            <span class="text-secondary text-sm"> Weather provided by </span>
             <a
               href="https://open-meteo.com/"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center text-secondary hover:text-secondary-hover text-sm transition-all duration-300"
+              class="group text-secondary hover:text-secondary-hover inline-flex items-center text-sm transition-all duration-300"
             >
-              <span class="relative underline ml-1">
-                Open-Meteo.
-              </span>
+              <span class="relative ml-1 underline"> Open-Meteo. </span>
             </a>
-            <div class="ml-4"/>
-            <span class="text-secondary text-sm">
-              Built with
-            </span>
+            <div class="ml-4"></div>
+            <span class="text-secondary text-sm"> Built with </span>
             <a
               href="https://astro.build"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center text-secondary hover:text-secondary-hover text-sm transition-all duration-300"
+              class="group text-secondary hover:text-secondary-hover inline-flex items-center text-sm transition-all duration-300"
             >
-              <span class="relative underline ml-1">
-                Astro.
-              </span>
+              <span class="relative ml-1 underline"> Astro. </span>
             </a>
           </div>
         </div>

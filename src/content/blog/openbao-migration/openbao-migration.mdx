@@ -1,0 +1,520 @@
+---
+title: Migration from Vault to OpenBao
+description: Moving to the open source fork of Vault
+category: homelab
+tags: ['Kubernetes', 'Secrets', 'Migration']
+published: true
+selected: true
+publishedDate: 2026-04-19T02:10:20
+updatedDate: 2026-04-27T22:27:52
+image: ./cover-1.jpg
+imageAlt: OpenBao logo
+---
+
+When I first started a Kubernetes homelab one of the first services I added was [Vault](https://www.hashicorp.com/en/products/vault), alongside [External Secrets Operator](https://external-secrets.io/latest/), to declaratively use secrets. I think the only secret I made manually at first was the one for my Cloudflare credentials to create certs for ingress. This is an app I have had running for some time, and it's been working pretty reliably since. I don't have any complex configuration for it, just a simple key/value secrets store and an ssh certificate signer.
+
+However, ever since HashiCorp relicensed Vault to [Business Source License](https://www.hashicorp.com/en/blog/hashicorp-adopts-business-source-license), I kept an eye on [OpenBao](https://openbao.org/). This is a fork of Vault managed by [Linux Foundation](https://www.linuxfoundation.org/). I have a few projects that I've migrated to because of license changes, such as [MinIO](https://www.min.io/) to [Garage](https://www.alexlebens.dev/blog/migration-to-garage-f48d35a48aaf) and [Redis](https://redis.io/) to [Valkey](https://www.alexlebens.dev/blog/deploying-valkey-with-helm). And while I haven't had an operational problem with these license changes, I still prefer the more reliable future that an open source license provides.
+
+But because of how tightly coupled Vault secrets are in my infrastructure this is a long process for migration. I also decided this was a good time to organize and clean up what I was storing since this is effectively a fresh start. Fortunately this is not a migration with time deadlines or hard cut overs. I can operate both at the same time.
+
+## Installation
+
+To start, since this is a fork, I just [copied my deployment chart](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/openbao) from Vault and swapped out components for the OpenBao equivalent. Snapshots and unseal are handled slightly differently, and the chart values are also slightly different but based on Vault's chart. I wrote my own scripts for a CronJob to do the snapshots and backup, fortunately OpenBao [maintains their own scripts and images](https://github.com/openbao/openbao-snapshot-agent) for this process. Another plus for this migration.
+
+### Chart Values
+
+First are the values to be set in the Helm chart. This isn't all-inclusive, but some areas I thought to call out that are changed from the defaults. I also deploy the chart as a dependent chart that is used by my Application in ArgoCD. That's a little complicated, but I point out in case something looks different from directly installing the chart.
+
+#### Audit Storage
+
+By default OpenBao doesn't store audit logs, and I would like them to be kept. Enable this volume for it to be created.
+
+```yaml
+auditStorage:
+  enabled: true
+  mountPath: '/openbao/audit'
+  size: 10Gi
+  storageClass: <class>
+```
+
+Add the following to the config block using the mount path for the volume. The full config is shown next in Raft Storage.
+
+```
+audit "file" "to-stdout" {
+  options {
+    file_path = "/openbao/audit/openbao_audit.log"
+    log_raw = "true"
+  }
+}
+```
+
+#### Raft Storage
+
+For what is admittedly redundancy on top of redundancy I use my [Ceph](https://rook.io/) block volumes and integrated [Raft](https://raft.github.io/) for high availability. While this double layering of clustered storage does add write amplification ... it's a small amount of read and writes. The performance gains from using local storage, the only other type I have to consider, isn't worth using to me.
+
+This sets up Raft for 3 replicas. This is also where other config is specified, such as the UI, metrics, and the audit storage.
+
+```
+ha:
+  enabled: true
+  replicas: 3
+  raft:
+    enabled: true
+    config: |
+      ui = true
+
+      listener "tcp" {
+        tls_disable = 1
+        address = "[::]:8200"
+        cluster_address = "[::]:8201"
+        telemetry {
+          unauthenticated_metrics_access = "true"
+        }
+      }
+
+      storage "raft" {
+        path = "/openbao/data"
+        retry_join {
+          leader_api_addr = "http://openbao-0.openbao-internal:8200"
+        }
+        retry_join {
+          leader_api_addr = "http://openbao-1.openbao-internal:8200"
+        }
+        retry_join {
+          leader_api_addr = "http://openbao-2.openbao-internal:8200"
+        }
+      }
+
+      audit "file" "to-stdout" {
+        options {
+          file_path = "/openbao/audit/openbao_audit.log"
+          log_raw = "true"
+        }
+      }
+
+      service_registration "kubernetes" {}
+
+      telemetry {
+        prometheus_retention_time = "30s"
+        disable_hostname = true
+      }
+```
+
+#### Secrets Store CSI Driver
+
+Optional, but I recommend using this alongside External Secrets. This allows mounting secrets as a file into a pod instead of exporting into Kubernetes Secrets and using them as environmental values. Quite a bit more secure as Secrets in Kubernetes aren't encrypted at all.
+
+A prerequisite is to install the [Secrets Store CSI Driver](https://secrets-store-csi-driver.sigs.k8s.io/getting-started/installation), and like my other apps I use my [deployment chart pattern](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/secrets-store-csi-driver) to do so.
+
+Then enable the feature.
+
+```yaml
+csi:
+  enabled: true
+```
+
+I want to use the secrets on my control plane, so I needed to add the following toleration.
+
+```yaml
+pod:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+```
+
+#### Metrics and Grafana Dashboard
+
+I have telemetry and metrics enabled with the [Prometheus Operator](https://github.com/prometheus-operator/prometheus-operator) and its CRDs.
+
+```yaml
+global:
+  serverTelemetry:
+    prometheusOperator: true
+```
+
+Within the config, as seen prior, add the telemetry options.
+
+```
+listener "tcp" {
+    ...
+    telemetry {
+        unauthenticated_metrics_access = "true"
+    }
+}
+...
+telemetry {
+    prometheus_retention_time = "30s"
+    disable_hostname = true
+}
+```
+
+And finally in the serverTelemetry property enable the ServiceMonitor and rules. Here I also borrowed the rules from Vault, modifying them for OpenBao.
+
+```yaml
+serverTelemetry:
+  serviceMonitor:
+    enabled: true
+  prometheusRules:
+    enabled: true
+    rules:
+      - alert: openbao-HighResponseTime
+        annotations:
+          message: The response time of OpenBao is over 500ms on average over the last 5 minutes.
+        expr: vault_core_handle_request{quantile="0.5", namespace="mynamespace"} > 500
+        for: 5m
+        labels:
+          severity: warning
+      - alert: openbao-HighResponseTime
+        annotations:
+          message: The response time of OpenBao is over 1s on average over the last 5 minutes.
+        expr: vault_core_handle_request{quantile="0.5", namespace="mynamespace"} > 1000
+        for: 5m
+        labels:
+          severity: critical
+```
+
+They also provide a [Grafana Dashboard](https://grafana.com/grafana/dashboards/23725-openbao/) for these metrics. I use [Grafana Operator](https://github.com/grafana/grafana-operator) to add this dashboard to my instance.
+
+#### Snapshot Agent
+
+Backup and disaster recovery are blocked behind the enterprise version of Vault, and so I had my own scripts to manage this process myself using the CLI and a CronJob. OpenBao is doing the same, but I probably trust their method a lot more than mine. Especially as the goal is the same: get snapshots into an S3 bucket.
+
+#### Configuration
+
+I run their CronJob daily in the morning like most of my backup jobs.
+
+```yaml
+snapshotAgent:
+  enabled: true
+  schedule: 0 4 * * *
+```
+
+The credentials Secret should have AWS_SECRET_ACCESS_KEY and AWS_ACCESS_KEY_ID inside.
+
+```yaml
+s3CredentialsSecret: 'my-s3-credentials'
+```
+
+In the next step the auth mode and role are created. Make sure those match what is in the values here.
+
+```yaml
+config:
+  baoAuthPath: kubernetes
+  baoRole: bao-snapshot
+```
+
+#### Auth, Role, and Policy
+
+A role and policy must be created for the agent to access OpenBao to create these snapshots. They have a guide to create this role [here](https://github.com/openbao/openbao-snapshot-agent/blob/main/docs/k8s-configuration.md), and the following is those series of commands. They must be executed once up and running and after initialization. I'll call out that moment later on.
+
+```bash
+bao auth enable kubernetes
+```
+
+```bash
+bao write auth/kubernetes/config \
+    kubernetes_host=https://kubernetes.default.svc:443
+```
+
+```bash
+bao write auth/kubernetes/role/bao-snapshot \
+    bound_service_account_names=openbao-snapshot \
+    bound_service_account_namespaces=openbao \
+    policies=snapshot \
+    ttl=1h
+```
+
+Then create the policy. It only needs 'read' on the snapshot path.
+
+```bash
+bao policy write snapshot - <<EOF
+path "sys/storage/raft/snapshot" {
+  capabilities = ["read"]
+}
+EOF
+```
+
+### Unseal
+
+Unsealing is the process of decrypting the storage used by OpenBao. There are a few plugins that auto unseal, but mostly these are for KMS providers in the cloud. For Vault, I used [vault-unseal](https://github.com/lrstanley/vault-unseal), and since OpenBao remains API compatible I can reuse it here.
+
+Otherwise, I would use the CLI and setup some kind of background job to do this for me. 3 parts of the 5 keys must be used to unseal. These keys get created as part of the initialization process later.
+
+```bash
+bao operator unseal <key>
+```
+
+#### vault-unseal
+
+vault-unseal is distributed as container. In Kubernetes run 3 separate deployments and give each only 2 of the 5 keys. In its config the nodes should be the services for each node, ie 'http://openbao-0.openbao-internal:8200'. They run in the background and will unseal if the node is sealed. This is done when the pod is restarted, such as updates or host restarts.
+
+#### Note on Security
+
+This keeps the keys as Secrets in Kubernetes and that makes it rather insecure. Auto unsealing is also a security risk. My justification is that since I am also creating Secrets using ESO I make the assumption the Kubernetes API is secure and accept the risk. In a more secure environment other considerations must be made.
+
+Another option is to use another OpenBao as a separate instance and use its [transit seal mechanism](https://openbao.org/docs/next/configuration/seal/transit/) to unseal each other. In the future I may have a secondary cluster and I would likely switch to using this.
+
+## Initialization
+
+On init the root token is generated alongside the 5 Shamir keys. The priority is to keep these secrets safe, very secure, and switch to using roles instead of the root token. That switch is in the next section where I use OIDC to login.
+
+Once deployed and running open a shell to the first pod and initialize it.
+
+```bash
+bao operator init
+```
+
+This might take a few seconds to return something, and that something looks like the following. Make sure to keep these safe, losing them means losing everything stored inside.
+
+```
+Unseal Key 1: <key>
+Unseal Key 2: <key>
+Unseal Key 3: <key>
+Unseal Key 4: <key>
+Unseal Key 5: <key>
+
+Initial Root Token: <token>
+```
+
+### Snapshot Agent
+
+Now would be the time to run the commands to enable the role and policy for the snapshot agent. You may need to login, use the root token above and enter it when prompted. I stay inside the pod for this.
+
+```bash
+bao login
+```
+
+## Authentication
+
+I use [Authentik](https://goauthentik.io/) in my homelab, and as I did in Vault, I enabled it here as well. Setting up the external provider is outside the scope here since all of them are fairly unique. For Authentik I followed [their steps for Vault](https://integrations.goauthentik.io/security/hashicorp-vault/) which worked here.
+
+Especially here in this section I have used placeholders as these are actively used secrets.
+
+Enable auth for OIDC and configure it.
+
+```bash
+bao auth enable oidc
+```
+
+```bash
+bao write auth/oidc/config \
+  oidc_discovery_url="https://authentik.company.com/application/o/<application_slug>/" \
+  oidc_client_id="<client id>" \
+  oidc_client_secret="<secret>" \
+  default_role="reader"
+```
+
+Add the default role seen above. Note: from OpenBao's documentation the 'vault' in the redirect URI is correct. This is for API compatibility.
+
+```bash
+bao write auth/oidc/role/reader \
+  bound_audiences="<client id>" \
+  allowed_redirect_uris="https://openbao.company.com/ui/vault/auth/oidc/oidc/callback" \
+  allowed_redirect_uris="https://openbao.company.com/oidc/callback" \
+  allowed_redirect_uris="http://localhost:8250/oidc/callback" \
+  user_claim="sub" \
+  policies="reader"
+```
+
+### Policy
+
+By default, I use a role with a policy that has read access to the default secret store. If this is not desirable set the policy to 'default' or create a different one.
+
+```bash
+bao policy write reader - <<EOF
+path "secret/metadata/*" {
+  capabilities = ["list"]
+}
+path "secret/data/*" {
+  capabilities = ["read", "list"]
+}
+path "auth/token/lookup-self" {
+  capabilities = ["read"]
+}
+EOF
+```
+
+There are other more advanced options such as tying groups from the OIDC provider to groups with policies in OpenBao. This would delegate access of OpenBao permissions to that external provider. What I end up doing is just creating a policy for myself with the permissions I need and adding it to my user. I don't need anything more complicated than that.
+
+Test and login from the UI. Keep the root token secure, but avoid using it unless absolutely necessary at this point.
+
+## Migration
+
+### Secret Engine
+
+The main reason I want to use this kind of secrets provider is for declarative use of secrets within my deployment charts. And for that I need two things: a simple key / value secret store and [External Secrets Operator](https://external-secrets.io/latest/).
+
+Enable the store. I put it at the 'secret' path and use version 2.
+
+```bash
+bao secrets enable -path=secret kv-v2
+```
+
+#### External Secrets Operator
+
+There are a number of ways to set up authentication, but since we have Kubernetes auth enabled already that seems the best one to choose.
+
+Add a ClusterSecretStore. The provider is Vault, and I'll also use ESO's service account.
+
+```yaml
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: openbao
+  namespace: { { .Release.Namespace } }
+  labels:
+    app.kubernetes.io/name: openbao
+    app.kubernetes.io/instance: { { .Release.Name } }
+    app.kubernetes.io/part-of: { { .Release.Name } }
+spec:
+  provider:
+    vault:
+      server: http://openbao-internal.openbao:8200
+      path: secret
+      version: v2
+      auth:
+        kubernetes:
+          mountPath: kubernetes
+          role: external-secrets
+          serviceAccountRef:
+            name: external-secrets
+            namespace: { { .Release.Namespace } }
+            audiences:
+              - openbao
+```
+
+Then create the role. I generally prefer it when everything is named the same, easier to follow.
+
+```bash
+bao write auth/kubernetes/role/external-secrets \
+    bound_service_account_names=external-secrets \
+    bound_service_account_namespaces=external-secrets \
+    policies=external-secrets \
+    ttl=1h
+```
+
+The policy isn't complicated. I only want it to read the secret path I created earlier.
+
+```bash
+bao policy write external-secrets - <<EOF
+path "secret/metadata/*" {
+  capabilities = ["list"]
+}
+path "secret/data/*" {
+  capabilities = ["read", "list"]
+}
+EOF
+```
+
+### SSH Engine
+
+I also use OpenBao as a certificate authority for any hosts I have ssh enabled, such as my Synology NAS or RaspberryPis. I configure the ssh servers on those hosts to trust the certificates signed by the key in OpenBao. This means I don't distribute my own keys to any hosts, instead I sign my keys from OpenBao and the host trusts that signed key. I also set the certificates to be valid for a short period of time, such as 30 minutes, which increases the security.
+
+Effectively this delegates the authorization step to OpenBao as to run the commands to sign the key I must have permissions and login to OpenBao. Though since I also delegate to Authentik in essence this creates a chain of trust to my Authentik user.
+
+#### Enable and Configure
+
+Create the new secrets engine with defaults.
+
+```bash
+bao secrets enable -path=ssh-client-signer ssh
+```
+
+And make sure to update the policy for your user to access this new engine.
+
+```
+path "ssh-client-signer/*" {
+  capabilities = ["create", "read", "update", "delete", "list", "patch"]
+}
+```
+
+I generate my own keys with ssh-keygen. OpenBao only supports using RSA instead of elliptic curve. It's also possible to let OpenBao to generate the keys for you.
+
+```bash
+ssh-keygen -t rsa -C "email@email.com"
+```
+
+Upload those keys to OpenBao. These are not paths here, but the contents.
+
+```bash
+bao write ssh-client-signer/config/ca \
+    private_key="..." \
+    public_key="..."
+```
+
+#### Host Configuration
+
+Thanks to the wonders of public key encryption all that needs to be distributed is the public key to the hosts. The host only needs a network connection to the OpenBao endpoint, either a direct connection to the service at port 8200 or configure ingress or route.
+
+Note the output file, this is where sshd will look.
+
+```bash
+curl -o /etc/ssh/trusted-user-ca-keys.pem https://bao.company.com/v1/ssh-client-signer/public_key
+```
+
+Then let sshd trust the public key. I add this to the very bottom. It's not an option that is part of the default file.
+
+```
+# /etc/ssh/sshd_config
+# ...
+TrustedUserCAKeys /etc/ssh/trusted-user-ca-keys.pem
+```
+
+Restart sshd for it to pick up this new config.
+
+#### Client Signing
+
+On all my hosts I use a common username that is what I entered in "default_user". It's important to make sure the user that is used to sign matches what is on the host. I would say its good practice to name the role after the username.
+
+```bash
+bao write ssh-client-signer/roles/username -<<"EOH"
+{
+  "algorithm_signer": "rsa-sha2-512",
+  "allow_user_certificates": true,
+  "allowed_users": "*",
+  "allowed_extensions": "permit-pty,permit-port-forwarding",
+  "default_extensions": {
+    "permit-pty": ""
+  },
+  "key_type": "ca",
+  "default_user": "username",
+  "ttl": "30m0s"
+}
+EOH
+```
+
+Use that role to sign your local ssh key. While all prior commands could be run from either locally or in a shell inside the pod, this needs to be local, and will be run often. Login to OpenBao if this is the first time running locally. The output is a new file that should match the name of the key to sign and end with '-cert'. Ssh will find this pattern and use it for authentication automatically.
+
+```bash
+bao write -address="https://bao.company.com" -field=signed\_key ssh-client-signer/sign/username-role public\_key=@$HOME/.ssh/id\_rsa.pub > ~/.ssh/id\_rsa-cert.pub
+```
+
+What I end up doing is aliasing this inside my .zshrc so I can just run 'bao-renew' to refresh my cert. This way if I need to sign with different roles or to different keys I can create variations of this alias and keep things easy to remember and type.
+
+```
+# Bao
+export BAO_ADDR="https://bao.company.com"
+alias bao-renew='bao write -field=signed_key ssh-client-signer/sign/username-role public_key=@$HOME/.ssh/id_rsa.pub > ~/.ssh/id_rsa-cert.pub'
+```
+
+My ssh login workflow ends up like this:
+
+```bash
+$ bao-renew
+$ ssh synology
+```
+
+### Moving Secrets
+
+At this point OpenBao is now operational and ready to be used for both Kubernetes secrets and ssh signing. Also configured to have snapshots and to auto unseal.
+
+Since I'm migrated from Vault what's left is a lot of copying, changing paths, sorting, organizing, and all kinds of tedious manual tasks. But I can break this up into smaller pieces, switching over a few apps at a time until all are done. Occasionally, and typically annually, I already do a pass on all my infrastructure code to check for any improvements, drifted syntax or formatting style, updated Chart values, etc. I used this kind of "flow" to make the switch over too.
+
+I was thinking about adding some notes or details here, but nothing really came up to point out. More generally I will recommend organizing for consistency and predictability. My general rule is to place secretes in the namespace or path of the origin. So if I have a secret from DigitalOcean, I will use the path /digital-ocean/'project'/'reference'.
+
+## Conclusion
+
+While this can be a little complicated to set up I think it's very useful to use all the way down to a homelab. Another option I see used is [SOPS](https://github.com/getsops/sops), which is encryption inside the files themselves. These encrypted secrets then get committed to git and unencrypted on deployment, such as with a plugin in [ArgoCD](https://argoproj.github.io/cd/). This has much less overhead, with the main challenge being the management and control of the keys.
+
+But I like using OpenBao as a secret provider. It feels much more "how it's done" than other options. And once it's up and running it's pretty dependable in my experience. I'm looking forward to the community driven development of OpenBao as many features are either ignored or locked behind Enterprise licensing in Vault. The future for OpenBao looks good.

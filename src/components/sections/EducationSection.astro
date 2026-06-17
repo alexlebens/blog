@@ -1,65 +1,60 @@
 ---
-import { readItems } from '@directus/sdk';
-
-import type { Education, Certificate} from '@lib/directusTypes';
+import type { EducationEntry, CertificateEntry } from '@types/data';
 
 import EducationCard from '@components/cards/EducationCard.astro';
-import directus from '@lib/directus';
+import { resolveLogo } from '@/scripts/logos';
 
-const educations = ((await directus.request(
-  readItems('site_education' as any, {
-    fields: ['*'],
-    sort: ['-graduationDate'],
-  })
-)) as unknown) as Education[];
+import educationsDataRaw from '@content/data/education.json';
+import certificatesDataRaw from '@content/data/certificates.json';
 
-const certificates = ((await directus.request(
-  readItems('site_certificate' as any, {
-    fields: ['*'],
-    sort: ['-issuerDate'],
-  })
-)) as unknown) as Certificate[];
+const educationsData = educationsDataRaw as EducationEntry[];
+const certificatesData = certificatesDataRaw as CertificateEntry[];
+
+const educations = educationsData.sort(
+  (a, b) => new Date(b.graduationDate).getTime() - new Date(a.graduationDate).getTime()
+);
+const certificates = certificatesData.sort(
+  (a, b) => new Date(b.issuerDate).getTime() - new Date(a.issuerDate).getTime()
+);
 ---
 
 <section class:list={['flex flex-col gap-4', Astro.props.className]}>
-  <h3 class="smooth-reveal card-text-header flex relative items-center w-full gap-3 pb-5">
-    Education
-  </h3>
+  <h3 class="smooth-reveal card-text-header relative flex w-full items-center gap-3 pb-5">Education</h3>
   <div class="mx-8">
-    <h4 class="smooth-reveal card-text-header-minor pt-5">
-      College
-    </h4>
-    <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-4 py-3">
-      {educations.map((education: Education) => (
-      <EducationCard
-        topic={education.institution}
-        area={education.area}
-        date={education.graduationDate}
-        url={education.url}
-        logoUrlLight={education.logo}
-        logoUrlDark={education.logoDark}
-      />
-      ))}
+    <h4 class="smooth-reveal card-text-header-minor pt-5">College</h4>
+    <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
+      {
+        educations.map((education) => (
+          <EducationCard
+            topic={education.institution}
+            area={education.area}
+            date={education.graduationDate}
+            url={education.url}
+            logoLight={resolveLogo(education.logo)}
+            logoDark={resolveLogo(education.logoDark)}
+          />
+        ))
+      }
     </div>
   </div>
 
-  {certificates.length > 0 && (
-  <div class="mx-8">
-    <h4 class="smooth-reveal card-text-header-minor pt-8">
-      Certificates
-    </h4>
-    <div class="grid md:grid-cols-2 sm:grid-cols-1 gap-4 py-3">
-      {certificates.map((certificate: Certificate) => (
-      <EducationCard
-        topic={certificate.name}
-        area={certificate.issuer}
-        date={certificate.issuerDate}
-        url={certificate.url}
-        logoUrlLight={certificate.logo}
-        logoUrlDark={certificate.logoDark}
-      />
-      ))}
-    </div>
-  </div>
-  )}
+  {
+    certificates.length > 0 && (
+      <div class="mx-8">
+        <h4 class="smooth-reveal card-text-header-minor pt-8">Certificates</h4>
+        <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
+          {certificates.map((certificate) => (
+            <EducationCard
+              topic={certificate.name}
+              area={certificate.issuer}
+              date={certificate.issuerDate}
+              url={certificate.url}
+              logoLight={resolveLogo(certificate.logo)}
+              logoDark={resolveLogo(certificate.logoDark)}
+            />
+          ))}
+        </div>
+      </div>
+    )
+  }
 </section>

@@ -20,4 +20,4 @@ yarn-error.log*
 
 # ide
 .vscode/
-site-profile.code-workspace
+blog.code-workspace

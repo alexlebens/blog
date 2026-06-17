@@ -1,0 +1,72 @@
+export interface AboutEntry {
+  title: string;
+  body: string;
+}
+
+export interface AboutData {
+  all: AboutEntry;
+  blog: AboutEntry;
+  categories: AboutEntry;
+  description: AboutEntry;
+  me: AboutEntry;
+}
+
+export interface CategoryEntry {
+  title: string;
+  description: string;
+  logoLight: string;
+  logoDark: string;
+}
+
+export type CategoryData = {
+  [key: string]: CategoryEntry;
+};
+
+export interface EducationEntry {
+  id: string;
+  institution: string;
+  url: string;
+  area: string;
+  studyType: string;
+  graduationDate: string;
+  logo: string;
+  logoDark: string;
+}
+
+export interface CertificateEntry {
+  id: string;
+  name: string;
+  issuer: string;
+  url: string;
+  issuerDate: string;
+  logo: string;
+  logoDark: string;
+}
+
+export interface ExperienceEntry {
+  startDate: string;
+  endDate: string | null;
+  position: string;
+  name: string;
+  url?: string;
+  location?: string;
+  location_type?: string;
+  summary?: string;
+  responsibilities?: string[];
+  achievements?: string[];
+  skills?: string[];
+}
+
+export interface ProjectEntry {
+  name: string;
+  description: string;
+  source: string;
+  highlights: string[];
+  isActive?: boolean;
+}
+
+export interface SkillEntry {
+  title: string;
+  icon: string;
+  level: number;
+}

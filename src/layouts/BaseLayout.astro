@@ -1,14 +1,13 @@
 ---
-import { Font } from "astro:assets";
-
-import { readSingleton } from '@directus/sdk';
+import { Font } from 'astro:assets';
 
 import BaseHead from '@components/BaseHead.astro';
 import Footer from '@components/Footer.astro';
 import Header from '@components/Header.astro';
-import directus from '@lib/directus';
 
 import '@styles/global.css';
+
+import { Global } from '@src/config';
 
 interface Props {
   title?: string;
@@ -18,11 +17,9 @@ interface Props {
   structuredData?: object;
 }
 
-const { title, description = 'Alex Lebens', ogImage, lang = 'en', structuredData } = Astro.props;
+const { title, description = Global.name, ogImage, lang = 'en', structuredData } = Astro.props;
 
-const global = await directus.request(readSingleton('site_global'));
-
-const normalizeTitle = !title ? global.name : `${title} | ${global.name}`;
+const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
 ---
 
 <html lang={lang}>
@@ -35,7 +32,7 @@ const normalizeTitle = !title ? global.name : `${title} | ${global.name}`;
       title={normalizeTitle}
       description={description}
       ogImage={ogImage}
-      ogTitle={title === '' ? global.name : title}
+      ogTitle={title === '' ? Global.name : title}
       ogDescription={description}
       structuredData={structuredData}
     />
@@ -65,50 +62,47 @@ const normalizeTitle = !title ? global.name : `${title} | ${global.name}`;
     <!-- Rybbit Tracking Snippet -->
     <script
       src="https://rybbit.alexlebens.dev/api/script.js"
-      data-site-id={global.rybbit_site_id}
-      defer
-    ></script>
+      data-site-id={Global.rybbitSiteID}
+      defer></script>
   </head>
 
-  <body class="bg-background selection:bg-yellow-400 m-0 p-0 overflow-hidden">
-
+  <body class="bg-background m-0 overflow-hidden p-0 selection:bg-yellow-400">
     <!-- Sliding backgrounds -->
-    <div class="bg"/>
-    <div class="bg bg2"/>
-    <div class="bg bg3"/>
+    <div class="bg"></div>
+    <div class="bg bg2"></div>
+    <div class="bg bg3"></div>
 
     <!-- Fixed header -->
     <Header />
 
     <!-- Main body -->
-    <div id="reset-scroll" class="mask-container w-screen h-screen overflow-y-auto overflow-x-hidden">
+    <div
+      id="reset-scroll"
+      class="mask-container h-screen w-screen overflow-x-hidden overflow-y-auto"
+    >
       <main>
-
         <!-- Content -->
-        <div class="grow w-full max-w-(--breakpoint-2xl) px-4 sm:px-6 lg:px-8 py-20 mx-auto">
+        <div class="mx-auto w-full max-w-(--breakpoint-2xl) grow px-4 py-20 sm:px-6 lg:px-8">
           <slot />
         </div>
 
         <!-- Footer -->
         <Footer />
-
       </main>
     </div>
 
     <!-- Load Preline -->
     <script>
-      import "preline";
+      import 'preline';
       if (window.HSStaticMethods) {
         window.HSStaticMethods.autoInit();
       }
-      document.addEventListener("swup:page:view", () => {
+      document.addEventListener('swup:page:view', () => {
         if (window.HSStaticMethods) {
           window.HSStaticMethods.autoInit();
         }
       });
     </script>
-
-
   </body>
 </html>
 
@@ -183,13 +177,19 @@ const normalizeTitle = !title ? global.name : `${title} | ${global.name}`;
   .bg {
     animation: slide 25s ease-in-out infinite alternate;
     will-change: transform;
-    background-image: linear-gradient(-55deg, var(--color-background-1) 33.3%, var(--color-background-2) 33.3%, var(--color-background-2) 66.6%, var(--color-background-3) 66.6%);
+    background-image: linear-gradient(
+      -55deg,
+      var(--color-background-1) 33.3%,
+      var(--color-background-2) 33.3%,
+      var(--color-background-2) 66.6%,
+      var(--color-background-3) 66.6%
+    );
     filter: blur(40px);
     top: 0;
     bottom: 0;
     left: -70%;
     right: -70%;
-    opacity: .5;
+    opacity: 0.5;
     position: fixed;
     z-index: -1;
   }

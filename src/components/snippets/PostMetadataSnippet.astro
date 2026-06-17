@@ -1,77 +1,80 @@
 ---
 import getReadingTime from 'reading-time';
-
-import type { Post } from '@lib/directusTypes';
+import type { CollectionEntry } from 'astro:content';
 
 import Logo from '@components/images/Logo.astro';
+import { resolveLogo } from '@/scripts/logos';
 import { formatShortDate, formatDate } from '@/scripts/time';
-import { getDirectusImageURL } from '@/scripts/url';
+
+import categoriesData from '@content/data/categories.json';
 
 interface Props {
-  post: Post;
+  post: CollectionEntry<'blog'>;
   enableCategoryLink?: boolean;
   dateFormat?: 'short' | 'long';
 }
 
 const { post, enableCategoryLink = true, dateFormat = 'short' } = Astro.props;
 
-const readingTime = getReadingTime(post.content || '');
+const readingTime = getReadingTime(post.body || '');
+const categoryData = post.data.category ? (categoriesData as any)[post.data.category as string] : null;
+const category = categoryData ? { id: post.data.category, data: categoryData } : null;
 ---
 
-<ol class="flex items-center justify-start card-text-description text-sm whitespace-nowrap gap-2 sm:gap-0 overflow-hidden">
-  {post.category && (
+<ol
+  class="card-text-description flex items-center justify-start gap-2 overflow-hidden text-sm whitespace-nowrap sm:gap-0"
+>
+  {
+    category && (
+      <li class="inline-flex items-center">
+        {enableCategoryLink ? (
+          <a
+            class="hover:card-hover-text-description inline-flex items-center overflow-hidden"
+            href={`/categories/${category.id}`}
+            data-astro-prefetch
+          >
+            <div class="flex shrink-0 flex-row items-center">
+              <div class="mr-2">
+                <Logo
+                  srcLight={resolveLogo(category.data.logoLight)!}
+                  srcDark={resolveLogo(category.data.logoDark || category.data.logoLight)!}
+                  alt={`Logo of ${category.data.title}`}
+                  width={18}
+                  height={18}
+                />
+              </div>
+              {category.data.title}
+            </div>
+          </a>
+        ) : (
+          <div class="inline-flex items-center overflow-hidden">
+            <div class="flex shrink-0 flex-row items-center">
+              <div class="mr-2">
+                <Logo
+                  srcLight={resolveLogo(category.data.logoLight)!}
+                  srcDark={resolveLogo(category.data.logoDark || category.data.logoLight)!}
+                  alt={`Logo of ${category.data.title}`}
+                  width={18}
+                  height={18}
+                />
+              </div>
+              {category.data.title}
+            </div>
+          </div>
+        )}
+      </li>
+    )
+  }
   <li class="inline-flex items-center">
-    {enableCategoryLink ? (
-    <a
-      class="inline-flex items-center hover:card-hover-text-description overflow-hidden"
-      href={`/categories/${post.category.slug}`}
-      data-astro-prefetch
-    >
-      <div class="flex flex-row items-center shrink-0">
-        <div class="mr-2">
-          <Logo
-            srcLight={getDirectusImageURL(post.category.logoLight)}
-            srcDark={getDirectusImageURL(post.category.logoDark)}
-            alt={`Logo of ${post.category.title}`}
-            width={18}
-            height={18}
-          />
-        </div>
-        {post.category.title}
-      </div>
-    </a>
-    ) : (
-    <div class="inline-flex items-center overflow-hidden">
-      <div class="flex flex-row items-center shrink-0">
-        <div class="mr-2">
-          <Logo
-            srcLight={getDirectusImageURL(post.category.logoLight)}
-            srcDark={getDirectusImageURL(post.category.logoDark)}
-            alt={`Logo of ${post.category.title}`}
-            width={18}
-            height={18}
-          />
-        </div>
-        {post.category.title}
-      </div>
-    </div>
-    )}
-  </li>
-  )}
-  <li class="inline-flex items-center">
-    <span class="shrink-0 mx-2">
-      /
-    </span>
+    <span class="mx-2 shrink-0"> / </span>
   </li>
   <li class="inline-flex items-center">
     <span class="shrink-0 overflow-hidden">
-      {dateFormat === 'short' ? formatShortDate(post.published_date) : formatDate(post.published_date)}
+      {dateFormat === 'short' ? formatShortDate(post.data.publishedDate) : formatDate(post.data.publishedDate)}
     </span>
   </li>
   <li class="inline-flex items-center">
-    <span class="shrink-0 mx-2">
-      /
-    </span>
+    <span class="mx-2 shrink-0"> / </span>
   </li>
   <li class="inline-flex items-center">
     <span class="shrink-0 overflow-hidden">

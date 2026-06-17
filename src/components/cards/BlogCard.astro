@@ -1,13 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-
-import type { Post } from '@lib/directusTypes';
+import type { CollectionEntry } from 'astro:content';
 
 import PostMetadataSnippet from '@/components/snippets/PostMetadataSnippet.astro';
-import { getDirectusImageURL } from '@/scripts/url';
 
 interface Props {
-  post: Post;
+  post: CollectionEntry<'blog'>;
 }
 
 const { post } = Astro.props;
@@ -15,25 +13,26 @@ const { post } = Astro.props;
 
 <div class="smooth-reveal-cards group flex flex-col">
   <a
-    class="card-base border-none! h-full flex flex-col"
-    href={`/blog/${post.slug}/`}
+    class="card-base flex h-full flex-col border-none!"
+    href={`/blog/${post.id}/`}
     data-astro-prefetch
   >
-    <div class="relative shrink-0 rounded-t-xl w-full overflow-hidden before:absolute before:inset-x-0 before:z-1 before:size-full">
+    <div
+      class="relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full"
+    >
       <Image
-        class="rounded-t-xl h-64 w-full object-cover"
-        src={getDirectusImageURL(post.image)}
-        alt={post.image_alt}
+        class="h-64 w-full rounded-t-xl object-cover"
+        src={post.data.image!}
+        alt={post.data.imageAlt || post.data.title}
         draggable="false"
         loading="eager"
         format="webp"
-        inferSize={true}
       />
     </div>
-    <div class="flex flex-col flex-1 rounded-xl p-4 md:p-5 mx-1 mb-2">
-      <div class="flex flex-row items-center mb-8">
+    <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
+      <div class="mb-8 flex flex-row items-center">
         <h3 class="card-text-title card-hover-text-title text-2xl">
-          {post.title}
+          {post.data.title}
         </h3>
       </div>
       <div class="mt-auto">

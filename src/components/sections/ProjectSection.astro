@@ -1,32 +1,29 @@
 ---
-import { readItems } from '@directus/sdk';
-
-import type { Project } from '@lib/directusTypes';
+import type { ProjectEntry } from '@types/data';
 
 import HighlightsCard from '@components/cards/HighlightsCard.astro';
-import directus from '@lib/directus';
 
-const projects = ((await directus.request(
-  readItems('site_projects' as any, {
-    fields: ['*'],
-    sort: ['-isActive'],
-  })
-)) as unknown) as Project[];
+import projectsDataRaw from '@content/data/projects.json';
+
+const projects = (projectsDataRaw as ProjectEntry[]).sort((a, b) => {
+  if (a.isActive === b.isActive) return 0;
+  return a.isActive ? -1 : 1;
+});
 ---
 
 <section class:list={['flex flex-col gap-y-8', Astro.props.className]}>
-  <h3 class="smooth-reveal card-text-header flex relative items-center w-full gap-3 pb-5">
-    Projects
-  </h3>
+  <h3 class="smooth-reveal card-text-header relative flex w-full items-center gap-3 pb-5">Projects</h3>
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 print:flex print:flex-col">
-    {projects.map((project: Project) => (
-    <HighlightsCard
-      title={project.name}
-      description={project.description}
-      url={project.source}
-      highlights={project.highlights}
-      visitSource={true}
-    />
-    ))}
+    {
+      projects.map((project) => (
+        <HighlightsCard
+          title={project.name}
+          description={project.description}
+          url={project.source}
+          highlights={project.highlights}
+          visitSource={true}
+        />
+      ))
+    }
   </div>
 </section>

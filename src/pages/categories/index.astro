@@ -1,39 +1,19 @@
 ---
-import { readSingleton } from '@directus/sdk';
-
+import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroSection from '@components/sections/HeroSection.astro';
 import CategorySection from '@components/sections/CategorySection.astro';
-import BaseLayout from '@layouts/BaseLayout.astro';
-import directus from '@lib/directus';
 
-const global = await directus.request(readSingleton('site_global'));
+import { getSEO } from '@src/config';
+import aboutData from '@content/data/about.json';
+
+const entry = { data: { title: aboutData.categories.title }, body: aboutData.categories.body };
 ---
 
-<BaseLayout
-  title="All Categories"
-  description={global.about_categories}
-  structuredData={{
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    inLanguage: 'en-US',
-    '@id': Astro.url.href,
-    url: Astro.url.href,
-    name: `All Categories | ${global.name}`,
-    description: global.about_categories,
-    isPartOf: {
-      '@type': 'WebSite',
-      url: global.site_url,
-      name: global.name,
-      description: global.about,
-    },
-  }}
->
-
+<BaseLayout {...getSEO(entry?.data.title || 'Categories', entry?.body || '', Astro.url)}>
   <HeroSection
-    title="Categories"
-    subTitle={global.about_categories}
+    title={entry?.data.title || 'Categories'}
+    subTitle={entry?.body || ''}
   />
 
   <CategorySection />
-
 </BaseLayout>

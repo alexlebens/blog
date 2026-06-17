@@ -1,52 +1,27 @@
 ---
-import { readItems, readSingleton } from '@directus/sdk';
+import { getCollection } from 'astro:content';
 
-import type { Post } from '@lib/directusTypes';
-
+import BaseLayout from '@layouts/BaseLayout.astro';
 import HeroSection from '@components/sections/HeroSection.astro';
 import SelectedPostsSection from '@components/sections/SelectedPostsSection.astro';
 import RecentPostsSection from '@components/sections/RecentPostsSection.astro';
-import BaseLayout from '@layouts/BaseLayout.astro';
-import directus from '@lib/directus';
 
-const global = await directus.request(readSingleton('site_global'));
-const posts = await directus.request(
-  readItems('posts', {
-    filter: { published: { _eq: true } },
-    fields: ['*', { category: ['*'] }],
-    sort: ['-published_date'],
-  })
-);
+import { getSEO } from '@src/config';
+import aboutData from '@content/data/about.json';
 
-const selectedPosts: Post[] = posts.filter((p) => p.selected).slice(0, 4);
-const recentPosts: Post[] = posts.filter(
-  (p) => !selectedPosts.some((selected) => selected.slug === p.slug)
-  ).slice(0, 9);
+const entry = { data: { title: aboutData.blog.title }, body: aboutData.blog.body };
+const posts = await getCollection('blog', ({ data }) => {
+  return data.published !== false;
+});
+posts.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+const selectedPosts = posts.filter((p) => p.data.selected).slice(0, 4);
+const recentPosts = posts.filter((p) => !selectedPosts.some((selected) => selected.id === p.id)).slice(0, 9);
 ---
 
-<BaseLayout
-  title="Blog"
-  description={global.about_blog}
-  structuredData={{
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    inLanguage: 'en-US',
-    '@id': Astro.url.href,
-    url: Astro.url.href,
-    name: `Blog | ${global.name}`,
-    description: global.about_blog,
-    isPartOf: {
-      '@type': 'WebSite',
-      url: global.site_url,
-      name: global.name,
-      description: global.about,
-    },
-  }}
->
-
+<BaseLayout {...getSEO(entry?.data.title || 'Blog', entry?.body || '', Astro.url)}>
   <HeroSection
-    title="Blog"
-    subTitle={global.about_blog}
+    title={entry?.data.title || 'Blog'}
+    subTitle={entry?.body || ''}
   />
 
   <SelectedPostsSection posts={selectedPosts} />
@@ -55,5 +30,4 @@ const recentPosts: Post[] = posts.filter(
     posts={recentPosts}
     title="Recent Posts"
   />
-
 </BaseLayout>

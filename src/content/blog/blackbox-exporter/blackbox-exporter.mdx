@@ -1,0 +1,209 @@
+---
+title: Blackbox Exporter, a endpoint monitoring tool
+description: Generates metrics to monitor and alert for unhealthy websites
+category: 'tool'
+tags: ['Metrics', 'Prometheus', 'Alertmanager']
+published: true
+selected: true
+publishedDate: 2026-05-29T02:18:48
+updatedDate: 2026-05-30T21:50:45
+image: ./cover-1.png
+imageAlt: Logo for Prometheus metrics
+imageSecond: ./cover-2.png
+imageSecondAlt: Grafana dashboard for Blackbox metrics
+---
+
+One of the most important steps in running any level of homelab is monitoring. Though that's probably true for most systems.
+
+I use a few different tools to monitor my applications running in my homelab. Alongside UIs like [ArgoCD](https://argoproj.github.io/cd/) and [Headlamp](https://github.com/kubernetes-sigs/headlamp) I automate monitoring with [Gatus](https://github.com/TwiN/gatus) and [Prometheus](https://prometheus.io/) with [Alertmanager](https://github.com/prometheus/alertmanager) to send notifications through [ntfy](https://github.com/binwiederhier/ntfy). In Kubernetes I use the [kube-prometheus-stack Helm chart](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) as the 'anchor' for Prometheus. [Grafana-Operator](https://github.com/grafana/grafana-operator) manages the dashboards I create for metric emitting applications.
+
+Prometheus can turn into a fairly complex system, so I have been using something else for the simpler task of uptime monitoring. Gatus is an endpoint monitoring service that can be declaratively configured which follows with keeping everything in version control. And once I had it up and running it's incredibly low maintenance and reliable to get notifications if any of my applications were no longer reachable. But I know Prometheus has an equivalent called [Blackbox exporter](https://github.com/prometheus/blackbox_exporter) and I thought I should learn how to use it. However I don't expect to decommission Gatus right away, and I may end up sticking with it side by side.
+
+## Deployment
+
+The first step, like many, is to get up and running. The Prometheus community maintains [a Helm chart](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-blackbox-exporter) in the same repo as the [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) that I use for Prometheus, which makes this an excellent place to start.
+
+### Overview
+
+The way the Blackbox exporter works is in two parts. First it needs configuration to tell it what to monitor, then it needs ServiceMonitors to tell Prometheus how to scrape and generate metrics. After that it's now integrated into the wider Prometheus system and I can create PrometheusRules to alert on those metrics, ensure Alertmanager sends out notifications for them, and a Grafana dashboard to view historical metrics.
+
+### Dependent Chart
+
+Like the rest of my apps I take this external chart as a dependency, as can be [viewed here](https://gitea.alexlebens.dev/alexlebens/infrastructure/src/branch/main/clusters/cl01tl/helm/kube-prometheus-stack/Chart.yaml). In my pattern I use ArgoCD and have a ApplicationSet generator that creates an Application for each Helm chart that defines a namespace. I group namespaces by application, in the case here I have it as kube-prometheus-stack. Since Blackbox is tightly coupled to Prometheus I add it to the same namespace and subsequently the namespace's chart.
+
+### Values
+
+With the Blackbox chart added it needs values to configure. I added the image for Renovate to track, some basic resource requests ([no limits](https://home.robusta.dev/blog/stop-using-cpu-limits)), and 3 replicas for high availability and distributed workload.
+
+I also have the config set as an existing secret. While this is also possible to set the config in the values directly, I want to keep them as a secret in case I need to make use authentication at any of my endpoints and that will require adding those secrets in the config itself.
+
+```yaml
+prometheus-blackbox-exporter:
+  revisionHistoryLimit: 3
+  image:
+    registry: quay.io
+    repository: prometheus/blackbox-exporter
+    tag: v0.28.0
+  resources:
+    requests:
+      cpu: 1m
+      memory: 50Mi
+  replicas: 3
+  configExistingSecretName: existing-secret-name
+```
+
+### Config
+
+While the full config I keep as a secret, I have the following below as a simple example I what I have configured that doesn't need a secret. This does a simple GET to the endpoint and since valid_status_codes is empty any 2xx status code is accepted as healthy. The timeout here lower than the scrape config, as will be configured in the next section.
+
+```yaml
+modules:
+  http_2xx:
+    prober: http
+    timeout: 8s
+    http:
+      valid_http_versions: ['HTTP/1.1', 'HTTP/2.0']
+      valid_status_codes: []
+      method: GET
+      no_follow_redirects: false
+```
+
+A complete example can be found [here](https://github.com/prometheus/blackbox_exporter/blob/master/example.yml) in the Blackbox exporter repo and shows all the many, many ways this can be used.
+
+### ServiceMonitor
+
+With the configuration defined, it's time to tell Prometheus to scrap it and generate metrics.
+
+I have it set to run the scrape every 15s and a slightly higher timeout then the config above at 10s. Under params I set what module is being used. Here its just 'http_2xx'. Then configured the name, url, and hostname per endpoint.
+
+This then generates a few metrics with an important one called `probe_success`. This metric can be used next to create alerts.
+
+```yaml
+serviceMonitor:
+  selfMonitor:
+    enabled: true
+  enabled: true
+  targets:
+    - name: example
+      url: http://example.com/healthz
+      hostname: example.com
+      interval: 15s
+      scrapeTimeout: 10s
+      module: http_2xx
+```
+
+### PrometheusRule
+
+Since we want to be notified if any of these endpoints go down, become unhealthy, or otherwise have undesirable states, we use PrometheusRule CRDs to configure Alertmanager. This is a generic rule that will trigger if any of the above targets becomes unhealthy. Though specifically if the metric `probe_success` returns a 0.
+
+```yaml
+prometheusRule:
+  enabled: true
+  rules:
+    - alert: EndpointDown
+      expr: probe_success == 0
+      for: 60s
+      labels:
+        severity: critical
+      annotations:
+        summary: 'Endpoint {{ $labels.instance }} is down'
+        description: 'Failed to probe {{ $labels.instance }} for more than 30 seconds.'
+```
+
+## Alertmanager
+
+To get a notification from Alertmanager I use ntfy. However, there is not a method to directly send to ntfy with a format it can read, so I use a [bridge](https://hub.xenrox.net/~xenrox/ntfy-alertmanager/) to make this possible.
+
+### Configuration
+
+In the values for Alertmanager in the kube-prometheus-stack chart I have the following for my receiver. This configures a webhook to send authenticated messages to the bridge.
+
+```yaml
+alertmanager:
+  config:
+    receivers:
+      - name: ntfy
+        webhook_configs:
+          - url: http://ntfy-alertmanager.kube-prometheus-stack:80
+            http_config:
+              basic_auth:
+                username: ntfy-alertmanager
+                password_file: /etc/alertmanager/secrets/alertmanager-ntfy-config/ntfy_password
+```
+
+### Bridge
+
+Deployment of the bridge is fairly easy. I have a Deployment that runs the container and mounts the configuration. Then a Service to route messages from Alertmanager to the pod.
+
+The bridge has its own configuration which translates Alertmanager's webhook format into one that ntfy uses. This should be a secret, and I've removed secrets in the example below. If fairly straight forward "glue" config with the main customization under labels changing how ntfy will present the message. I like the rotating_light for anything really urgent.
+
+```
+http-address :8080
+base-url http://ntfy-alertmanager.kube-prometheus-stack:8080
+log-level info
+alert-mode single
+user << webhook user >>
+password << webhook password >>
+
+labels {
+    order "severity"
+
+    severity "critical" {
+        priority 4
+        tags "rotating_light"
+    }
+
+    severity "warning" {
+        priority 3
+    }
+
+    severity "info" {
+        priority 1
+    }
+}
+
+resolved {
+    tags "resolved"
+    priority 1
+}
+
+ntfy {
+    topic https://ntfy.ntfy/alertmanager
+    access-token << ntfy access token >>
+}
+
+cache {
+    type redis
+    duration 24h
+    redis-url redis://localhost:6379/0
+}
+```
+
+## Grafana
+
+And lastly a dashboard in Grafana. I started using [this dashboard](https://grafana.com/grafana/dashboards/13659-blackbox-exporter-http-prober/) as base and I made a few small tweaks. Because I use Grafana Operator I can define my dashboard as a CRD. I keep my dashboard jsons in a separate git repo, so I point the url at the raw data file. The resync and cache options are necessary to make sure it automatically keeps up to date if I push changes to that repo.
+
+```yaml
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: grafana-dashboard-blackbox
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: grafana-dashboard-blackbox
+    {{- include "custom.labels" . | nindent 4 }}
+spec:
+  instanceSelector:
+    matchLabels:
+      app: grafana-main
+  contentCacheDuration: 6h
+  folderUID: grafana-folder-service
+  resyncPeriod: 6h
+  url: http://gitea-http.gitea:3000/alexlebens/grafana-dashboards/raw/branch/main/dashboards/service/blackbox.json
+```
+
+## Conclusion
+
+This is quite a chain of services rolling into one after the other just to deliver a notification to my phone if an outage goes down. Setting this up would be even hard if I had to setup Prometheus from scratch. Meanwhile Gatus does all of this by itself and even has a rather nice looking dashboard of its own. Since I've liked Gatus and it's been fairly reliable I intend to keep them running side by side to see if there are any variances.
+
+Right away I am leaning towards keeping Gatus. It would be able to keep me alert as an out-of-band system that doesn't rely on the whole Prometheus stack. However I've never really had issues with Prometheus either. So I'll be putting these head to head and see what I prefer. In the end I'll still come out ahead as a learning experience at least.
