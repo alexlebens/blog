@@ -1,0 +1,111 @@
+---
+title: Backing up to Backblaze
+description: Migration of my external backups to Backblaze
+category: 'cloud'
+tags: ['Homelab', 'Backups', 'S3']
+published: true
+selected: true
+publishedDate: 2026-05-08T21:17:23
+updatedDate: 2026-05-10T19:34:59
+image: ./cover-1.webp
+imageAlt: Logo for Prometheus metrics
+---
+
+For a while I had used [Digital Ocean](https://www.digitalocean.com/) for my VPS for cloud based self-hosting purposes. However, over time I migrated everything to my local mini-PCs and I now use [Cloudflare Tunnels](https://developers.cloudflare.com/tunnel/) if I need a public endpoint. I have had no issues with Digital Ocean, but left just to changing preferences.
+
+The last service I was using was their object storage. To follow the recommended [3-2-1 backup method](https://www.backblaze.com/blog/the-3-2-1-backup-strategy/) I kept using their storage for the external part. I like their pricing, which is a flat and predictable $5 each month for 250GB and I never used more than that. Never had any issues with API compatibility either.
+
+But now I want to expand what I am backup up and looking at the cost of increased storage I realized I could find more affordable alternatives. I looked at a few and settled on [Backblaze](https://www.backblaze.com/). It's a well known provider focused on just storage and backups and has also gained fame for [publishing its hard drive stats](https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data). They also have some partnerships with other companies, such as Cloudflare which I am planning to use as a CDN.
+
+## Switching Over
+
+With that decision settled I can begin the process of switching over.
+
+### Backrest
+
+First was [Backrest](https://github.com/garethgeorge/backrest). I use this app to run backups on the file system on my NAS. Various paths of data I generally consider either irreplaceable or very hard to recreate. Only 3 major changes I needed to make for setting up a destination to be used here.
+
+The uri that will be used. The endpoint is given to me by Blackblaze in their UI, and then I formatted it into what Backrest expects. Apparently I am in us-east-005 here.
+
+```
+s3:s3.us-east-005.backblazeb2.com/backrest
+```
+
+Environment variables to authenticate. There are fairly standard for most S3 tools.
+
+```
+AWS_ACCESS_KEY_ID
+AWS_SECRET_ACCESS_KEY
+AWS_DEFAULT_REGION
+```
+
+I set the Read Data to 20% to save on repacking. This should reduce transactions with the endpoint which are billed.
+
+```
+20%
+```
+
+### Rclone
+
+Next up is [Rclone](https://rclone.org/) which I use to sync buckets in between my Garage instances and sync to Backblaze. I run these as CronJobs in Kubernetes and I have a preconfigured Helm Chart to make this easy. There is an option to use the B2 API, but I have it setup for S3, and I'll keep using that. I may switch over if I need to reduce transactions and cost.
+
+But all I needed to do for switch over is swap out the endpoint and credentials in the secrets. And that's really the general trend for all of this.
+
+### MariaDB
+
+Backups for MariaDB is next. I use their operator and Helm Charts, so again just swapping out endpoints. Important to note here is that the CRDs being created by the operator are considered immutable. This means that they either need to be named differently and create a new one, or delete the old one first.
+
+```yaml
+physicalBackups:
+  - name: backup-backblaze
+    schedule:
+      cron: '0 0 * * 6'
+      suspend: false
+      immediate: true
+    compression: gzip
+    maxRetention: 2160h
+    successfulJobsHistoryLimit: 1
+    storage:
+      s3:
+        bucket: mariadb-backups
+        prefix: cl01tl/grimmory
+        endpoint: s3.us-east-005.backblazeb2.com
+        region: us-east-005
+        accessKeyIdSecretKeyRef:
+          name: grimmory-mariadb-cluster-backup-secret-external
+          key: access
+        secretAccessKeySecretKeyRef:
+          name: grimmory-mariadb-cluster-backup-secret-external
+          key: secret
+        tls:
+          enabled: true
+```
+
+### Talos etcd Snapshots
+
+Backing up the Kubernetes etcd DB is pretty important for recovery, a lesson I have learned the hard way. Since I use Talos I use their provided [container](https://github.com/siderolabs/talos-backup) and I run it as a CronJob. Like Rclone it's just as simple as swapping in new credentials and endpoints. Since it's not AWS it needs a custom endpoint env.
+
+```yaml
+- name: CUSTOM_S3_ENDPOINT
+  value: https://s3.us-east-005.backblazeb2.com
+```
+
+### Volsync
+
+Lastly is switching over Volsync. This is what I use to make backups of the volumes in my Kubernetes cluster. Here like the others was changing over the endpoints and credentials. However, I also made a change to the scheduling. I want to have better consideration for transactions and also my intent to store these for longer. Instead of daily backups I went to weekly backups. I also stagger these daily across all my jobs to stay within the daily free limit of 2,500 transactions. I keep 3 months of weekly backups and prune roughly every month.
+
+```yaml
+schedule: 0 9 * * 0
+restic:
+  pruneIntervalDays: 35
+  retain:
+    hourly: 0
+    daily: 0
+    weekly: 12
+    monthly: 0
+    yearly: 0
+```
+
+## Conclusion
+
+So far the migration went very smoothly. After swapping over I monitored the transaction counts and storage consumption and nothing very surprising regarding billing happened. They even have daily caps and alerts to keep me informed. The main thing I'm going to watch over time is how much pruning takes up in transactions. Those processes can sometimes be very bursty in the class C transactions and make for some surprise costs. Otherwise this is exactly what I need and I'm quite happy with this.
