@@ -45,7 +45,6 @@ const { post } = Astro.props;
             alt={post.data.imageAlt || post.data.title}
             draggable="false"
             loading="lazy"
-            inferSize={!post.data.image}
           />
         </div>
       ) : (
@@ -57,7 +56,6 @@ const { post } = Astro.props;
               alt={post.data.imageAlt || post.data.title}
               draggable="false"
               loading="lazy"
-              inferSize={!post.data.image}
             />
           </div>
           <div class="hidden md:flex md:items-start">
@@ -67,7 +65,6 @@ const { post } = Astro.props;
               alt={post.data.imageAlt || post.data.title}
               draggable="false"
               loading="lazy"
-              inferSize={!post.data.image}
             />
             <Image
               class="mt-12 -ml-16 h-full w-3/5 rounded-xl object-cover shadow-2xl"
@@ -75,7 +72,6 @@ const { post } = Astro.props;
               alt={post.data.imageSecondAlt || post.data.title}
               draggable="false"
               loading="lazy"
-              inferSize={!post.data.imageSecond}
             />
           </div>
         </div>

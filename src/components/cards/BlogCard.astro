@@ -27,7 +27,6 @@ const { post } = Astro.props;
         draggable="false"
         loading="eager"
         format="webp"
-        inferSize={!post.data.image}
       />
     </div>
     <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
@@ -37,7 +36,10 @@ const { post } = Astro.props;
         </h3>
       </div>
       <div class="mt-auto">
-        <PostMetadataSnippet enableCategoryLink={false} post={post} />
+        <PostMetadataSnippet
+          enableCategoryLink={false}
+          post={post}
+        />
       </div>
     </div>
   </a>

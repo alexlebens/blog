@@ -13,6 +13,8 @@ const blogCollection = defineCollection({
     updatedDate: z.date().optional(),
     image: image().optional(),
     imageAlt: z.string().optional(),
+    imageSecond: image().optional(),
+    imageSecondAlt: z.string().optional(),
   }).catchall(z.any()),
 });
 
