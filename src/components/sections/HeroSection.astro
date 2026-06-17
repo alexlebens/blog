@@ -12,15 +12,22 @@ interface Props {
   primaryBtnURL?: string;
   secondaryBtn?: string;
   secondaryBtnURL?: string;
+  src?: any;
+  alt?: string;
 }
 
-const { title, subTitle, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL } = Astro.props;
+const { title, subTitle, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL, src, alt } = Astro.props;
 
-const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
-const images = Object.entries(imageModules).map(([path, mod]) => ({
-  src: mod.default,
-  imageAlt: path.split('/').pop()?.split('.')[0] || "Header Image",
-}));
+let imagesToRender = [];
+if (src) {
+  imagesToRender = [{ src, imageAlt: alt || 'Hero Image' }];
+} else {
+  const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
+  imagesToRender = Object.entries(imageModules).map(([path, mod]) => ({
+    src: mod.default,
+    imageAlt: path.split('/').pop()?.split('.')[0] || "Header Image",
+  }));
+}
 ---
 
 <section class="grid max-w-340 gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">
@@ -54,7 +61,7 @@ const images = Object.entries(imageModules).map(([path, mod]) => ({
       id="hero-image-container"
     >
       {
-        images.map((img, index) => (
+        imagesToRender.map((img, index) => (
           <div
             class="hero-image hidden h-full w-full justify-center"
             data-index={index}
