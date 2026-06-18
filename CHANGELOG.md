@@ -1,3 +1,16 @@
+# [3.25.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.24.0...3.25.0) (2026-06-18)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo to v6.4.8 ([f7d7722](https://gitea.alexlebens.dev/alexlebens/blog/commit/f7d77222cbcb5da98e7cd15d5255f2722fe8e08b))
+* wrong category ([253099f](https://gitea.alexlebens.dev/alexlebens/blog/commit/253099f1bb081fe10bf82c04f2cef6efa71a87bb))
+
+
+### Features
+
+* use cloudflare cdn ([172edef](https://gitea.alexlebens.dev/alexlebens/blog/commit/172edefb1ea390028c87f419610c121f4d23c901))
+
 # [3.24.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.23.0...3.24.0) (2026-06-17)
 
 
