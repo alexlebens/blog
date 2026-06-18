@@ -19,6 +19,13 @@
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Automerge renovate",
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "matchPackageNames": ["/(^|/|-)(renovate)/"],
+      "addLabels": ["{{{datasource}}}", "automerge"],
+      "automerge": true
     }
   ]
 }
