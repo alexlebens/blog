@@ -1,22 +1,22 @@
-import type { GlobalConfig, WeatherConfig, NavigationLink } from "@types/config";
+import type { GlobalConfig, WeatherConfig, NavigationLink } from '@types/config';
 
 const getSiteURL = () => {
   return 'https://www.alexlebens.dev';
 };
 
 const Global: GlobalConfig = {
-  name: "Alex Lebens",
-  initials: "AL",
-  email: "alexander.lebens@gmail.com",
+  name: 'Alex Lebens',
+  initials: 'AL',
+  email: 'alexander.lebens@gmail.com',
   siteUrl: getSiteURL(),
-  rybbitSiteID: "232866b11a77"
-}
+  rybbitSiteID: '232866b11a77',
+};
 
 const Weather: WeatherConfig = {
-  location: "St. Paul, Minnesota",
-  timezone: "America/Chicago",
+  location: 'St. Paul, Minnesota',
+  timezone: 'America/Chicago',
   latitude: 44.9537,
-  longitude: -93.0900
+  longitude: -93.09,
 };
 
 const getSEO = (title: string, description: string, url: string | URL) => {

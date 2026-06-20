@@ -4,7 +4,6 @@ export type HeaderImage = {
   imageAlt: string;
 };
 
-
 export type Experience = {
   id: string;
   name: string;
