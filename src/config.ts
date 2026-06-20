@@ -1,4 +1,4 @@
-import type { GlobalConfig, WeatherConfig, NavigationLink } from '@types/config';
+import type { GlobalConfig, WeatherConfig, NavigationLink } from '@/types/config';
 
 const getSiteURL = () => {
   return 'https://www.alexlebens.dev';
