@@ -1,11 +1,11 @@
 import PhotoSwipeLightbox from 'photoswipe/lightbox';
-import PhotoSwipe from "photoswipe";
+import PhotoSwipe from 'photoswipe';
 
 let lightbox: PhotoSwipeLightbox | null = null;
 
 function initPhotoSwipe() {
   const links = document.querySelectorAll<HTMLAnchorElement>('a.pswp-link');
-  
+
   links.forEach((link) => {
     const img = link.querySelector('img');
     if (img) {
@@ -31,7 +31,7 @@ function initPhotoSwipe() {
     pswpModule: PhotoSwipe,
     allowPanToNext: true,
   });
-  
+
   lightbox.init();
 }
 

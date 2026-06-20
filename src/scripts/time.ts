@@ -7,7 +7,7 @@ function formatFromNow(date: Date | null): string {
   if (!date) {
     return 'none';
   }
-  return dayjs(date).fromNow()
+  return dayjs(date).fromNow();
 }
 
 function formatDate(date: Date): string {
@@ -15,14 +15,14 @@ function formatDate(date: Date): string {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
-  })
+  });
 }
 
 function formatShortDate(date: Date): string {
   return new Date(date).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
-  })
+  });
 }
 
-export { formatFromNow, formatDate, formatShortDate,  };
+export { formatFromNow, formatDate, formatShortDate };

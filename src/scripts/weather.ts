@@ -39,25 +39,22 @@ async function getFiveDayForecast(latitude: string, longitude: string, timezone:
 
   try {
     const response = await fetch(url);
-    if (!response.ok) throw new Error("Weather service unavailable");
+    if (!response.ok) throw new Error('Weather service unavailable');
     data = await response.json();
-
   } catch (e: unknown) {
-    return { forecastDays: [], error: "Failed to load weather" };
+    return { forecastDays: [], error: 'Failed to load weather' };
   }
 
-  const forecastDays = data.daily.time
-    .slice(0, 5)
-    .map((date: string, index: number): DayForecast => {
-      return {
-        date,
-        temp: Math.round(data.daily.temperature_2m_max[index]),
-        code: data.daily.weather_code[index],
-        label: getWeatherInfo(data.daily.weather_code[index]).label,
-        icon: getWeatherInfo(data.daily.weather_code[index]).icon,
-        dayName: getDayName(date) 
-      };
-    });
+  const forecastDays = data.daily.time.slice(0, 5).map((date: string, index: number): DayForecast => {
+    return {
+      date,
+      temp: Math.round(data.daily.temperature_2m_max[index]),
+      code: data.daily.weather_code[index],
+      label: getWeatherInfo(data.daily.weather_code[index]).label,
+      icon: getWeatherInfo(data.daily.weather_code[index]).icon,
+      dayName: getDayName(date),
+    };
+  });
 
   return { forecastDays, error: null };
 }
