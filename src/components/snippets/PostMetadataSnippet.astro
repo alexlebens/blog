@@ -70,7 +70,7 @@ const category = categoryData ? { id: post.data.category, data: categoryData } :
   </li>
   <li class="inline-flex items-center">
     <span class="shrink-0 overflow-hidden">
-      {dateFormat === 'short' ? formatShortDate(post.data.publishedDate) : formatDate(post.data.publishedDate)}
+      {dateFormat === 'short' ? formatShortDate(post.data.publishedDate!) : formatDate(post.data.publishedDate!)}
     </span>
   </li>
   <li class="inline-flex items-center">
