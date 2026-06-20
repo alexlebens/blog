@@ -19,6 +19,13 @@ const { title, url, noArrow } = Astro.props;
     <span class="mr-2">
       {title}
     </span>
-    {noArrow ? null : <Icon name="mdi:keyboard-arrow-right" class="button-hover-arrow" />}
+    {
+      noArrow ? null : (
+        <Icon
+          name="mdi:keyboard-arrow-right"
+          class="button-hover-arrow"
+        />
+      )
+    }
   </div>
 </a>

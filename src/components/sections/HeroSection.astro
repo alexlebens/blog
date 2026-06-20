@@ -22,10 +22,13 @@ let imagesToRender = [];
 if (src) {
   imagesToRender = [{ src, imageAlt: alt || 'Hero Image' }];
 } else {
-  const imageModules = import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}', { eager: true });
+  const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+    '/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}',
+    { eager: true }
+  );
   imagesToRender = Object.entries(imageModules).map(([path, mod]) => ({
     src: mod.default,
-    imageAlt: path.split('/').pop()?.split('.')[0] || "Header Image",
+    imageAlt: path.split('/').pop()?.split('.')[0] || 'Header Image',
   }));
 }
 ---

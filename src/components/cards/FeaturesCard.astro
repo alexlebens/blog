@@ -17,13 +17,21 @@ const logoDark = Astro.props.logoDark || logoLight;
 ---
 
 <div class="smooth-reveal-2 group flex flex-col">
-  <a class="card-base flex h-30 w-100 items-center md:w-75" href={url} data-astro-prefetch>
+  <a
+    class="card-base flex h-30 w-100 items-center md:w-75"
+    href={url}
+    data-astro-prefetch
+  >
     <div class="w-full p-5">
       <div class="flex items-center">
         {
           logoLight && (
             <div class="card-hover-icon-scale">
-              <Logo srcLight={logoLight} srcDark={logoDark} alt={`Logo of ${title}`} />
+              <Logo
+                srcLight={logoLight}
+                srcDark={logoDark}
+                alt={`Logo of ${title}`}
+              />
             </div>
           )
         }

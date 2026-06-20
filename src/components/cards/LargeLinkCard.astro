@@ -23,7 +23,11 @@ const { title, subTitle, url, logoLight, logoDark } = Astro.props;
   >
     <div class="ml-4 flex flex-row items-center">
       <div class="card-hover-icon-scale mr-3 shrink-0">
-        <Logo srcLight={logoLight} srcDark={logoDark!} alt={`Logo of ${title}`} />
+        <Logo
+          srcLight={logoLight}
+          srcDark={logoDark!}
+          alt={`Logo of ${title}`}
+        />
       </div>
       <div class="ml-4 flex flex-col gap-3 text-left">
         <h2 class="card-text-header text-2xl md:text-3xl">

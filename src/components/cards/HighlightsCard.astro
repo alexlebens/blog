@@ -20,13 +20,20 @@ const visitClass = visitSource ? 'card-hover-text-gitea' : 'card-hover-text-titl
 ---
 
 <div class="smooth-reveal group flex flex-col">
-  <a class="card-base flex items-center" href={url}>
+  <a
+    class="card-base flex items-center"
+    href={url}
+  >
     <div class="p-4 md:p-10">
       <div class="mb-4 flex items-center">
         {
           logoLight && (
             <div class="card-hover-icon-scale mr-5">
-              <Logo srcLight={logoLight} srcDark={logoDark} alt={`Logo of ${title}`} />
+              <Logo
+                srcLight={logoLight}
+                srcDark={logoDark}
+                alt={`Logo of ${title}`}
+              />
             </div>
           )
         }

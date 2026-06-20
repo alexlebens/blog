@@ -42,7 +42,10 @@ const { post } = Astro.props;
           <ReadMoreButton />
         </div>
         <div class="mt-2 lg:mt-4">
-          <PostMetadataSnippet post={post} enableCategoryLink={false} />
+          <PostMetadataSnippet
+            post={post}
+            enableCategoryLink={false}
+          />
         </div>
       </div>
     </div>
