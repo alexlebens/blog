@@ -49,8 +49,8 @@ export default defineConfig({
           minifyJS: true,
         },
       },
-      Image: true,
-      SVG: true,
+      Image: false,
+      SVG: false,
     }),
   ],
 
