@@ -9,7 +9,7 @@ on:
       - "renovate.json"
 
 jobs:
-  build:
+  test-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -48,11 +48,22 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-astro-
 
+      - name: Run Format Check
+        run: bunx prettier --check "**/*.{js,jsx,ts,tsx,md,mdx,astro}"
+
+      - name: Run Type Check
+        run: bun run astro check
+
       - name: Run Lint
         run: bun run lint
 
       - name: Run Build
         run: bun run build
+
+      - name: Check for Broken Links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline './dist/**/*.html'
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
