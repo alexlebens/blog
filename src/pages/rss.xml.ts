@@ -42,12 +42,12 @@ export async function GET(context: APIContext) {
       },
       sanitize({ dropElements: ['script', 'style'] }),
     ]);
-    feedItems.push({ 
+    feedItems.push({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.publishedDate,
-      link: `/blog/${post.id}/`, 
-      content 
+      link: `/blog/${post.id}/`,
+      content,
     });
   }
 
