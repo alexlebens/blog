@@ -95,12 +95,12 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
     <!-- Load Preline -->
     <script>
       import 'preline';
-      if (window.HSStaticMethods) {
-        window.HSStaticMethods.autoInit();
+      if (typeof (window as any).HSStaticMethods !== 'undefined') {
+        (window as any).HSStaticMethods.autoInit();
       }
       document.addEventListener('swup:page:view', () => {
-        if (window.HSStaticMethods) {
-          window.HSStaticMethods.autoInit();
+        if (typeof (window as any).HSStaticMethods !== 'undefined') {
+          (window as any).HSStaticMethods.autoInit();
         }
       });
     </script>
