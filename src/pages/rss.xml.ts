@@ -22,9 +22,9 @@ export async function GET(context: APIContext) {
   }
 
   const posts = await getCollection('blog', ({ data }) => {
-    return data.published !== false;
+    return data.published === true && data.publishedDate !== undefined;
   });
-  posts.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+  posts.sort((a, b) => b.data.publishedDate!.getTime() - a.data.publishedDate!.getTime());
 
   const feedItems: RSSFeedItem[] = [];
   for (const post of posts) {

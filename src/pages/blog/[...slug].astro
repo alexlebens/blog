@@ -16,7 +16,7 @@ import { Global } from '@src/config';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => {
-    return data.published !== false;
+    return data.published === true && data.publishedDate !== undefined;
   });
   const highlighter = await createHighlighter({
     themes: ['github-light', 'github-dark'],

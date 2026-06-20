@@ -11,9 +11,9 @@ import aboutData from '@content/data/about.json';
 
 const entry = { data: { title: aboutData.blog.title }, body: aboutData.blog.body };
 const posts = await getCollection('blog', ({ data }) => {
-  return data.published !== false;
+  return data.published === true && data.publishedDate !== undefined;
 });
-posts.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
+posts.sort((a, b) => b.data.publishedDate!.getTime() - a.data.publishedDate!.getTime());
 const selectedPosts = posts.filter((p) => p.data.selected).slice(0, 4);
 const recentPosts = posts.filter((p) => !selectedPosts.some((selected) => selected.id === p.id)).slice(0, 9);
 ---

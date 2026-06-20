@@ -27,10 +27,10 @@ interface Props {
 const { id, category } = Astro.props as Props;
 
 const posts = await getCollection('blog', ({ data }) => {
-  return data.published !== false;
+  return data.published === true && data.publishedDate !== undefined;
 });
 const categoriesPosts = posts
-  .sort((a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf())
+  .sort((a, b) => b.data.publishedDate!.valueOf() - a.data.publishedDate!.valueOf())
   .filter((b) => {
     return b.data.category === id;
   });
