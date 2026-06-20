@@ -20,7 +20,9 @@
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,md,mdx,astro}\"",
     "format:write": "prettier --write \"**/*.{js,jsx,ts,tsx,md,mdx,astro}\"",
     "lint": "eslint \"src/**/*.{js,ts,jsx,tsx,astro}\"",
-    "lint:fix": "eslint --fix \"src/**/*.{js,ts,jsx,tsx,astro}\""
+    "lint:fix": "eslint --fix \"src/**/*.{js,ts,jsx,tsx,astro}\"",
+    "links:offline": "lychee --exclude '_server-islands' --root-dir ./dist/client --offline './dist/client/**/*.html'",
+    "links:online": "lychee --exclude '_server-islands' --root-dir ./dist/client './dist/client/**/*.html'"
   },
   "dependencies": {
     "@astrojs/check": "0.9.9",
