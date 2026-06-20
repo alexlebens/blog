@@ -22,20 +22,30 @@ const { title, subTitle, url, img, imgAlt } = Astro.props;
     data-astro-prefetch
   >
     {
-      img && (
+      img && typeof img === 'string' ? (
         <div>
           <Image
             class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
-            src={img}
-            alt={imgAlt}
+            src={img as string}
+            alt={imgAlt || ''}
             draggable="false"
             loading="lazy"
-            width="850"
-            height="420"
             inferSize={true}
           />
         </div>
-      )
+      ) : img ? (
+        <div>
+          <Image
+            class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+            src={img as ImageMetadata}
+            alt={imgAlt || ''}
+            draggable="false"
+            loading="lazy"
+            width={850}
+            height={420}
+          />
+        </div>
+      ) : null
     }
     <div
       class="bg-background-card rounded-b-2xl p-6 transition-all duration-300 group-hover:bg-neutral-100 md:bg-transparent md:group-hover:bg-transparent dark:group-hover:bg-neutral-800/90 md:dark:group-hover:bg-transparent"
