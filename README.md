@@ -1,6 +1,8 @@
-# This is an open-source and simple blog built with Astro.
+# Alex Lebens' Blog
 
-Personal site used for information about myself and blog.
+This is an open-source personal blog and portfolio built with Astro.
+
+It serves as my personal site for information about myself, my projects, and my blog posts.
 
 ## Development
 
