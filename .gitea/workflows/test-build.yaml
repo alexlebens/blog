@@ -51,10 +51,10 @@ jobs:
             ${{ runner.os }}-astro-
 
       - name: Run Format Check
-        run: bunx prettier --check "**/*.{js,jsx,ts,tsx,md,mdx,astro}"
+        run: bun run format:check
 
       - name: Run Type Check
-        run: bun run astro check
+        run: bun run check
 
       - name: Run Lint
         run: bun run lint
