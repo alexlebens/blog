@@ -42,7 +42,12 @@ const getSEO = (title: string, description: string, url: string | URL) => {
 };
 
 const getPostSlug = (id: string) => {
-  return id.split('/').pop()?.replace(/\.[^/.]+$/, '') || '';
+  return (
+    id
+      .split('/')
+      .pop()
+      ?.replace(/\.[^/.]+$/, '') || ''
+  );
 };
 
 const NavigationLinks: NavigationLink[] = [
