@@ -88,7 +88,7 @@ jobs:
         with:
           ref: release
 
-      - name: Install uv
+      - name: Set up uv
         uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
         with:
           enable-cache: true
@@ -107,7 +107,7 @@ jobs:
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "Guarddog scan failed for ${{ github.repository }} on branch ${{ github.ref_name }}"
+          details: "Guarddog scan failed for ${{ github.repository }} during release."
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
           actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
@@ -155,6 +155,21 @@ jobs:
           NODE_PATH: ${{ github.workspace }}/node_modules
         run: |
           bun run semantic-release
+
+      - name: ntfy Skipped
+        uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
+        if: ${{ steps.semver.outputs.released == 'false' }}
+        with:
+          url: "${{ secrets.NTFY_URL }}"
+          topic: "${{ secrets.NTFY_TOPIC }}"
+          title: "Release Skipped - Blog"
+          priority: 4
+          headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
+          tags: action,skipped
+          details: "Semantic Release evaluated ${{ github.repository }} but no new version was required."
+          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          image: true
 
       - name: ntfy Failed
         uses: niniyas/ntfy-action@fcbd1469d91ef0f1a13fa1f9eee8a59baddc2c19 # master
