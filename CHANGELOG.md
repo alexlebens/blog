@@ -1,3 +1,38 @@
+# [3.26.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.25.0...3.26.0) (2026-06-20)
+
+
+### Bug Fixes
+
+* add is:inline to script ([d58c064](https://gitea.alexlebens.dev/alexlebens/blog/commit/d58c06461064ee63dd126aa399bda9ab7f7067ec))
+* cast HSStaticMethods to any before init ([1fad083](https://gitea.alexlebens.dev/alexlebens/blog/commit/1fad0834019773bd5ac093fdabf5be693ddaf6a4))
+* **deps:** update dependency sharp to v0.35.2 ([c0cf6e9](https://gitea.alexlebens.dev/alexlebens/blog/commit/c0cf6e96ad56736569c15fe0c9ec911513649320))
+* ensure not null ([3a76428](https://gitea.alexlebens.dev/alexlebens/blog/commit/3a76428ad300dcc24fdb881a0a7430b5b0f74fc5))
+* formatting ([33f1c20](https://gitea.alexlebens.dev/alexlebens/blog/commit/33f1c20743be37984a5fe00a05c842c0a87b5923))
+* missing global property, set to description ([8a40c28](https://gitea.alexlebens.dev/alexlebens/blog/commit/8a40c2814a3d706ac3063df95f47c76dcf57ee23))
+* remove private modifer ([c6cf4c9](https://gitea.alexlebens.dev/alexlebens/blog/commit/c6cf4c9583ebad007a77cb3320ebbd860a8be0c6))
+* remove unused variable ([f15bf86](https://gitea.alexlebens.dev/alexlebens/blog/commit/f15bf8683dab76b369ae580a63498bfe5eafa676))
+* specify script is inline ([2ea5006](https://gitea.alexlebens.dev/alexlebens/blog/commit/2ea5006cd180bc21998469315291ec0addf0dcaf))
+* split handling of different types ([8984300](https://gitea.alexlebens.dev/alexlebens/blog/commit/8984300cee01b3bb65dfc273b94ce37ed6ef3bcb))
+* update path generation to name of file ([50c7690](https://gitea.alexlebens.dev/alexlebens/blog/commit/50c76902bc654f661b03d8a3a8646bebe369ac4d))
+* wrong types import ([d902dfb](https://gitea.alexlebens.dev/alexlebens/blog/commit/d902dfb06638c76d57ae629f5b54013d043aaac8))
+* wrong url to article ([3f6548f](https://gitea.alexlebens.dev/alexlebens/blog/commit/3f6548f62cfaf3227fd53b5b601efb34cdc8ee37))
+
+
+### Features
+
+* add lychee script ([1e51bb0](https://gitea.alexlebens.dev/alexlebens/blog/commit/1e51bb0f0d14d603746992b92ce8e360ec7807fa))
+* disable compression on images using playform ([1d127c8](https://gitea.alexlebens.dev/alexlebens/blog/commit/1d127c810a178a32b9109c597c15f6060945587f))
+* ensure a published date for posts ([9682b20](https://gitea.alexlebens.dev/alexlebens/blog/commit/9682b20eba471c9c0c5cee45b2f8fdb7072462fe))
+* formatting pass from prettier ([785bfc7](https://gitea.alexlebens.dev/alexlebens/blog/commit/785bfc788167777446e40f5ef6c9170626f343c3))
+* formatting pass from prettier ([520f70e](https://gitea.alexlebens.dev/alexlebens/blog/commit/520f70e9e718d05814ea4aebab7d37258858004a))
+* formatting pass from prettier ([3fb1ef7](https://gitea.alexlebens.dev/alexlebens/blog/commit/3fb1ef7ef3796eb5dadc29bb48a249659c45a9e8))
+* formatting pass from prettier ([7fdf7c0](https://gitea.alexlebens.dev/alexlebens/blog/commit/7fdf7c0baef6cbaf5b51b77cb7316ee4421657da))
+* remove script from public ([8c9dfe1](https://gitea.alexlebens.dev/alexlebens/blog/commit/8c9dfe15734a1a6c35139a31113d2dcba5a49b14))
+* trigger minor release ([f275de7](https://gitea.alexlebens.dev/alexlebens/blog/commit/f275de79da9d0a8164143977f6d95fe937c62be6))
+* update README introduction ([4b25886](https://gitea.alexlebens.dev/alexlebens/blog/commit/4b25886c28c4e555adac216e76416c3d2d924bda))
+* use common scripts from package.json ([c9b789e](https://gitea.alexlebens.dev/alexlebens/blog/commit/c9b789e417f4a7ca76e807ab37011fe4b4beada8))
+* use getPostSlug helper function to generate proper urls to posts ([9a0094c](https://gitea.alexlebens.dev/alexlebens/blog/commit/9a0094c74473d19f8ecffc39593a8617ad9b36ce))
+
 # [3.25.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.24.0...3.25.0) (2026-06-18)
 
 
