@@ -27,10 +27,8 @@ let {
   structuredData = getSEO(title, description, Astro.url).structuredData,
 } = Astro.props;
 
-let card = 'summary_large_image';
 if (!ogImage) {
   ogImage = brandSrc;
-  card = 'summary';
 }
 
 const faviconSvg = await getImage({ src: faviconSvgSrc, format: 'svg' });
