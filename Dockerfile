@@ -1,5 +1,5 @@
 ARG REGISTRY=dhi.io
-FROM ${REGISTRY}/bun:1.3.14-alpine3.22-dev@sha256:cd852cc01ae5f07a10d61854900fc38ed907c252736e7c6fbcb6da4cd2d9e473 AS builder
+FROM ${REGISTRY}/bun:1.3.14-alpine3.22-dev@sha256:5c8f1962770369b3df9f2cbb19d6ff51ff69d916a1f8265d46028438a3485c33 AS builder
 
 WORKDIR /app
 
