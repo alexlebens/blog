@@ -8,7 +8,7 @@ import { transform, walk } from 'ultrahtml';
 import sanitize from 'ultrahtml/transformers/sanitize';
 import MarkdownIt from 'markdown-it';
 
-import { Global } from '@src/config';
+import { Global, getPostSlug } from '@src/config';
 import aboutData from '@content/data/about.json';
 
 const description = aboutData.me.body || '';
@@ -46,7 +46,7 @@ export async function GET(context: APIContext) {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.publishedDate,
-      link: `/blog/${post.id}/`,
+      link: `/blog/${getPostSlug(post.id)}/`,
       content,
     });
   }

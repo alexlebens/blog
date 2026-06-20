@@ -41,6 +41,10 @@ const getSEO = (title: string, description: string, url: string | URL) => {
   };
 };
 
+const getPostSlug = (id: string) => {
+  return id.split('/').pop()?.replace(/\.[^/.]+$/, '') || '';
+};
+
 const NavigationLinks: NavigationLink[] = [
   { name: 'Home', url: '/' },
   { name: 'Blog', url: '/blog/' },
@@ -54,4 +58,4 @@ const FooterLinks: NavigationLink[] = [
   { name: 'Docs', url: 'https://docs.alexlebens.dev' },
 ];
 
-export { getSiteURL, Global, Weather, getSEO, NavigationLinks, FooterLinks };
+export { getSiteURL, Global, Weather, getSEO, NavigationLinks, FooterLinks, getPostSlug };

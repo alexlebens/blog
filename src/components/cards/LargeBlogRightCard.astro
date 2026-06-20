@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { getPostSlug } from '@src/config';
 
 import ReadMoreButton from '@components/buttons/ReadMoreButton.astro';
 import PostMetadataSnippet from '@/components/snippets/PostMetadataSnippet.astro';
@@ -15,7 +16,7 @@ const { post } = Astro.props;
 <div class="smooth-reveal mx-auto flex w-full flex-col px-4 py-10">
   <a
     class="md:card-base-hidden group flex w-full flex-col-reverse md:grid md:grid-cols-2 md:items-center md:gap-8 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
-    href={`/blog/${post.id}`}
+    href={`/blog/${getPostSlug(post.id)}`}
     data-astro-prefetch
   >
     <div class="card-base-hidden-md flex flex-col gap-4 p-6">
