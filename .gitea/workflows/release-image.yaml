@@ -114,7 +114,7 @@ jobs:
           image: true
 
   semantic:
-    needs: [build, guarddog]
+    needs: [test-build, guarddog]
     runs-on: ubuntu-latest
     outputs:
       new-release-published: ${{ steps.semantic.outputs.new-release-published }}
@@ -189,8 +189,8 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
-    needs: [semantic-release]
-    if: ${{ needs.semantic-release.outputs.new-release-published == 'true' }}
+    needs: [semantic]
+    if: ${{ needs.semantic.outputs.new-release-published == 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
@@ -248,10 +248,10 @@ jobs:
           tags: |
             type=ref,event=branch
             type=sha,format=long
-            type=raw,value=latest,enable=${{ needs.semantic-release.outputs.new-release-published == 'true' }}
-            type=semver,pattern={{version}},value=${{ needs.semantic-release.outputs.new-release-version }}
-            type=semver,pattern={{major}}.{{minor}},value=${{ needs.semantic-release.outputs.new-release-version }}
-            type=semver,pattern={{major}},value=${{ needs.semantic-release.outputs.new-release-version }}
+            type=raw,value=latest,enable=${{ needs.semantic.outputs.new-release-published == 'true' }}
+            type=semver,pattern={{version}},value=${{ needs.semantic.outputs.new-release-version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ needs.semantic.outputs.new-release-version }}
+            type=semver,pattern={{major}},value=${{ needs.semantic.outputs.new-release-version }}
 
       - name: Build and Push Image
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
@@ -262,7 +262,7 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            APP_VERSION=${{ needs.semantic-release.outputs.new-release-version }}
+            APP_VERSION=${{ needs.semantic.outputs.new-release-version }}
             COMMIT_SHA=${{ github.sha }}
             IS_RELEASE=true
           file: ./Dockerfile
