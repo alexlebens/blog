@@ -66,10 +66,6 @@ export default defineConfig({
     }),
   ],
 
-  plugins: {
-    '@tailwindcss/postcss': {},
-  },
-
   vite: {
     plugins: [tailwindcss()],
   },
