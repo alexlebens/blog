@@ -1,3 +1,10 @@
+# [3.30.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.29.0...3.30.0) (2026-06-22)
+
+
+### Features
+
+* change screen handling ([2e1c874](https://gitea.alexlebens.dev/alexlebens/blog/commit/2e1c874115e6fb7127c24d01134a1e355161e86c))
+
 # [3.29.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.28.0...3.29.0) (2026-06-22)
 
 
