@@ -1,3 +1,10 @@
+# [3.31.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.30.0...3.31.0) (2026-06-22)
+
+
+### Features
+
+* remove playform compress ([71c2b5e](https://gitea.alexlebens.dev/alexlebens/blog/commit/71c2b5eb78e28f33659ac03bd70cce89e3a40cc6))
+
 # [3.30.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.29.0...3.30.0) (2026-06-22)
 
 
