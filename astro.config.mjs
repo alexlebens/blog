@@ -51,19 +51,6 @@ export default defineConfig({
       smoothScrolling: true,
       morph: ['#nav'],
     }),
-    (await import('@playform/compress')).default({
-      CSS: true,
-      JavaScript: true,
-      HTML: {
-        'html-minifier-terser': {
-          collapseWhitespace: true,
-          minifyCSS: true,
-          minifyJS: true,
-        },
-      },
-      Image: false,
-      SVG: false,
-    }),
   ],
 
   vite: {
