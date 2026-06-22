@@ -3,6 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 import mdx from "@astrojs/mdx";
+import { unified } from '@astrojs/markdown-remark';
 
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
@@ -19,6 +20,17 @@ export default defineConfig({
       entrypoint: 'astro/assets/services/sharp',
     }
   },
+
+  markdown: {
+    processor: unified(),
+    syntaxHighlight: false,
+  },
+
+  fonts: [{
+    provider: fontProviders.fontsource(),
+    name: "Inter",
+    cssVariable: "--font-base",
+  }],
 
   prefetch: true,
 
@@ -53,16 +65,6 @@ export default defineConfig({
       SVG: false,
     }),
   ],
-
-  fonts: [{
-    provider: fontProviders.fontsource(),
-    name: "Inter",
-    cssVariable: "--font-base",
-  }],
-
-  markdown: {
-    syntaxHighlight: false,
-  },
 
   plugins: {
     '@tailwindcss/postcss': {},
