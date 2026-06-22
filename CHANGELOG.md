@@ -1,3 +1,10 @@
+# [3.29.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.28.0...3.29.0) (2026-06-22)
+
+
+### Features
+
+* change releases to use main branch, tiggered weekly ([673fa00](https://gitea.alexlebens.dev/alexlebens/blog/commit/673fa0049b1fed3dbc6300c3f5f3053282ce0458))
+
 # [3.28.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.27.0...3.28.0) (2026-06-22)
 
 
