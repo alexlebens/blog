@@ -1,3 +1,10 @@
+# [3.28.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.27.0...3.28.0) (2026-06-22)
+
+
+### Features
+
+* revert to the unified markdown processor ([fd61005](https://gitea.alexlebens.dev/alexlebens/blog/commit/fd61005237e61411a5a67be77da11d459d3cad6b))
+
 # [3.27.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.26.0...3.27.0) (2026-06-22)
 
 
