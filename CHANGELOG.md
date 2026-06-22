@@ -1,3 +1,17 @@
+# [3.27.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.26.0...3.27.0) (2026-06-22)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([a99fa0c](https://gitea.alexlebens.dev/alexlebens/blog/commit/a99fa0cd24f06541fbba87182ae72b39234c3de0))
+
+
+### Features
+
+* trigger minor release ([a9f747a](https://gitea.alexlebens.dev/alexlebens/blog/commit/a9f747a7d10d44e46cd9d38352eefc343da89ebb))
+* update packages ([2aa8c0f](https://gitea.alexlebens.dev/alexlebens/blog/commit/2aa8c0fca33257e4c123100096d7d0d89974895f))
+* update README ([22d8bc6](https://gitea.alexlebens.dev/alexlebens/blog/commit/22d8bc64a1f4d9e5244d4c18a8c817960f69513e))
+
 # [3.26.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.25.0...3.26.0) (2026-06-20)
 
 
