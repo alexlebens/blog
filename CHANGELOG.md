@@ -1,3 +1,10 @@
+# [3.32.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.31.0...3.32.0) (2026-06-23)
+
+
+### Features
+
+* remove postcss ([a5c83f7](https://gitea.alexlebens.dev/alexlebens/blog/commit/a5c83f79c5e7e0f07dee368911c61c56755388c8))
+
 # [3.31.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.30.0...3.31.0) (2026-06-22)
 
 
