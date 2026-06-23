@@ -1,3 +1,10 @@
+## [3.32.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.0...3.32.1) (2026-06-23)
+
+
+### Bug Fixes
+
+* **deps:** update dependency astro to v7.0.2 ([48dfd47](https://gitea.alexlebens.dev/alexlebens/blog/commit/48dfd478fb4e2c5687ea2bdf21fe193b34aac6ac))
+
 # [3.32.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.31.0...3.32.0) (2026-06-23)
 
 
