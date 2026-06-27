@@ -18,7 +18,7 @@ posts.sort((a, b) => b.data.publishedDate!.getTime() - a.data.publishedDate!.get
 <BaseLayout {...getSEO(entry?.data.title || 'All Posts', entry?.body || '', Astro.url)}>
   <HeaderSection
     title={entry?.data.title || 'All Posts'}
-    subTitle={entry?.body || ''}
+    description={entry?.body || ''}
     btnExists
     btnTitle="To Categories"
     btnURL="/categories"

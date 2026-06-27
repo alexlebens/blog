@@ -3,11 +3,11 @@ import GiteaButton from '@components/buttons/GiteaButton.astro';
 
 interface Props {
   title: string;
-  subTitle?: string;
+  description?: string;
   url?: string;
 }
 
-const { title, subTitle, url } = Astro.props;
+const { title, description, url } = Astro.props;
 ---
 
 <section class="lg:px- relative mx-auto mb-2 max-w-340 px-4 pt-30 pb-30 sm:px-6 md:mb-10">
@@ -119,7 +119,7 @@ const { title, subTitle, url } = Astro.props;
   </div>
   <!-- Sub-heading -->
   <div class="smooth-reveal-2 mx-auto mt-5 max-w-3xl text-center">
-    {subTitle && <p class="card-text-header-description">{subTitle}</p>}
+    {description && <p class="card-text-header-description">{description}</p>}
   </div>
   <!-- Gitea Button -->
   {

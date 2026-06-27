@@ -1,7 +1,7 @@
 ---
 import type { EducationEntry, CertificateEntry } from '@/types/data';
 
-import EducationCard from '@components/cards/EducationCard.astro';
+import LinkCard from '@components/cards/LinkCard.astro';
 import { resolveLogo } from '@/scripts/logos';
 
 import educationsDataRaw from '@content/data/education.json';
@@ -25,10 +25,9 @@ const certificates = certificatesData.sort(
     <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
       {
         educations.map((education) => (
-          <EducationCard
-            topic={education.institution}
-            area={education.area}
-            date={education.graduationDate}
+          <LinkCard
+            title={education.institution}
+            description={`${education.area} - ${new Date(education.graduationDate).getFullYear()}`}
             url={education.url}
             logoLight={resolveLogo(education.logo)}
             logoDark={resolveLogo(education.logoDark)}
@@ -44,10 +43,9 @@ const certificates = certificatesData.sort(
         <h4 class="smooth-reveal card-text-header-minor pt-8">Certificates</h4>
         <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
           {certificates.map((certificate) => (
-            <EducationCard
-              topic={certificate.name}
-              area={certificate.issuer}
-              date={certificate.issuerDate}
+            <LinkCard
+              title={certificate.name}
+              description={`${certificate.issuer} - ${new Date(certificate.issuerDate).getFullYear()}`}
               url={certificate.url}
               logoLight={resolveLogo(certificate.logo)}
               logoDark={resolveLogo(certificate.logoDark)}

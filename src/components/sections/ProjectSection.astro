@@ -1,7 +1,7 @@
 ---
 import type { ProjectEntry } from '@/types/data';
 
-import HighlightsCard from '@components/cards/HighlightsCard.astro';
+import HighlightCard from '@components/cards/HighlightCard.astro';
 
 import projectsDataRaw from '@content/data/projects.json';
 
@@ -16,7 +16,7 @@ const projects = (projectsDataRaw as ProjectEntry[]).sort((a, b) => {
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 print:flex print:flex-col">
     {
       projects.map((project) => (
-        <HighlightsCard
+        <HighlightCard
           title={project.name}
           description={project.description}
           url={project.source}

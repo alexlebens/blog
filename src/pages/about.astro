@@ -17,7 +17,7 @@ const entry = { data: { title: aboutData.me.title }, body: aboutData.me.body };
 <BaseLayout {...getSEO(entry?.data.title || 'About Me', entry?.body || '', Astro.url)}>
   <HeroSection
     title={entry?.data.title || 'About Me'}
-    subTitle={entry?.body || ''}
+    description={entry?.body || ''}
     src={portraitImage}
     alt="Portrait of Alex Lebens"
   />

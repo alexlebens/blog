@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+import ReadMoreButton from '@components/buttons/ReadMoreButton.astro';
+import BaseCard from '@components/cards/BaseCard.astro';
+import PostMetadataSnippet from '@/components/snippets/PostMetadataSnippet.astro';
+
+import { getPostSlug } from '@src/config';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const url = `/blog/${getPostSlug(post.id)}/`;
+---
+
+<BaseCard
+  href={url}
+  outerClass="mx-auto flex w-full flex-col px-4 py-10"
+  baseClass="md:card-base-hidden group flex w-full flex-col-reverse md:grid md:grid-cols-2 md:items-center md:gap-8 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
+>
+  <div class="card-base-hidden-md flex flex-col gap-4 p-6">
+    <h2 class="card-text-header">{post.data.title}</h2>
+    <p class="card-text-title max-w-prose font-light text-pretty sm:text-lg">{post.data.description}</p>
+    <div
+      class="flex w-full items-center justify-between md:flex-col-reverse md:items-start md:gap-4 lg:flex-row lg:items-center"
+    >
+      <div class="mt-4 hidden shrink-0 md:block">
+        <ReadMoreButton />
+      </div>
+      <div class="mt-2 lg:mt-4">
+        <PostMetadataSnippet
+          post={post}
+          enableCategoryLink={false}
+        />
+      </div>
+    </div>
+  </div>
+  {
+    !post.data.imageSecond ? (
+      <div class="h-full">
+        <Image
+          class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+          src={post.data.image!}
+          alt={post.data.imageAlt || post.data.title}
+          draggable="false"
+          loading="lazy"
+          format="webp"
+        />
+      </div>
+    ) : (
+      <div class="h-full">
+        <div class="md:hidden">
+          <Image
+            class="h-full w-full rounded-2xl rounded-b-none object-cover shadow-2xl sm:max-h-80"
+            src={post.data.image!}
+            alt={post.data.imageAlt || post.data.title}
+            draggable="false"
+            loading="lazy"
+            format="webp"
+          />
+        </div>
+        <div class="hidden md:flex md:items-start">
+          <Image
+            class="z-10 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+            src={post.data.image!}
+            alt={post.data.imageAlt || post.data.title}
+            draggable="false"
+            loading="lazy"
+            format="webp"
+          />
+          <Image
+            class="mt-12 -ml-16 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+            src={post.data.imageSecond!}
+            alt={post.data.imageSecondAlt || post.data.title}
+            draggable="false"
+            loading="lazy"
+            format="webp"
+          />
+        </div>
+      </div>
+    )
+  }
+</BaseCard>

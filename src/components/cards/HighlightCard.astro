@@ -1,0 +1,66 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+
+import BaseCard from '@components/cards/BaseCard.astro';
+import Logo from '@components/images/Logo.astro';
+
+interface Props {
+  url: string;
+  title: string;
+  description?: string;
+  logoLight?: string | ImageMetadata;
+  logoDark?: string | ImageMetadata;
+  highlights?: string[];
+  visitSource?: boolean;
+}
+
+const { url, title, description, logoLight, logoDark, highlights, visitSource } = Astro.props;
+
+const visitText = visitSource ? 'Visit Source' : 'Visit Page';
+const visitClass = visitSource ? 'card-hover-text-gitea' : 'card-hover-text-title';
+---
+
+<BaseCard
+  href={url}
+  innerClass="flex items-center"
+>
+  <div class="w-full p-4 md:p-10">
+    <div class="mb-4 flex items-center">
+      {
+        logoLight && (
+          <div class="card-hover-icon-scale mr-5">
+            <Logo
+              srcLight={logoLight}
+              srcDark={logoDark || logoLight}
+              alt={`Logo of ${title}`}
+            />
+          </div>
+        )
+      }
+      <div class="grow text-left">
+        <span class="card-text-title block text-lg">{title}</span>
+        <p class="card-text-description mt-1 block">{description}</p>
+      </div>
+    </div>
+    {
+      highlights && (
+        <ul class="card-text-description mt-1 flex list-disc flex-col gap-2 text-sm [&>li]:ml-4">
+          {highlights.map((highlight) => (
+            <li class="marker:text-accent">{highlight}</li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="mt-4 ml-6 flex sm:mt-8">
+      <div class={`card-text-title ${visitClass} text-md flex min-h-11 w-fit items-center font-semibold`}>
+        {visitSource && <Icon name="pajamas:gitea" />}
+        <span class="ml-2 overflow-hidden">{visitText}</span>
+        <Icon
+          name="mdi:keyboard-arrow-right"
+          class="translate-y-0.5 transition duration-300 group-hover:translate-x-1"
+        />
+      </div>
+    </div>
+  </div>
+</BaseCard>

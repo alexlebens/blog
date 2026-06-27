@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+
+import BaseCard from '@components/cards/BaseCard.astro';
+import Logo from '@components/images/Logo.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  url: string;
+  visitText?: string;
+  logoLight?: string | ImageMetadata;
+  logoDark?: string | ImageMetadata;
+}
+
+const { title, description, url, visitText = 'Visit Site', logoLight, logoDark } = Astro.props;
+---
+
+<BaseCard
+  href={url}
+  innerClass="flex items-center"
+>
+  <div class="w-full p-4 md:p-10">
+    <div class="flex items-center">
+      {
+        logoLight ? (
+          <div class="card-hover-icon-scale mr-5">
+            <Logo
+              srcLight={logoLight}
+              srcDark={logoDark || logoLight}
+              alt={`Logo of ${title}`}
+            />
+          </div>
+        ) : null
+      }
+      <div class="grow text-left">
+        <span class="card-text-title block text-lg">
+          {title}
+        </span>
+        {
+          description && (
+            <span class="card-text-description mt-1 block text-xs font-medium uppercase">{description}</span>
+          )
+        }
+      </div>
+    </div>
+
+    <div
+      class="card-text-title card-hover-text-title text-md mt-4 ml-6 flex min-h-11 w-fit items-center font-semibold sm:mt-8"
+    >
+      <span class="ml-2 overflow-hidden">{visitText}</span>
+      <Icon
+        name="mdi:keyboard-arrow-right"
+        class="button-hover-arrow"
+      />
+    </div>
+  </div>
+</BaseCard>

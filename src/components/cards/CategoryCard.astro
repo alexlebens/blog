@@ -1,88 +1,92 @@
 ---
-import Logo from '@components/images/Logo.astro';
-
 import type { ImageMetadata } from 'astro';
 
+import BaseCard from '@components/cards/BaseCard.astro';
+import Logo from '@components/images/Logo.astro';
+
 interface Props {
-  slug: string;
+  slug?: string;
+  url?: string;
   title: string;
   description: string;
   logoLight?: string | ImageMetadata;
   logoDark?: string | ImageMetadata;
   count: number;
   publishDate: string;
+  size?: 'normal' | 'large';
 }
 
-const { slug, title, description, logoLight, logoDark, count, publishDate } = Astro.props;
+const { slug, url, title, description, logoLight, logoDark, count, publishDate, size = 'normal' } = Astro.props;
+
+const targetUrl = url || (slug ? `/categories/${slug}/` : '#');
 ---
 
-<div class="smooth-reveal-cards group h-full">
-  <a
-    class="card-base flex h-full min-h-55 flex-col"
-    href={`/categories/${slug}/`}
-    data-astro-prefetch
-  >
-    <div class="relative grow overflow-hidden">
-      <div class="mask-fade-edges absolute inset-1 flex flex-col p-3 md:p-4 lg:p-5">
-        <div class="mb-4 flex shrink-0 flex-row items-center">
-          {
-            logoLight && (
-              <div class="card-hover-icon-scale mr-3 shrink-0">
-                <Logo
-                  srcLight={logoLight}
-                  srcDark={logoDark || logoLight}
-                  alt={`Logo of ${title}`}
-                />
-              </div>
-            )
-          }
-          <h3 class="card-text-title-major card-hover-text-title whitespace-nowrap">
-            {title}
-          </h3>
-        </div>
-        <div class="overflow-hidden">
-          <p class="card-text-description line-clamp-3">
-            {description}
-          </p>
-        </div>
-        <div class="card-text-description mt-auto flex shrink-0 items-center justify-between pt-1 text-xs md:pt-2">
-          <span class="inline-flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              class="mr-1"
-            >
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-            </svg>
-            {count}
+<BaseCard
+  href={targetUrl}
+  animation="smooth-reveal-cards"
+  outerClass={size === 'large' ? 'mx-auto flex w-full flex-col' : 'group h-full'}
+  innerClass="flex h-full min-h-55 flex-col"
+>
+  <div class="relative grow overflow-hidden">
+    <div class={`absolute inset-1 flex flex-col p-3 md:p-4 lg:p-5 ${size === 'normal' ? 'mask-fade-edges' : ''}`}>
+      <div class="mb-4 flex shrink-0 flex-row items-center">
+        {
+          logoLight && (
+            <div class="card-hover-icon-scale mr-3">
+              <Logo
+                srcLight={logoLight}
+                srcDark={logoDark || logoLight}
+                alt={`Logo of ${title}`}
+              />
+            </div>
+          )
+        }
+        <h3 class="card-text-title-major card-hover-text-title whitespace-nowrap">
+          {title}
+        </h3>
+      </div>
+      <div class={size === 'normal' ? 'overflow-hidden' : ''}>
+        <p class={`card-text-description ${size === 'normal' ? 'line-clamp-3' : 'mb-4'}`}>
+          {description}
+        </p>
+      </div>
+      <div class="card-text-description mt-auto flex shrink-0 items-center justify-between pt-1 text-xs md:pt-2">
+        <span class="inline-flex items-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            class="mr-1"
+          >
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          </svg>
+          {count}
+        </span>
+        <div class="inline-flex items-center">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            class="mr-1"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            ></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>
+            {publishDate}
           </span>
-          <div class="inline-flex items-center">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              class="mr-1"
-            >
-              <circle
-                cx="12"
-                cy="12"
-                r="10"
-              ></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            <span>
-              {publishDate}
-            </span>
-          </div>
         </div>
       </div>
     </div>
-  </a>
-</div>
+  </div>
+</BaseCard>

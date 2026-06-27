@@ -38,8 +38,8 @@ const categoriesPosts = posts
 
 <BaseLayout {...getSEO(category.title, category.description, Astro.url)}>
   <HeaderSection
-    title=`${category.title}`
-    subTitle={category.description}
+    title={category.title}
+    description={category.description}
     logoExists
     logoLight={resolveLogo(category.logoLight)}
     logoDark={resolveLogo(category.logoDark || category.logoLight)}

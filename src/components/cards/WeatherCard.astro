@@ -1,4 +1,6 @@
 ---
+import BaseCard from '@components/cards/BaseCard.astro';
+
 interface Props {
   dayName: string;
   label: string;
@@ -9,27 +11,28 @@ interface Props {
 const { dayName, label, icon, temp } = Astro.props;
 ---
 
-<div class="smooth-reveal-2 group flex flex-col">
-  <div class="card-base w-32 sm:w-40">
-    <div class="p-5 text-center">
-      <span class="card-text-description block text-xs font-bold tracking-widest uppercase">
-        {dayName}
+<BaseCard
+  animation="smooth-reveal-2"
+  innerClass="w-32 sm:w-40"
+>
+  <div class="p-5 text-center">
+    <span class="card-text-description block text-xs font-bold tracking-widest uppercase">
+      {dayName}
+    </span>
+    <div class="my-2 flex justify-center">
+      <img
+        src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
+        alt={label}
+        class="card-hover-icon-scale h-12 w-12"
+      />
+    </div>
+    <div class="mt-2">
+      <span class="card-text-title card-hover-text-title block text-2xl">
+        {temp}°F
       </span>
-      <div class="my-2 flex justify-center">
-        <img
-          src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
-          alt={label}
-          class="card-hover-icon-scale h-12 w-12"
-        />
-      </div>
-      <div class="mt-2">
-        <span class="card-text-title card-hover-text-title block text-2xl">
-          {temp}°F
-        </span>
-        <span class="card-text-description mt-1 block text-xs capitalize">
-          {label}
-        </span>
-      </div>
+      <span class="card-text-description mt-1 block text-xs capitalize">
+        {label}
+      </span>
     </div>
   </div>
-</div>
+</BaseCard>

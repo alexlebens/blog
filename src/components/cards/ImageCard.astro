@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+import ReadMoreButton from '@components/buttons/ReadMoreButton.astro';
+import BaseCard from '@components/cards/BaseCard.astro';
+
+interface Props {
+  url: string;
+  title: string;
+  description?: string;
+  img?: string | ImageMetadata;
+  imgAlt?: string;
+}
+
+const { url, title, description, img, imgAlt } = Astro.props;
+---
+
+<BaseCard
+  href={url}
+  outerClass="mx-auto flex w-full flex-col"
+  baseClass="md:card-base-hidden group w-full items-center gap-8 md:grid md:grid-cols-2 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
+>
+  {
+    img && typeof img === 'string' ? (
+      <div>
+        <Image
+          class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+          src={img as string}
+          alt={imgAlt || ''}
+          draggable="false"
+          loading="lazy"
+          inferSize={true}
+        />
+      </div>
+    ) : img ? (
+      <div>
+        <Image
+          class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+          src={img as ImageMetadata}
+          alt={imgAlt || ''}
+          draggable="false"
+          loading="lazy"
+          width={850}
+          height={420}
+        />
+      </div>
+    ) : null
+  }
+  <div class="card-base-hidden-md p-6">
+    <h2 class="card-text-header mb-2">{title}</h2>
+    <p class="card-text-title mb-8 max-w-prose font-light text-pretty sm:text-lg">{description}</p>
+    <div class="flex w-full items-center justify-between">
+      <ReadMoreButton />
+    </div>
+  </div>
+</BaseCard>

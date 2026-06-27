@@ -1,5 +1,5 @@
 ---
-import FeaturesCard from '@components/cards/FeaturesCard.astro';
+import FeatureCard from '@components/cards/FeatureCard.astro';
 import { resolveLogo } from '@/scripts/logos';
 
 import { Global } from '@src/config';
@@ -9,31 +9,31 @@ import { Global } from '@src/config';
   <div class="flex items-center justify-center">
     <div class="max-w-5xl">
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
-        <FeaturesCard
+        <FeatureCard
           title="Cloud Engineer"
           description="Full stack and cloud engineer."
           url="/about"
           logoLight={resolveLogo('cloud.png')}
           logoDark={resolveLogo('cloud-dark.png')}
         />
-        <FeaturesCard
+        <FeatureCard
           title="Homelab"
           description="Tinkering, testing, deploying, etc, etc ..."
           url="/categories/homelab/"
           logoLight={resolveLogo('homelab.png')}
           logoDark={resolveLogo('homelab-dark.png')}
         />
-        <FeaturesCard
+        <FeatureCard
           title="Documentation"
           description="Reference and guides for my homelab."
           url="https://docs.alexlebens.dev"
           logoLight={resolveLogo('documentation.png')}
           logoDark={resolveLogo('documentation-dark.png')}
         />
-        <FeaturesCard
+        <FeatureCard
           title="Email"
           description={`Send me a message.`}
-          url=`mailto:${Global.email}`
+          url={`mailto:${Global.email}`}
           logoLight={resolveLogo('email.png')}
           logoDark={resolveLogo('email-dark.png')}
         />

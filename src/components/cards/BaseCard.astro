@@ -1,0 +1,40 @@
+---
+interface Props {
+  href?: string;
+  animation?: string;
+  baseClass?: string;
+  outerClass?: string;
+  innerClass?: string;
+  prefetch?: boolean;
+}
+
+const {
+  href,
+  animation = 'smooth-reveal',
+  baseClass = 'card-base',
+  outerClass = 'group flex flex-col',
+  innerClass = '',
+  prefetch = true,
+} = Astro.props;
+
+const outerClasses = [animation, outerClass].filter(Boolean).join(' ');
+const innerClasses = [baseClass, innerClass].filter(Boolean).join(' ');
+---
+
+<div class={outerClasses}>
+  {
+    href ? (
+      <a
+        href={href}
+        class={innerClasses}
+        {...(prefetch ? { 'data-astro-prefetch': '' } : {})}
+      >
+        <slot />
+      </a>
+    ) : (
+      <div class={innerClasses}>
+        <slot />
+      </div>
+    )
+  }
+</div>

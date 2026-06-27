@@ -21,7 +21,7 @@ const recentPosts = posts.filter((p) => !selectedPosts.some((selected) => select
 <BaseLayout {...getSEO(entry?.data.title || 'Blog', entry?.body || '', Astro.url)}>
   <HeroSection
     title={entry?.data.title || 'Blog'}
-    subTitle={entry?.body || ''}
+    description={entry?.body || ''}
   />
 
   <SelectedPostsSection posts={selectedPosts} />

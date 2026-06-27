@@ -4,7 +4,6 @@ import type { CategoryData } from '@/types/data';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 import CategoryCard from '@components/cards/CategoryCard.astro';
-import LargeCategoryCard from '@components/cards/LargeCategoryCard.astro';
 import { formatFromNow } from '@/scripts/time';
 import { resolveLogo } from '@/scripts/logos';
 
@@ -100,7 +99,8 @@ const categories = categoriesArray
       })
     }
     <div class="col-span-full mt-8">
-      <LargeCategoryCard
+      <CategoryCard
+        size="large"
         title={entry?.data.title || 'All Posts'}
         description={entry?.body || ''}
         url="/all"

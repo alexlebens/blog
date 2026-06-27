@@ -1,47 +1,46 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { getPostSlug } from '@src/config';
 
+import BaseCard from '@components/cards/BaseCard.astro';
 import PostMetadataSnippet from '@/components/snippets/PostMetadataSnippet.astro';
+
+import { getPostSlug } from '@src/config';
 
 interface Props {
   post: CollectionEntry<'blog'>;
 }
 
 const { post } = Astro.props;
+const url = `/blog/${getPostSlug(post.id)}/`;
 ---
 
-<div class="smooth-reveal-cards group flex flex-col">
-  <a
-    class="card-base flex h-full flex-col border-none!"
-    href={`/blog/${getPostSlug(post.id)}/`}
-    data-astro-prefetch
+<BaseCard
+  href={url}
+  animation="smooth-reveal-cards"
+  innerClass="flex h-full flex-col border-none!"
+>
+  <div
+    class="relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full"
   >
-    <div
-      class="relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full"
-    >
-      <Image
-        class="h-64 w-full rounded-t-xl object-cover"
-        src={post.data.image!}
-        alt={post.data.imageAlt || post.data.title}
-        draggable="false"
-        loading="eager"
-        format="webp"
+    <Image
+      class="h-64 w-full rounded-t-xl object-cover"
+      src={post.data.image!}
+      alt={post.data.imageAlt || post.data.title}
+      draggable="false"
+      loading="lazy"
+      format="webp"
+    />
+  </div>
+  <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
+    <div class="mb-8 flex flex-row items-center">
+      <h3 class="card-text-title card-hover-text-title text-2xl">{post.data.title}</h3>
+    </div>
+    <div class="mt-auto">
+      <PostMetadataSnippet
+        enableCategoryLink={false}
+        post={post}
       />
     </div>
-    <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
-      <div class="mb-8 flex flex-row items-center">
-        <h3 class="card-text-title card-hover-text-title text-2xl">
-          {post.data.title}
-        </h3>
-      </div>
-      <div class="mt-auto">
-        <PostMetadataSnippet
-          enableCategoryLink={false}
-          post={post}
-        />
-      </div>
-    </div>
-  </a>
-</div>
+  </div>
+</BaseCard>

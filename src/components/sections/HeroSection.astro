@@ -7,7 +7,7 @@ import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.ast
 
 interface Props {
   title: string;
-  subTitle?: string;
+  description?: string;
   primaryBtn?: string;
   primaryBtnURL?: string;
   secondaryBtn?: string;
@@ -16,7 +16,7 @@ interface Props {
   alt?: string;
 }
 
-const { title, subTitle, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL, src, alt } = Astro.props;
+const { title, description, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL, src, alt } = Astro.props;
 
 let imagesToRender = [];
 if (src) {
@@ -38,7 +38,7 @@ if (src) {
     <h1 class="smooth-reveal card-text-header block lg:text-7xl">
       <Fragment set:html={title} />
     </h1>
-    {subTitle && <p class="smooth-reveal card-text-header-description mt-6 lg:w-4/5">{subTitle}</p>}
+    {description && <p class="smooth-reveal card-text-header-description mt-6 lg:w-4/5">{description}</p>}
     <div class="smooth-reveal mt-7 grid w-full gap-3 sm:inline-flex">
       {
         primaryBtn && (
