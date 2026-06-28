@@ -1,3 +1,11 @@
+## [3.32.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.1...3.32.2) (2026-06-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency astro to v7.0.3 ([639ab0f](https://gitea.alexlebens.dev/alexlebens/blog/commit/639ab0f56dd9d71b68588a80eb49c98432654360))
+* **deps:** update dependency shiki to v4.3.0 ([60b582c](https://gitea.alexlebens.dev/alexlebens/blog/commit/60b582c6d456a65fa46e33613a14423914c2c1af))
+
 ## [3.32.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.0...3.32.1) (2026-06-23)
 
 
