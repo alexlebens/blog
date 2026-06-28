@@ -5,10 +5,12 @@ import { Icon } from 'astro-icon/components';
 <button
   class="button-base button-bg-blue group inline-flex gap-x-2 rounded-lg"
   id="back-button"
-  data-astro-prefetch
 >
   <div class="button-text-title relative flex items-center text-center">
-    <Icon name="lucide:chevron-left" class="h-4 w-4 shrink-0 transition duration-300 group-hover:-translate-x-1" />
+    <Icon
+      name="lucide:chevron-left"
+      class="h-4 w-4 shrink-0 transition duration-300 group-hover:-translate-x-1"
+    />
     <span class="ml-2"> Go Back </span>
   </div>
 </button>

@@ -1,15 +1,5 @@
 ---
-import type { ImageMetadata } from 'astro';
-
-import Logo from '@components/images/Logo.astro';
-import { resolveLogo } from '@/scripts/logos';
-
-type SocialPlatform = {
-  name: string;
-  url: string;
-  iconLight: string | ImageMetadata;
-  iconDark: string | ImageMetadata;
-};
+import { Icon } from 'astro-icon/components';
 
 interface Props {
   pageTitle: string;
@@ -17,24 +7,52 @@ interface Props {
 
 const { pageTitle } = Astro.props;
 
+const encodedUrl = encodeURIComponent(Astro.url.toString());
+const encodedTitle = encodeURIComponent(pageTitle);
+
+type SocialPlatform = {
+  name: string;
+  url: string;
+  icon: string;
+  colorHover: string;
+};
+
 const socialPlatforms: SocialPlatform[] = [
   {
     name: 'Facebook',
-    url: `https://www.facebook.com/sharer/sharer.php?u=${Astro.url}`,
-    iconLight: resolveLogo('facebook.webp')!,
-    iconDark: resolveLogo('facebook.webp')!,
+    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    icon: 'simple-icons:facebook',
+    colorHover: 'group-hover:text-[#1877F2]',
   },
   {
     name: 'Twitter',
-    url: `https://x.com/intent/tweet?url=${Astro.url}&text=${pageTitle}`,
-    iconLight: resolveLogo('twitter.webp')!,
-    iconDark: resolveLogo('twitter.webp')!,
+    url: `https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
+    icon: 'simple-icons:x',
+    colorHover: 'group-hover:text-neutral-900 dark:group-hover:text-white',
   },
   {
     name: 'LinkedIn',
-    url: `https://www.linkedin.com/sharing/share-offsite/?url=${Astro.url}`,
-    iconLight: resolveLogo('linkedin.webp')!,
-    iconDark: resolveLogo('linkedin.webp')!,
+    url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    icon: 'simple-icons:linkedin',
+    colorHover: 'group-hover:text-[#0A66C2]',
+  },
+  {
+    name: 'Reddit',
+    url: `https://reddit.com/submit?url=${encodedUrl}&title=${encodedTitle}`,
+    icon: 'simple-icons:reddit',
+    colorHover: 'group-hover:text-[#FF4500]',
+  },
+  {
+    name: 'Hacker News',
+    url: `https://news.ycombinator.com/submitlink?u=${encodedUrl}&t=${encodedTitle}`,
+    icon: 'simple-icons:ycombinator',
+    colorHover: 'group-hover:text-[#F0652F]',
+  },
+  {
+    name: 'Email',
+    url: `mailto:?subject=${encodedTitle}&body=Check out this article: ${encodedUrl}`,
+    icon: 'lucide:mail',
+    colorHover: 'group-hover:text-blue-500',
   },
 ];
 ---
@@ -43,19 +61,16 @@ const socialPlatforms: SocialPlatform[] = [
   {
     socialPlatforms.map((platform) => (
       <a
-        class="button-base-hidden group inline-flex gap-x-2 rounded-lg"
+        class="button-base-hidden group inline-flex gap-x-2 rounded-lg p-2"
         href={platform.url}
         target="_blank"
         rel="noopener noreferrer"
         title={`Share on ${platform.name}`}
       >
         <div class="button-text-title-hidden relative flex items-center text-center">
-          <Logo
-            srcLight={platform.iconLight}
-            srcDark={platform.iconDark}
-            alt={platform.name}
-            width="24"
-            height="24"
+          <Icon
+            name={platform.icon}
+            class={`h-5 w-5 transition duration-300 ${platform.colorHover}`}
           />
         </div>
       </a>

@@ -2,25 +2,26 @@
 import { Icon } from 'astro-icon/components';
 ---
 
-<button
-  id="theme-toggle"
-  data-theme-toggle
-  class="group dark:hover:bg-steel/30 relative touch-manipulation rounded-full p-1.5 transition-all duration-300 hover:bg-yellow-300/20 sm:p-2"
-  aria-label="Toggle dark mode"
->
-  <div class="relative flex h-5 w-5 items-center justify-center">
-    <Icon
-      name="lucide:sun"
-      class="icon-light absolute h-5 w-5 scale-100 rotate-0 text-neutral-600 transition-all duration-500 dark:scale-0 dark:-rotate-90 dark:text-neutral-400"
-    />
-    <Icon
-      name="lucide:moon"
-      class="icon-dark absolute h-5 w-5 scale-0 rotate-90 text-neutral-600 transition-all duration-500 dark:scale-100 dark:rotate-0 dark:text-neutral-400"
-    />
-  </div>
-</button>
+<theme-toggle>
+  <button
+    class="group dark:hover:bg-steel/30 relative touch-manipulation rounded-full p-1.5 transition-all duration-300 hover:bg-yellow-300/20 sm:p-2"
+    aria-label="Toggle dark mode"
+  >
+    <div class="relative flex h-5 w-5 items-center justify-center">
+      <Icon
+        name="lucide:sun"
+        class="icon-light absolute h-5 w-5 scale-100 rotate-0 text-neutral-600 transition-all duration-500 dark:scale-0 dark:-rotate-90 dark:text-neutral-400"
+      />
+      <Icon
+        name="lucide:moon"
+        class="icon-dark absolute h-5 w-5 scale-0 rotate-90 text-neutral-600 transition-all duration-500 dark:scale-100 dark:rotate-0 dark:text-neutral-400"
+      />
+    </div>
+  </button>
+</theme-toggle>
 
 <script is:inline>
+  // Set theme immediately to avoid Flash of Unstyled Content
   (() => {
     const isDark =
       localStorage.theme === 'dark' ||
@@ -30,108 +31,40 @@ import { Icon } from 'astro-icon/components';
 </script>
 
 <script>
-  if (!document.querySelector('.theme-switch-overlay')) {
-    const overlay = document.createElement('div');
-    overlay.className = 'theme-switch-overlay fixed inset-0 pointer-events-none z-50';
-    overlay.style.opacity = '0';
-    overlay.style.transition = 'opacity 0.15s ease-out';
-    document.body.appendChild(overlay);
-  }
-  ['click', 'touchend'].forEach((eventType) => {
-    document.addEventListener(
-      eventType,
-      (e) => {
-        const target = e.target as HTMLElement;
-        const toggle = target.closest('[data-theme-toggle]');
+  class ThemeToggle extends HTMLElement {
+    constructor() {
+      super();
+      const button = this.querySelector('button');
+      if (button) {
+        button.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.contains('dark');
+          const newTheme = isDark ? 'light' : 'dark';
 
-        if (!toggle) return;
-
-        e.preventDefault();
-
-        let x, y;
-        const rect = toggle.getBoundingClientRect();
-
-        if (eventType === 'touchend') {
-          const touchEvent = e as TouchEvent;
-          if (touchEvent.changedTouches && touchEvent.changedTouches[0]) {
-            x = touchEvent.changedTouches[0].clientX - rect.left;
-            y = touchEvent.changedTouches[0].clientY - rect.top;
-          }
-        } else {
-          const mouseEvent = e as MouseEvent;
-          x = mouseEvent.clientX - rect.left;
-          y = mouseEvent.clientY - rect.top;
-        }
-
-        document.documentElement.style.setProperty('--x', `${x}px`);
-        document.documentElement.style.setProperty('--y', `${y}px`);
-
-        const overlay = document.querySelector('.theme-switch-overlay') as HTMLElement;
-        const isDark = document.documentElement.classList.contains('dark');
-        const newTheme = isDark ? 'light' : 'dark';
-
-        if (overlay) {
-          overlay.style.backgroundColor = newTheme === 'dark' ? 'rgba(24, 24, 27, 0.3)' : 'rgba(255, 255, 255, 0.3)';
-          overlay.style.opacity = '1';
-        }
-
-        document.documentElement.classList.add('theme-switching');
-
-        document.body.offsetHeight;
-
-        setTimeout(() => {
-          if (isDark) {
-            document.documentElement.classList.remove('dark');
-          } else {
-            document.documentElement.classList.add('dark');
-          }
-
+          document.documentElement.classList.toggle('dark');
           localStorage.setItem('theme', newTheme);
+
           document.dispatchEvent(
             new CustomEvent('themeChanged', {
               detail: { isDark: newTheme === 'dark' },
             })
           );
-
-          document.body.offsetHeight;
-
-          setTimeout(() => {
-            if (overlay) {
-              overlay.style.opacity = '0';
-            }
-            document.documentElement.classList.remove('theme-switching');
-          }, 150);
-        }, 50);
-      },
-      { passive: false }
-    );
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      const currentTheme = localStorage.getItem('theme');
-      if (currentTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else if (currentTheme === 'light') {
-        document.documentElement.classList.remove('dark');
+        });
       }
     }
-  });
+  }
+
+  customElements.define('theme-toggle', ThemeToggle);
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ({ matches }) => {
     if (!localStorage.getItem('theme')) {
-      if (matches) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.toggle('dark', matches);
     }
   });
 </script>
 
 <style>
   /* Subtle hover animation */
-  #theme-toggle {
+  button {
     transform: translateY(0);
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
     -webkit-tap-highlight-color: transparent;
@@ -140,17 +73,17 @@ import { Icon } from 'astro-icon/components';
   }
 
   @media (hover: hover) {
-    #theme-toggle:hover {
+    button:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
-    :global(:root:not(.dark)) #theme-toggle:hover .icon-light {
+    :global(:root:not(.dark)) button:hover .icon-light {
       filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.6));
       transform: scale(1.1) rotate(15deg);
     }
 
-    :global(:root.dark) #theme-toggle:hover .icon-dark {
+    :global(:root.dark) button:hover .icon-dark {
       filter: drop-shadow(0 0 2px rgba(129, 140, 248, 0.6));
       transform: scale(1.1) rotate(-15deg);
     }
@@ -163,8 +96,8 @@ import { Icon } from 'astro-icon/components';
       transition: all 0.2s ease-out !important;
     }
 
-    #theme-toggle,
-    #theme-toggle:hover {
+    button,
+    button:hover {
       transform: none;
       transition: none;
     }
@@ -172,7 +105,7 @@ import { Icon } from 'astro-icon/components';
 
   /* Adjust size for very small screens */
   @media (max-width: 320px) {
-    #theme-toggle {
+    button {
       padding: 0.25rem !important;
     }
   }
