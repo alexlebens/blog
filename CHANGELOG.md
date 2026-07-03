@@ -1,3 +1,14 @@
+## [3.32.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.2...3.32.3) (2026-07-03)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([da45c10](https://gitea.alexlebens.dev/alexlebens/blog/commit/da45c10e107da653b3e0a5c6a0e7f528afe90cd1))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.88 ([a164aeb](https://gitea.alexlebens.dev/alexlebens/blog/commit/a164aeb7a21cf72b2b3a1ca2166148b8e8fa858a))
+* **deps:** update dependency markdown-it to v14.3.0 ([fa84908](https://gitea.alexlebens.dev/alexlebens/blog/commit/fa84908ca3a533187e3409dc3dcdfcd2894f235f))
+* **deps:** update dependency sharp to v0.35.3 ([c788507](https://gitea.alexlebens.dev/alexlebens/blog/commit/c788507914595dff4042a7040ccf62e6f1c26b4e))
+* **deps:** update tailwindcss monorepo to v4.3.2 ([e817fec](https://gitea.alexlebens.dev/alexlebens/blog/commit/e817fec34296a5464272fc8046dd61bd1b7b6fe7))
+
 ## [3.32.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.1...3.32.2) (2026-06-28)
 
 
