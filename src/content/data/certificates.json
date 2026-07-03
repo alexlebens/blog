@@ -1,6 +1,13 @@
 [
   {
-    "id": "393eb944-0e70-4cca-99b4-4cca02af5d1b",
+    "name": "AWS Certified Solutions Architect Associate+",
+    "issuer": "Amazon Web Services",
+    "url": "https://www.credly.com/badges/1f08d939-5f83-4f98-83cc-c776a887f96c/public_url",
+    "issuerDate": "2026-07-01T12:00:00",
+    "logo": "aws-certified-solutions-architect-associate.png",
+    "logoDark": "aws-certified-solutions-architect-associate.png"
+  },
+  {
     "name": "Azure Fundamentals",
     "issuer": "Microsoft",
     "url": "https://learn.microsoft.com/api/credentials/share/en-us/AlexanderLebens-6068/654A6D3C23AFD400?sharingId=B71806FD9938E7A9",
@@ -9,7 +16,6 @@
     "logoDark": "microsoft-azure.webp"
   },
   {
-    "id": "53cdd101-5de6-49e0-97f8-845036507cca",
     "name": "Cloud+",
     "issuer": "CompTIA",
     "url": "https://www.comptia.org/en-us/",
