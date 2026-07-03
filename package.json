@@ -33,7 +33,7 @@
     "@astrojs/sitemap": "3.7.3",
     "@iconify-json/mdi": "1.2.3",
     "@iconify-json/pajamas": "1.2.15",
-    "@iconify-json/simple-icons": "1.2.87",
+    "@iconify-json/simple-icons": "1.2.88",
     "@preline/collapse": "4.2.0",
     "@swup/astro": "1.8.0",
     "@tailwindcss/vite": "4.3.1",
