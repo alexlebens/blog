@@ -8,9 +8,9 @@
 @plugin '@tailwindcss/forms';
 
 /* Preline */
-@source "../../node_modules/@preline/collapse/*.js";
-@import "../../node_modules/@preline/collapse/variants.css";
-@import "../../node_modules/@preline/collapse/theme.css";
+@source '../../node_modules/@preline/collapse/*.js';
+@import '../../node_modules/@preline/collapse/variants.css';
+@import '../../node_modules/@preline/collapse/theme.css';
 
 /* Dark mode support for Tailwind CSS v4 */
 /* https://tailwindcss.com/docs/dark-mode */
@@ -47,15 +47,33 @@
 
   /* Background colors */
   --color-background: light-dark(var(--color-neutral-200), var(--color-mist-800));
-  --color-background-accent: light-dark(color-mix(in srgb, var(--color-slate-300) 40%, transparent), color-mix(in srgb, var(--color-mist-900) 20%, transparent));
-  --color-background-card: light-dark(color-mix(in srgb, var(--color-mist-100) 80%, transparent), color-mix(in srgb, var(--color-mist-900) 40%, transparent));
+  --color-background-accent: light-dark(
+    color-mix(in srgb, var(--color-slate-300) 40%, transparent),
+    color-mix(in srgb, var(--color-mist-900) 20%, transparent)
+  );
+  --color-background-card: light-dark(
+    color-mix(in srgb, var(--color-mist-100) 80%, transparent),
+    color-mix(in srgb, var(--color-mist-900) 40%, transparent)
+  );
 
-  --color-background-1: light-dark(color-mix(in srgb, var(--color-mist-200) 75%, var(--color-slate-100)), color-mix(in srgb, var(--color-mist-700) 75%, var(--color-mist-950)));
-  --color-background-2: light-dark(color-mix(in srgb, var(--color-mist-400) 10%, var(--color-slate-100)), color-mix(in srgb, var(--color-mist-700) 50%, var(--color-mist-900)));
-  --color-background-3: light-dark(color-mix(in srgb, var(--color-mist-200) 85%, var(--color-slate-100)), color-mix(in srgb, var(--color-mist-700) 85%, var(--color-mist-950)));
+  --color-background-1: light-dark(
+    color-mix(in srgb, var(--color-mist-200) 75%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-mist-700) 75%, var(--color-mist-950))
+  );
+  --color-background-2: light-dark(
+    color-mix(in srgb, var(--color-mist-400) 10%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-mist-700) 50%, var(--color-mist-900))
+  );
+  --color-background-3: light-dark(
+    color-mix(in srgb, var(--color-mist-200) 85%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-mist-700) 85%, var(--color-mist-950))
+  );
 
   /* Object colors */
-  --color-divider: light-dark(color-mix(in srgb, var(--color-slate-400) 40%, transparent), color-mix(in srgb, var(--color-neutral-500) 50%, transparent));
+  --color-divider: light-dark(
+    color-mix(in srgb, var(--color-slate-400) 40%, transparent),
+    color-mix(in srgb, var(--color-neutral-500) 50%, transparent)
+  );
 
   /* Typography */
   --color-prose-blog-body: var(--color-neutral-700);
@@ -75,12 +93,22 @@
   --animate-reveal-fade: reveal-fade 1.8s ease forwards;
 
   @keyframes reveal {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   @keyframes reveal-fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
 

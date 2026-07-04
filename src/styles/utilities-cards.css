@@ -1,86 +1,59 @@
 @utility card-base {
-  @apply transition-all duration-300
-         rounded-xl
-         border border-mist-100/20 dark:border-mist-700/20
-         bg-background-card hover:bg-neutral-100 dark:hover:bg-mist-900/70
-         shadow-xs hover:shadow-md dark:shadow-md dark:hover:shadow-lg
+  @apply bg-background-card rounded-xl border border-mist-100/20 shadow-xs transition-all duration-300 hover:bg-neutral-100 hover:shadow-md dark:border-mist-700/20 dark:shadow-md dark:hover:bg-mist-900/70 dark:hover:shadow-lg;
 }
 
 @utility card-base-hidden {
-  @apply transition-all duration-300
-         rounded-2xl
-         border border-transparent
-         hover:bg-mist-400/20 dark:hover:bg-mist-800/40
+  @apply rounded-2xl border border-transparent transition-all duration-300 hover:bg-mist-400/20 dark:hover:bg-mist-800/40;
 }
 
 @utility card-base-hidden-md {
-  @apply transition-all duration-300
-         rounded-b-2xl
-         bg-background-card md:bg-transparent
-         group-hover:bg-neutral-100 md:group-hover:bg-transparent dark:group-hover:bg-mist-900/70 md:dark:group-hover:bg-transparent
+  @apply bg-background-card rounded-b-2xl transition-all duration-300 group-hover:bg-neutral-100 md:bg-transparent md:group-hover:bg-transparent dark:group-hover:bg-mist-900/70 md:dark:group-hover:bg-transparent;
 }
 
 @utility card-hover-icon-color {
-  @apply transition-all duration-300
-         text-primary
-         group-hover:text-main
+  @apply text-primary group-hover:text-main transition-all duration-300;
 }
 
 @utility card-hover-icon-scale {
-  @apply transition-transform duration-300 will-change-transform 
-         drop-shadow-md dark:drop-shadow-xl dark:drop-shadow-mist-500/60
-         group-hover:scale-3d group-hover:scale-105
+  @apply drop-shadow-md transition-transform duration-300 will-change-transform group-hover:scale-105 group-hover:scale-3d dark:drop-shadow-xl dark:drop-shadow-mist-500/60;
 }
 
 @utility card-text-header {
-  @apply text-header
-         text-4xl md:text-5xl
-         font-bold leading-tight tracking-tight text-balance
+  @apply text-header text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl;
 }
 
 @utility card-text-header-minor {
-  @apply text-header
-         text-2xl md:text-3xl
-         font-semibold leading-tight tracking-tight text-balance
+  @apply text-header text-2xl leading-tight font-semibold tracking-tight text-balance md:text-3xl;
 }
 
 @utility card-text-header-description {
-  @apply text-primary
-         text-lg
-         text-pretty leading-relaxed
+  @apply text-primary text-lg leading-relaxed text-pretty;
 }
 
 @utility card-text-title {
-  @apply text-primary
-         font-bold
+  @apply text-primary font-bold;
 }
 
 @utility card-text-title-major {
-  @apply text-header
-         text-4xl md:text-3xl
-         font-bold leading-tight tracking-tight text-balance
+  @apply text-header text-4xl leading-tight font-bold tracking-tight text-balance md:text-3xl;
 }
 
 @utility card-hover-text-title {
-  @apply transition-all duration-300
-         group-hover:text-main
+  @apply group-hover:text-main transition-all duration-300;
 }
 
 @utility card-hover-text-neutral {
-  @apply transition-all duration-300
-         group-hover:text-primary-hover
+  @apply group-hover:text-primary-hover transition-all duration-300;
 }
 
 @utility card-hover-text-gitea {
-  @apply transition-all duration-300
-         group-hover:text-gitea-primary
+  @apply group-hover:text-gitea-primary transition-all duration-300;
 }
 
 @utility card-text-description {
-  @apply text-secondary
+  @apply text-secondary;
 }
 
 @utility card-hover-text-description {
-  @apply transition-all duration-300
-       text-secondary-hover
+  @apply text-secondary-hover transition-all duration-300;
 }

@@ -1,51 +1,35 @@
 @utility button-base {
-  @apply transition-all duration-300
-         border border-transparent
-         shadow-sm hover:shadow-md dark:shadow-md dark:hover:shadow-lg
-         px-4 py-3
+  @apply border border-transparent px-4 py-3 shadow-sm transition-all duration-300 hover:shadow-md dark:shadow-md dark:hover:shadow-lg;
 }
 
 @utility button-base-hidden {
-  @apply transition-all duration-300
-         border border-transparent
-         hover:bg-mist-200 dark:hover:bg-mist-700
-         p-2
+  @apply border border-transparent p-2 transition-all duration-300 hover:bg-mist-200 dark:hover:bg-mist-700;
 }
 
 @utility button-hover-arrow {
-  @apply translate-y-px transition duration-300
-         group-hover:translate-x-1
-         h-3 w-3 md:h-5 md:w-5
+  @apply h-3 w-3 translate-y-px transition duration-300 group-hover:translate-x-1 md:h-5 md:w-5;
 }
 
 @utility button-text-title {
-  @apply text-neutral-200 2xl:text-base
-         text-sm font-bold
+  @apply text-sm font-bold text-neutral-200 2xl:text-base;
 }
 
 @utility button-text-title-hidden {
-  @apply transition-all duration-300
-         text-neutral-600 group-hover:text-neutral-700 dark:text-neutral-400 dark:group-hover:text-neutral-300 2xl:text-base
-         text-sm font-medium
+  @apply text-sm font-medium text-neutral-600 transition-all duration-300 group-hover:text-neutral-700 2xl:text-base dark:text-neutral-400 dark:group-hover:text-neutral-300;
 }
 
 @utility button-bg-blue {
-  @apply transition-all duration-300
-         bg-cobalt hover:bg-steel dark:bg-steel dark:hover:bg-cobalt
+  @apply bg-cobalt hover:bg-steel dark:bg-steel dark:hover:bg-cobalt transition-all duration-300;
 }
 
 @utility button-bg-teal {
-  @apply transition-all duration-300
-         bg-bermuda hover:bg-turquoise group-hover:bg-turquoise dark:bg-turquoise dark:hover:bg-bermuda dark:group-hover:bg-bermuda 
+  @apply bg-bermuda hover:bg-turquoise group-hover:bg-turquoise dark:bg-turquoise dark:hover:bg-bermuda dark:group-hover:bg-bermuda transition-all duration-300;
 }
 
 @utility button-bg-neutral {
-  @apply transition-all duration-300
-         border border-neutral-100 dark:border-mist-700/20
-         bg-background-card hover:bg-neutral-100 dark:hover:bg-neutral-800/90
+  @apply bg-background-card border border-neutral-100 transition-all duration-300 hover:bg-neutral-100 dark:border-mist-700/20 dark:hover:bg-neutral-800/90;
 }
 
 @utility button-bg-gitea {
-  @apply transition-all duration-300
-         bg-gitea-primary hover:bg-gitea-secondary dark:bg-gitea-secondary dark:hover:bg-gitea-primary
+  @apply bg-gitea-primary hover:bg-gitea-secondary dark:bg-gitea-secondary dark:hover:bg-gitea-primary transition-all duration-300;
 }
