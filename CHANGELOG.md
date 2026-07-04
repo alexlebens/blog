@@ -1,3 +1,23 @@
+# [3.33.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.3...3.33.0) (2026-07-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency shiki to v4.3.1 ([c1a292f](https://gitea.alexlebens.dev/alexlebens/blog/commit/c1a292f2a569bbe470b75766470b446810632b07))
+* wrong name in cert title ([f1d1eee](https://gitea.alexlebens.dev/alexlebens/blog/commit/f1d1eeeeb2edbeb1b594b4bc0f35cb3755fd7f97))
+
+
+### Features
+
+* add AWS certificate ([d3c6d7e](https://gitea.alexlebens.dev/alexlebens/blog/commit/d3c6d7eb823822d5f874a64d48ad1115284da31f))
+* add docs site to projects ([a35c9f5](https://gitea.alexlebens.dev/alexlebens/blog/commit/a35c9f5a0771cddd344cb8a651d51b03f9c557d4))
+* format for prettier ([c6ea13f](https://gitea.alexlebens.dev/alexlebens/blog/commit/c6ea13f904d4572f70089b4a4e285e9e945f0374))
+* formatting ([b6dc6d7](https://gitea.alexlebens.dev/alexlebens/blog/commit/b6dc6d7c9f6dd23a8aa2906df345816a6753833a))
+* large refactor of the cards components ([1850835](https://gitea.alexlebens.dev/alexlebens/blog/commit/1850835bdf9332051fe90cea27c3c39aadb853db))
+* merge ([e5b32a3](https://gitea.alexlebens.dev/alexlebens/blog/commit/e5b32a3660db12f046a2fa367fce2bb90ef7089d))
+* merge ([09b3eaa](https://gitea.alexlebens.dev/alexlebens/blog/commit/09b3eaa16b78a1d5e365c506bb837321ba7c9502))
+* refactor buttons ([824b028](https://gitea.alexlebens.dev/alexlebens/blog/commit/824b02857e554db7d1de2e92de7149e903377b7b))
+
 ## [3.32.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.2...3.32.3) (2026-07-03)
 
 
