@@ -11,6 +11,17 @@
     "isActive": true
   },
   {
+    "name": "Personal Documentation Site",
+    "description": "Where I host various docs related to my homelab.",
+    "source": "https://docs.alexlebens.dev",
+    "highlights": [
+      "Build with Zensical",
+      "Hosted on my Kubernetes homelab",
+      "Script to update pages for my homelab applications"
+    ],
+    "isActive": true
+  },
+  {
     "name": "Helm Charts",
     "description": "A series of helm charts I made to support my homelab.",
     "source": "https://gitea.alexlebens.dev/alexlebens/helm-charts",
