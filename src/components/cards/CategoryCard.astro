@@ -1,5 +1,6 @@
 ---
 import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
 
 import BaseCard from '@components/cards/BaseCard.astro';
 import Logo from '@components/images/Logo.astro';
@@ -52,36 +53,11 @@ const targetUrl = url || (slug ? `/categories/${slug}/` : '#');
       </div>
       <div class="card-text-description mt-auto flex shrink-0 items-center justify-between pt-1 text-xs md:pt-2">
         <span class="inline-flex items-center">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            class="mr-1"
-          >
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-          </svg>
+          <Icon name="lucide:book" class="mr-1 h-4 w-4" />
           {count}
         </span>
         <div class="inline-flex items-center">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            class="mr-1"
-          >
-            <circle
-              cx="12"
-              cy="12"
-              r="10"
-            ></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
+          <Icon name="lucide:clock" class="mr-1 h-4 w-4" />
           <span>
             {publishDate}
           </span>

@@ -1,5 +1,5 @@
 ---
-
+import { Icon } from 'astro-icon/components';
 ---
 
 <button
@@ -8,19 +8,7 @@
   data-astro-prefetch
 >
   <div class="button-text-title relative flex items-center text-center">
-    <svg
-      class="h-4 w-4 shrink-0 transition duration-300 group-hover:-translate-x-1"
-      height="24"
-      width="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <path d="m15 18-6-6 6-6"></path>
-    </svg>
+    <Icon name="lucide:chevron-left" class="h-4 w-4 shrink-0 transition duration-300 group-hover:-translate-x-1" />
     <span class="ml-2"> Go Back </span>
   </div>
 </button>
