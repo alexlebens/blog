@@ -21,7 +21,7 @@ const skills = skillsDataRaw as SkillEntry[];
           {
             [...skills, ...skills, ...skills].map((skill) => {
               return (
-                <figure class="skill-card card-base mx-2 min-w-55 transform transition-all duration-300 hover:-translate-y-2 hover:scale-105 sm:mx-4 sm:min-w-70">
+                <tilt-card class="skill-card card-base mx-2 min-w-55 transform transition-all duration-300 hover:-translate-y-2 hover:scale-105 sm:mx-4 sm:min-w-70">
                   <div class="p-4 sm:p-6">
                     <div class="mb-4 flex items-center justify-between sm:mb-6">
                       <div class="flex items-center gap-2 sm:gap-4">
@@ -50,7 +50,7 @@ const skills = skillsDataRaw as SkillEntry[];
                       <span>Advanced</span>
                     </div>
                   </div>
-                </figure>
+                </tilt-card>
               );
             })
           }
@@ -61,18 +61,17 @@ const skills = skillsDataRaw as SkillEntry[];
 </section>
 
 <script>
-  function initSkillCards() {
-    const cards = document.querySelectorAll<HTMLElement>('.skill-card');
-    if (!cards.length) return;
+  class TiltCard extends HTMLElement {
+    constructor() {
+      super();
 
-    cards.forEach((card) => {
       // Desktop/Mouse events
-      card.addEventListener('mouseenter', () => {
-        card.style.setProperty('transition', 'transform 0.1s ease, box-shadow 0.1s ease', 'important');
+      this.addEventListener('mouseenter', () => {
+        this.style.setProperty('transition', 'transform 0.1s ease, box-shadow 0.1s ease', 'important');
       });
 
-      card.addEventListener('mousemove', (e: MouseEvent) => {
-        const rect = card.getBoundingClientRect();
+      this.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = this.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
@@ -82,7 +81,7 @@ const skills = skillsDataRaw as SkillEntry[];
         const angleX = (y - centerY) / 15;
         const angleY = (centerX - x) / 15;
 
-        card.style.setProperty(
+        this.style.setProperty(
           'transform',
           `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.08) translateZ(20px)`,
           'important'
@@ -90,7 +89,7 @@ const skills = skillsDataRaw as SkillEntry[];
 
         const shadowX = (x - centerX) / 25;
         const shadowY = (y - centerY) / 25;
-        card.style.setProperty(
+        this.style.setProperty(
           'box-shadow',
           `
           ${shadowX}px ${shadowY}px 20px rgba(0, 0, 0, 0.1),
@@ -100,36 +99,34 @@ const skills = skillsDataRaw as SkillEntry[];
         );
       });
 
-      card.addEventListener('mouseleave', () => {
-        card.style.removeProperty('transform');
-        card.style.removeProperty('box-shadow');
-        card.style.removeProperty('transition');
+      this.addEventListener('mouseleave', () => {
+        this.style.removeProperty('transform');
+        this.style.removeProperty('box-shadow');
+        this.style.removeProperty('transition');
       });
 
       // Mobile/Touch events
-      card.addEventListener(
+      this.addEventListener(
         'touchstart',
         () => {
-          card.classList.add('is-touched');
+          this.classList.add('is-touched');
         },
         { passive: true }
       );
 
-      card.addEventListener(
+      this.addEventListener(
         'touchend',
         () => {
           setTimeout(() => {
-            card.classList.remove('is-touched');
+            this.classList.remove('is-touched');
           }, 300);
         },
         { passive: true }
       );
-    });
+    }
   }
 
-  // Run exactly once on initial load, and again if navigating via Astro View Transitions
-  initSkillCards();
-  document.addEventListener('astro:after-swap', initSkillCards);
+  customElements.define('tilt-card', TiltCard);
 </script>
 
 <style>
