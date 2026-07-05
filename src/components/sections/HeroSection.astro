@@ -59,22 +59,16 @@ if (src) {
     </div>
   </div>
   <div class="smooth-reveal-fade hidden w-full md:mr-12 md:block">
-    <div
-      class="no-js-fallback top-12 flex w-full justify-center overflow-hidden md:ml-4"
-      id="hero-image-container"
-    >
+    <hero-randomizer class="no-js-fallback top-12 flex w-full justify-center overflow-hidden md:ml-4">
       {
         imagesToRender.map((img, index) => (
-          <div
-            class="hero-image hidden h-full w-full justify-center"
-            data-index={index}
-          >
+          <div class="hero-image hidden h-full w-full justify-center">
             <Image
               class="h-full w-105 scale-100 object-cover object-center"
               src={img.src}
               alt={img.imageAlt}
               draggable="false"
-              loading="eager"
+              loading={index === 0 ? 'eager' : 'lazy'}
               format="webp"
               widths={[840]}
               inferSize={true}
@@ -82,40 +76,31 @@ if (src) {
           </div>
         ))
       }
-    </div>
+    </hero-randomizer>
     <style>
       .no-js-fallback .hero-image:first-child {
         display: flex !important;
       }
     </style>
-    <script is:inline>
-      document.getElementById('hero-image-container')?.classList.remove('no-js-fallback');
-    </script>
   </div>
 </section>
 
 <script>
-  function initHeroImage() {
-    const container = document.getElementById('hero-image-container');
-    if (container) {
-      const images = container.querySelectorAll('.hero-image');
-      images.forEach((img) => {
-        img.classList.remove('flex');
-        img.classList.add('hidden');
-      });
+  class HeroRandomizer extends HTMLElement {
+    constructor() {
+      super();
+      this.classList.remove('no-js-fallback');
+      const images = this.querySelectorAll('.hero-image');
       if (images.length > 0) {
+        images.forEach((img) => {
+          img.classList.remove('flex');
+          img.classList.add('hidden');
+        });
         const randomIndex = Math.floor(Math.random() * images.length);
         images[randomIndex].classList.remove('hidden');
         images[randomIndex].classList.add('flex');
       }
     }
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHeroImage);
-  } else {
-    initHeroImage();
-  }
-  if ((window as any).swup) {
-    (window as any).swup.hooks.on('page:view', initHeroImage);
-  }
+  customElements.define('hero-randomizer', HeroRandomizer);
 </script>
