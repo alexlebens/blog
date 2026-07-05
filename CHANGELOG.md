@@ -1,3 +1,11 @@
+# [3.34.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.33.0...3.34.0) (2026-07-05)
+
+
+### Features
+
+* refactor to use specific web component for lifecycle management ([71e69d5](https://gitea.alexlebens.dev/alexlebens/blog/commit/71e69d53fac918598c490c319205d352fba03246))
+* refactor to use specific web component for lifecycle management ([a739875](https://gitea.alexlebens.dev/alexlebens/blog/commit/a73987501303583212d1f7e570dcfab6152443bf))
+
 # [3.33.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.32.3...3.33.0) (2026-07-04)
 
 
