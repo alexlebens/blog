@@ -47,7 +47,7 @@
 }
 
 @utility card-hover-text-gitea {
-  @apply group-hover:text-gitea-primary transition-all duration-300;
+  @apply group-hover:text-brand-gitea-primary transition-all duration-300;
 }
 
 @utility card-text-description {

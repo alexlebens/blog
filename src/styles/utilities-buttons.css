@@ -31,5 +31,5 @@
 }
 
 @utility button-bg-gitea {
-  @apply bg-gitea-primary hover:bg-gitea-secondary dark:bg-gitea-secondary dark:hover:bg-gitea-primary transition-all duration-300;
+  @apply bg-brand-gitea-primary hover:bg-brand-gitea-secondary dark:bg-brand-gitea-secondary dark:hover:bg-brand-gitea-primary transition-all duration-300;
 }
