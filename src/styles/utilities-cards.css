@@ -1,13 +1,13 @@
 @utility card-base {
-  @apply bg-background-card rounded-xl border border-mist-300/40 shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:shadow-md dark:border-mist-600/40 dark:shadow-md dark:hover:bg-mist-900/70 dark:hover:shadow-lg;
+  @apply bg-background-card rounded-xl border border-pine-300/30 shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:shadow-md dark:border-pine-500/30 dark:shadow-md dark:hover:bg-pine-900/70 dark:hover:shadow-lg;
 }
 
 @utility card-base-hidden {
-  @apply rounded-2xl border border-transparent transition-all duration-300 hover:bg-mist-400/20 dark:hover:bg-mist-800/40;
+  @apply rounded-2xl border border-transparent transition-all duration-300 hover:bg-pine-400/20 dark:hover:bg-pine-800/40;
 }
 
 @utility card-base-hidden-md {
-  @apply bg-background-card rounded-b-2xl transition-all duration-300 group-hover:bg-neutral-100 md:bg-transparent md:group-hover:bg-transparent dark:group-hover:bg-mist-900/70 md:dark:group-hover:bg-transparent;
+  @apply bg-background-card rounded-b-2xl transition-all duration-300 group-hover:bg-neutral-100 md:bg-transparent md:group-hover:bg-transparent dark:group-hover:bg-pine-900/70 md:dark:group-hover:bg-transparent;
 }
 
 @utility card-hover-icon-color {
@@ -15,7 +15,7 @@
 }
 
 @utility card-hover-icon-scale {
-  @apply drop-shadow-md transition-transform duration-300 will-change-transform group-hover:scale-105 group-hover:scale-3d dark:drop-shadow-xl dark:drop-shadow-mist-500/60;
+  @apply drop-shadow-md transition-transform duration-300 will-change-transform group-hover:scale-105 group-hover:scale-3d dark:drop-shadow-xl dark:drop-shadow-pine-500/60;
 }
 
 @utility card-text-header {

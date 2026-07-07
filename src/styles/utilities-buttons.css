@@ -3,7 +3,7 @@
 }
 
 @utility button-base-hidden {
-  @apply border border-transparent p-2 transition-all duration-300 hover:bg-mist-200 dark:hover:bg-mist-700;
+  @apply border border-transparent p-2 transition-all duration-300 hover:bg-pine-200 dark:hover:bg-pine-700;
 }
 
 @utility button-hover-arrow {
@@ -19,15 +19,15 @@
 }
 
 @utility button-bg-blue {
-  @apply bg-cobalt hover:bg-steel dark:bg-steel dark:hover:bg-cobalt transition-all duration-300;
+  @apply bg-theme-primary-alt hover:bg-theme-primary dark:bg-theme-primary dark:hover:bg-theme-primary-alt transition-all duration-300;
 }
 
 @utility button-bg-teal {
-  @apply bg-bermuda hover:bg-turquoise group-hover:bg-turquoise dark:bg-turquoise dark:hover:bg-bermuda dark:group-hover:bg-bermuda transition-all duration-300;
+  @apply bg-theme-secondary hover:bg-theme-secondary-alt group-hover:bg-theme-secondary-alt dark:bg-theme-secondary-alt dark:hover:bg-theme-secondary dark:group-hover:bg-theme-secondary transition-all duration-300;
 }
 
 @utility button-bg-neutral {
-  @apply bg-background-card border border-neutral-100 transition-all duration-300 hover:bg-neutral-100 dark:border-mist-700/20 dark:hover:bg-neutral-800/90;
+  @apply bg-background-card border border-neutral-100 transition-all duration-300 hover:bg-neutral-100 dark:border-pine-700/20 dark:hover:bg-neutral-800/90;
 }
 
 @utility button-bg-gitea {

@@ -21,7 +21,7 @@ const recentPosts = posts.slice(0, 3);
 
 <BaseLayout {...getSEO(entry?.data.title || 'Home', entry?.body || '', Astro.url)}>
   <HeroSection
-    title={`Hello, I'm <span class="text-steel dark:text-steel">${Global.name}</span>`}
+    title={`Hello, I'm <span class="text-theme-primary">${Global.name}</span>`}
     description={entry?.body || ''}
     primaryBtn="About Me"
     primaryBtnURL="/about"

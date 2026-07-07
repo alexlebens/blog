@@ -1,29 +1,20 @@
 @theme {
-  /* Custom colors */
-  --color-midnight: #0c354d;
-  --color-ocean: #134e70;
+  /* Theme Abstraction Layer */
+  --color-theme-primary: var(--color-slate-blue); /* (Replaces steel) */
+  --color-theme-primary-alt: var(--color-powder); /* (Replaces cobalt) */
+  
+  --color-theme-secondary: var(--color-mint); /* (Replaces bermuda) */
+  --color-theme-secondary-alt: var(--color-teal); /* (Replaces turquoise) */
 
-  --color-cobalt: #6c9cb0;
-  --color-steel: #4682b4;
+  --color-theme-accent: var(--color-peach); /* (Replaces desert) */
+  --color-theme-accent-alt: var(--color-terracotta); /* (Replaces bronze) */
 
-  --color-turquoise: #0da797;
-  --color-bermuda: #7fbab4;
-
-  --color-desert: #f9deb2;
-  --color-bronze: #9e7f5e;
-
-  /* Brand Colors */
-  --color-brand-facebook: #1877F2;
-  --color-brand-linkedin: #0A66C2;
-  --color-brand-reddit: #FF4500;
-  --color-brand-hackernews: #F0652F;
-  --color-brand-email: var(--color-blue-500);
-  --color-brand-gitea-primary: #609926;
-  --color-brand-gitea-secondary: #4c7a33;
+  --color-theme-dark: var(--color-marine); /* (Replaces ocean) */
+  --color-theme-dark-alt: var(--color-navy); /* (Replaces midnight) */
 
   /* Theme colors */
-  --color-main: light-dark(var(--color-steel), var(--color-bermuda));
-  --color-accent: light-dark(var(--color-bronze), var(--color-desert));
+  --color-main: light-dark(var(--color-theme-primary), var(--color-theme-secondary));
+  --color-accent: light-dark(var(--color-theme-accent-alt), var(--color-theme-accent));
   --color-active: light-dark(var(--color-orange-500), var(--color-orange-300));
 
   /* Text colors */
@@ -34,27 +25,27 @@
   --color-secondary-hover: light-dark(var(--color-neutral-800), var(--color-neutral-200));
 
   /* Background colors */
-  --color-background: light-dark(var(--color-neutral-200), var(--color-mist-800));
+  --color-background: light-dark(var(--color-neutral-200), var(--color-pine-800));
   --color-background-accent: light-dark(
     color-mix(in srgb, var(--color-slate-300) 40%, transparent),
-    color-mix(in srgb, var(--color-mist-900) 20%, transparent)
+    color-mix(in srgb, var(--color-pine-900) 20%, transparent)
   );
   --color-background-card: light-dark(
-    color-mix(in srgb, var(--color-mist-100) 80%, transparent),
-    color-mix(in srgb, var(--color-mist-900) 40%, transparent)
+    color-mix(in srgb, var(--color-pine-100) 80%, transparent),
+    color-mix(in srgb, var(--color-pine-900) 40%, transparent)
   );
 
   --color-background-1: light-dark(
-    color-mix(in srgb, var(--color-mist-200) 75%, var(--color-slate-100)),
-    color-mix(in srgb, var(--color-mist-700) 75%, var(--color-mist-950))
+    color-mix(in srgb, var(--color-pine-200) 75%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-pine-700) 75%, var(--color-pine-950))
   );
   --color-background-2: light-dark(
-    color-mix(in srgb, var(--color-mist-400) 10%, var(--color-slate-100)),
-    color-mix(in srgb, var(--color-mist-700) 50%, var(--color-mist-900))
+    color-mix(in srgb, var(--color-pine-400) 10%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-pine-700) 50%, var(--color-pine-900))
   );
   --color-background-3: light-dark(
-    color-mix(in srgb, var(--color-mist-200) 85%, var(--color-slate-100)),
-    color-mix(in srgb, var(--color-mist-700) 85%, var(--color-mist-950))
+    color-mix(in srgb, var(--color-pine-200) 85%, var(--color-slate-100)),
+    color-mix(in srgb, var(--color-pine-700) 85%, var(--color-pine-950))
   );
 
   /* Object colors */

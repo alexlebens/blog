@@ -13,6 +13,7 @@
 @import '../../node_modules/@preline/collapse/theme.css';
 
 /* Site settings */
+@import './colors.css';
 @import './theme.css';
 @import './utilities-buttons.css';
 @import './utilities-cards.css';

@@ -1,6 +1,6 @@
 /* Nav */
 @utility nav-base {
-  @apply border border-mist-100/20 bg-mist-100/80 shadow-xs dark:border-mist-700/20 dark:bg-mist-900/40 dark:shadow-md;
+  @apply border border-pine-300/20 bg-pine-100/80 shadow-xs dark:border-pine-600/20 dark:bg-pine-900/40 dark:shadow-md;
 }
 
 /* Fade edges of a div */
