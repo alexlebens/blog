@@ -153,9 +153,8 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
 <style>
   /* Fade away content below header when scrolling */
   .mask-container {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, black 114px, black 100%);
-
-    mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, black 114px, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%);
 
     -webkit-mask-size: 100vw 100vh;
     -webkit-mask-repeat: no-repeat;
