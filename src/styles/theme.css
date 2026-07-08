@@ -27,7 +27,7 @@
   /* Background colors */
   --color-background: light-dark(var(--color-neutral-200), var(--color-pine-800));
   --color-background-accent: light-dark(
-    color-mix(in srgb, var(--color-slate-300) 40%, transparent),
+    color-mix(in srgb, var(--color-pine-300) 10%, transparent),
     color-mix(in srgb, var(--color-pine-900) 20%, transparent)
   );
   --color-background-card: light-dark(
