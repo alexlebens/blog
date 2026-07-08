@@ -72,3 +72,16 @@
     opacity 1.8s ease,
     transform 0.8s ease;
 }
+
+@utility fade-in {
+  animation: fadeInSoft 1.5s ease forwards;
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

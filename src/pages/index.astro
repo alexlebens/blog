@@ -56,7 +56,7 @@ const recentPosts = posts.slice(0, 3);
         {
           Array.from({ length: 5 }).map((_, index) => (
             <div
-              class={`card-base h-62.5 w-40 animate-pulse bg-neutral-200 dark:bg-neutral-800 ${index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}`}
+              class={`card-base h-44 w-32 animate-pulse bg-neutral-200 sm:w-40 dark:bg-neutral-800 ${index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}`}
             />
           ))
         }

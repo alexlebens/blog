@@ -14,8 +14,8 @@ const { forecastDays, error } = await getFiveDayForecast(latitude, longitude, ti
 
 <section class="mx-auto mb-2 max-w-340 px-4 py-10 sm:px-6 md:mb-8 lg:px-8 lg:py-14 2xl:max-w-full">
   <div class="mx-auto mb-10 max-w-2xl text-center lg:mb-14">
-    <h1 class="smooth-reveal card-text-header block">Weather in my Area</h1>
-    <div class="smooth-reveal mx-auto mt-5 max-w-3xl text-center">
+    <h1 class="fade-in card-text-header block">Weather in my Area</h1>
+    <div class="fade-in mx-auto mt-5 max-w-3xl text-center">
       <span class="card-text-header-description">
         Five day forecast for {cityName}
       </span>
@@ -23,7 +23,7 @@ const { forecastDays, error } = await getFiveDayForecast(latitude, longitude, ti
   </div>
   {
     error ? (
-      <div class="smooth-reveal flex flex-wrap justify-center gap-4 lg:gap-6">
+      <div class="fade-in flex flex-wrap justify-center gap-4 lg:gap-6">
         <div class="card-base flex h-56 w-48 flex-col items-center justify-center p-10">
           <h1 class="card-text-header text-accent block text-center">Sorry, {error.toLowerCase()}</h1>
         </div>
