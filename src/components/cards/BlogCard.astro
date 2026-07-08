@@ -13,6 +13,7 @@ interface Props {
 
 const { post } = Astro.props;
 const url = `/blog/${getPostSlug(post.id)}/`;
+const imageFit = post.data.imageFit || 'cover';
 ---
 
 <BaseCard
@@ -21,10 +22,13 @@ const url = `/blog/${getPostSlug(post.id)}/`;
   innerClass="flex h-full flex-col"
 >
   <div
-    class="relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full"
+    class:list={[
+      'relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full',
+      imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900',
+    ]}
   >
     <Image
-      class="h-64 w-full rounded-t-xl object-cover"
+      class:list={['h-64 w-full rounded-t-xl', imageFit === 'contain' ? 'object-contain p-4' : 'object-cover']}
       src={post.data.image!}
       alt={post.data.imageAlt || post.data.title}
       draggable="false"

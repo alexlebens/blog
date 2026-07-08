@@ -15,6 +15,7 @@ const blogCollection = defineCollection({
         selected: z.boolean().optional(),
         publishedDate: z.date().optional(),
         updatedDate: z.date().optional(),
+        imageFit: z.enum(['cover', 'contain']).optional(),
         image: image().optional(),
         imageAlt: z.string().optional(),
         imageSecond: image().optional(),

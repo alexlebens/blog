@@ -14,6 +14,7 @@ interface Props {
 
 const { post } = Astro.props;
 const url = `/blog/${getPostSlug(post.id)}/`;
+const imageFit = post.data.imageFit || 'cover';
 ---
 
 <BaseCard
@@ -40,9 +41,17 @@ const url = `/blog/${getPostSlug(post.id)}/`;
   </div>
   {
     !post.data.imageSecond ? (
-      <div class="h-full">
+      <div
+        class:list={[
+          'h-full',
+          imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900 rounded-2xl rounded-b-none md:rounded-2xl',
+        ]}
+      >
         <Image
-          class="h-full w-full rounded-2xl rounded-b-none object-cover sm:max-h-80 md:max-h-90 md:rounded-2xl md:shadow-2xl"
+          class:list={[
+            'h-full w-full rounded-2xl rounded-b-none shadow-2xl md:rounded-2xl',
+            imageFit === 'contain' ? 'object-contain p-4' : 'object-cover',
+          ]}
           src={post.data.image!}
           alt={post.data.imageAlt || post.data.title}
           draggable="false"
@@ -52,9 +61,17 @@ const url = `/blog/${getPostSlug(post.id)}/`;
       </div>
     ) : (
       <div class="h-full">
-        <div class="md:hidden">
+        <div
+          class:list={[
+            'md:hidden',
+            imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900 rounded-2xl rounded-b-none',
+          ]}
+        >
           <Image
-            class="h-full w-full rounded-2xl rounded-b-none object-cover shadow-2xl sm:max-h-80"
+            class:list={[
+              'h-full w-full rounded-2xl rounded-b-none shadow-2xl sm:max-h-80',
+              imageFit === 'contain' ? 'object-contain p-4' : 'object-cover',
+            ]}
             src={post.data.image!}
             alt={post.data.imageAlt || post.data.title}
             draggable="false"
@@ -64,7 +81,10 @@ const url = `/blog/${getPostSlug(post.id)}/`;
         </div>
         <div class="hidden md:flex md:items-start">
           <Image
-            class="z-10 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+            class:list={[
+              'z-10 h-full w-3/5 rounded-xl shadow-2xl',
+              imageFit === 'contain' ? 'bg-pine-300 dark:bg-pine-900 object-contain p-2' : 'object-cover',
+            ]}
             src={post.data.image!}
             alt={post.data.imageAlt || post.data.title}
             draggable="false"
@@ -72,7 +92,10 @@ const url = `/blog/${getPostSlug(post.id)}/`;
             format="webp"
           />
           <Image
-            class="mt-12 -ml-16 h-full w-3/5 rounded-xl object-cover shadow-2xl"
+            class:list={[
+              'mt-12 -ml-16 h-full w-3/5 rounded-xl shadow-2xl',
+              imageFit === 'contain' ? 'bg-pine-300 dark:bg-pine-900 object-contain p-2' : 'object-cover',
+            ]}
             src={post.data.imageSecond!}
             alt={post.data.imageSecondAlt || post.data.title}
             draggable="false"
