@@ -1,3 +1,24 @@
+# [3.35.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.34.0...3.35.0) (2026-07-11)
+
+
+### Bug Fixes
+
+* formatting ([8a9594f](https://gitea.alexlebens.dev/alexlebens/blog/commit/8a9594fa205bbc2841e8e262f292201b594813ea))
+
+
+### Features
+
+* add a fallback mode to transparent cover images ([5015f69](https://gitea.alexlebens.dev/alexlebens/blog/commit/5015f69db190a0fb8b11439e97f9b153f3cd1ecd))
+* add weather effects to section ([039deb4](https://gitea.alexlebens.dev/alexlebens/blog/commit/039deb483a3c85f49205b6b5542678d5ed958509))
+* adjust footer color ([adfab7c](https://gitea.alexlebens.dev/alexlebens/blog/commit/adfab7c7bb443ffe714c2901a0170ef735643925))
+* consolidate colors to theme.css ([93b5725](https://gitea.alexlebens.dev/alexlebens/blog/commit/93b5725d75c9ccd70bb7f20cd2ae897dd8dbe081))
+* improve placeholder transition on weather cards ([d115157](https://gitea.alexlebens.dev/alexlebens/blog/commit/d115157ebe3e382d66c0b06e73136efb8b59134f))
+* increase border and shadow definition ([0574e39](https://gitea.alexlebens.dev/alexlebens/blog/commit/0574e399e97db12e729ac9f2693912584aa9b952))
+* move custom theming to separate file ([9d327b1](https://gitea.alexlebens.dev/alexlebens/blog/commit/9d327b1de80ee10dcd3c1dba4e0d578f1130532b))
+* overhaul theming and colors to separate file ([15c39f5](https://gitea.alexlebens.dev/alexlebens/blog/commit/15c39f517d264f2926e8cc805bea9fbc0389579c))
+* update buttons to have strong borders ([038f6c1](https://gitea.alexlebens.dev/alexlebens/blog/commit/038f6c17d1daf95edd6834e77a62bd3a47f95a61))
+* updates to the nav bar fade effect ([3bf9b3d](https://gitea.alexlebens.dev/alexlebens/blog/commit/3bf9b3d08f176c7534e13c54e679b78ea8ae871d))
+
 # [3.34.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.33.0...3.34.0) (2026-07-05)
 
 
