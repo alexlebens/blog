@@ -40,6 +40,23 @@
   mask-composite: intersect;
 }
 
+@utility mask-fade-edges-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-dist, 1rem),
+    black calc(100% - var(--fade-dist, 1rem)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--fade-dist, 1rem),
+    black calc(100% - var(--fade-dist, 1rem)),
+    transparent
+  );
+}
+
 /* Animations */
 @utility smooth-reveal {
   opacity: 0;
