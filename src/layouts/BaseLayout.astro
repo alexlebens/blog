@@ -151,13 +151,40 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
 </script>
 
 <style>
-  /* Fade away content below header when scrolling */
+  /* Default (Mobile): Single mask. Overlay scrollbars are thin and fading them looks natural. */
   .mask-container {
     -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%);
     mask-image: linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%);
-
     -webkit-mask-size: 100vw 100vh;
+    mask-size: 100vw 100vh;
     -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Desktop: Dual mask to protect thick scrollbars on the right. 24px fits perfectly in the desktop padding margin. */
+  @media (min-width: 768px) {
+    .mask-container {
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%),
+        linear-gradient(to bottom, black, black);
+      mask-image:
+        linear-gradient(to bottom, transparent 0px, transparent 84px, 112px, black 124px, black 100%),
+        linear-gradient(to bottom, black, black);
+
+      -webkit-mask-size:
+        calc(100% - 24px) 100%,
+        24px 100%;
+      mask-size:
+        calc(100% - 24px) 100%,
+        24px 100%;
+
+      -webkit-mask-position:
+        left top,
+        right top;
+      mask-position:
+        left top,
+        right top;
+    }
   }
 
   /* Background that creates the "glimmer" effect */
