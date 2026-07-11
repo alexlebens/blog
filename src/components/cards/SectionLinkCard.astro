@@ -19,26 +19,30 @@ const { url, title, description, logoLight, logoDark } = Astro.props;
 <BaseCard
   href={url}
   outerClass="mx-auto w-full"
-  innerClass="group flex w-full flex-row items-center justify-between gap-6 p-8 md:gap-8"
+  baseClass="bg-background-card md:bg-transparent rounded-2xl md:card-base-hidden group flex w-full flex-col md:flex-row items-center justify-center gap-8 p-8 md:gap-16 lg:gap-24 xl:gap-32"
 >
-  <div class="ml-4 flex flex-row items-center">
-    {
-      logoLight && (
-        <div class="card-hover-icon-scale mr-3">
-          <Logo
-            srcLight={logoLight}
-            srcDark={logoDark || logoLight}
-            alt={`Logo of ${title}`}
-          />
-        </div>
-      )
-    }
-    <div class="ml-4 flex flex-col gap-3 text-left">
-      <h2 class="card-text-header text-2xl md:text-3xl">{title}</h2>
-      <p class="card-text-title max-w-3xl text-lg font-light text-pretty">{description}</p>
+  <div class="flex flex-col items-center gap-6 md:flex-row">
+    <div class="flex shrink-0 items-center justify-center">
+      {
+        logoLight && (
+          <div class="card-hover-icon-scale">
+            <Logo
+              srcLight={logoLight}
+              srcDark={logoDark || logoLight}
+              alt={`Logo of ${title}`}
+              width={64}
+              height={64}
+            />
+          </div>
+        )
+      }
+    </div>
+    <div class="flex flex-col justify-center gap-3 text-center md:text-left">
+      <h2 class="card-text-header text-3xl">{title}</h2>
+      <p class="card-text-title font-light text-pretty sm:text-lg">{description}</p>
     </div>
   </div>
-  <div class="mr-4 hidden shrink-0 md:block">
+  <div class="hidden shrink-0 md:block">
     <ReadMoreButton />
   </div>
 </BaseCard>
