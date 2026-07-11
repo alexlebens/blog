@@ -20,12 +20,13 @@ const imageFit = post.data.imageFit || 'cover';
 <BaseCard
   href={url}
   outerClass="mx-auto flex w-full flex-col px-4 py-10"
-  baseClass="md:card-base-hidden group w-full gap-8 md:grid md:grid-cols-2 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
+  baseClass="md:card-base-hidden group w-full gap-8 md:grid md:grid-cols-2 md:h-[350px] md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
 >
   <div
     class:list={[
-      'h-full',
-      imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900 rounded-2xl rounded-b-none md:rounded-2xl md:shadow-2xl',
+      'h-[250px] shrink-0 md:h-full md:min-h-0',
+      imageFit === 'contain' &&
+        'bg-pine-300 dark:bg-pine-900 flex items-center justify-center rounded-2xl rounded-b-none md:rounded-2xl md:shadow-2xl',
     ]}
   >
     <Image
@@ -40,9 +41,9 @@ const imageFit = post.data.imageFit || 'cover';
       format="webp"
     />
   </div>
-  <div class="card-base-hidden-md flex flex-col justify-center gap-4 p-6">
-    <h2 class="card-text-header">{post.data.title}</h2>
-    <p class="card-text-title max-w-prose font-light text-pretty sm:text-lg">{post.data.description}</p>
+  <div class="card-base-hidden-md flex flex-col justify-center gap-4 overflow-hidden p-6">
+    <h2 class="card-text-header line-clamp-2">{post.data.title}</h2>
+    <p class="card-text-title line-clamp-3 max-w-prose font-light text-pretty sm:text-lg">{post.data.description}</p>
     <div
       class="flex w-full items-center justify-between md:flex-col-reverse md:items-start md:gap-4 lg:flex-row lg:items-center"
     >

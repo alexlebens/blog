@@ -19,6 +19,7 @@ const imageFit = post.data.imageFit || 'cover';
 <BaseCard
   href={url}
   animation="smooth-reveal-cards"
+  outerClass="group flex flex-col h-[420px] w-full"
   innerClass="flex h-full flex-col"
 >
   <div
@@ -37,8 +38,8 @@ const imageFit = post.data.imageFit || 'cover';
     />
   </div>
   <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
-    <div class="mb-8 flex flex-row items-center">
-      <h3 class="card-text-title card-hover-text-title text-2xl">{post.data.title}</h3>
+    <div class="mb-4 flex flex-row items-center">
+      <h3 class="card-text-title card-hover-text-title line-clamp-2 text-2xl">{post.data.title}</h3>
     </div>
     <div class="mt-auto">
       <PostMetadataSnippet
