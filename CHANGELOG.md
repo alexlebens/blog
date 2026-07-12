@@ -1,3 +1,19 @@
+# [3.36.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.35.0...3.36.0) (2026-07-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.89 ([cb86d3e](https://gitea.alexlebens.dev/alexlebens/blog/commit/cb86d3ed86c31769f674c63a904eaca694920e46))
+* prevent mask for scrollbar ([dd79b46](https://gitea.alexlebens.dev/alexlebens/blog/commit/dd79b469d4d66cc3620201aa5b6fb17ddb813f80))
+
+
+### Features
+
+* add backdrop blur to navbar ([572f6c0](https://gitea.alexlebens.dev/alexlebens/blog/commit/572f6c041ae899a53c8e3497c2d06f5434ec97fc))
+* adjust sizing for small screens ([f9f1abf](https://gitea.alexlebens.dev/alexlebens/blog/commit/f9f1abf6cd2edc9ff2cb2aec14cdbac02d9568c5))
+* consistent and fixed heights of blog cards ([f1f3747](https://gitea.alexlebens.dev/alexlebens/blog/commit/f1f3747ea715988e29cf2ba95367d6c7cc84da35))
+* remake the all posts cards on the recent posts section ([bffae43](https://gitea.alexlebens.dev/alexlebens/blog/commit/bffae43cc2b9e82924549ed64ec5cb08d6d45af9))
+
 # [3.35.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.34.0...3.35.0) (2026-07-11)
 
 
