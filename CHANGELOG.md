@@ -1,3 +1,11 @@
+# [3.37.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.36.0...3.37.0) (2026-07-13)
+
+
+### Features
+
+* downgrade typescript ([fbd1dc8](https://gitea.alexlebens.dev/alexlebens/blog/commit/fbd1dc8efcd0de986a85adb7b5e47b6359d006c0))
+* upgrade deps ([706c1f4](https://gitea.alexlebens.dev/alexlebens/blog/commit/706c1f408093c1b8f7413b370becce9a1cdf7f54))
+
 # [3.36.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.35.0...3.36.0) (2026-07-12)
 
 
