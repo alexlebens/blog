@@ -1,3 +1,11 @@
+## [3.37.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.37.0...3.37.1) (2026-07-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.90 ([dd81537](https://gitea.alexlebens.dev/alexlebens/blog/commit/dd8153720af185f0348f8e10e4047a4e578d3e8e))
+* **deps:** update dependency astro to v7.0.9 ([d7054cf](https://gitea.alexlebens.dev/alexlebens/blog/commit/d7054cf4e06ebd358439dac97b75f2f41dccf474))
+
 # [3.37.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.36.0...3.37.0) (2026-07-13)
 
 
