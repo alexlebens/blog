@@ -4,9 +4,9 @@ description: 'A weeklong trip throught the southeast coast of the largetst state
 category: 'travel'
 tags: ['Travel', 'Alaska', 'USA']
 published: true
-selected: false
-publishedDate: 2026-07-06T18:24:12
-updatedDate: 2026-07-06T18:24:12
+selected: true
+publishedDate: 2026-07-25T20:21:08
+updatedDate: 2026-07-25T20:21:08
 image: ./cover-1.jpeg
 imageAlt: 'Distant mountains partially obscured in clouds across a body of water.'
 imageSecond: ./cover-2.jpeg
