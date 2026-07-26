@@ -1,3 +1,11 @@
+# [3.39.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.38.0...3.39.0) (2026-07-26)
+
+
+### Features
+
+* add alaska post ([02d6576](https://gitea.alexlebens.dev/alexlebens/blog/commit/02d65763f7bc7ca6fde5351b395bd4ab1857406a))
+* update date and selected ([74cfa80](https://gitea.alexlebens.dev/alexlebens/blog/commit/74cfa80c498258d916dec898cacc86ef9c88cb97))
+
 # [3.38.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.37.1...3.38.0) (2026-07-26)
 
 
