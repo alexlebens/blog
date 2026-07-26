@@ -1,3 +1,19 @@
+# [3.38.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.37.1...3.38.0) (2026-07-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.91 ([58128a1](https://gitea.alexlebens.dev/alexlebens/blog/commit/58128a12cb1f04a53af1082332b95a23b96a616f))
+* **deps:** update dependency astro to v7.1.0 ([a01fdbf](https://gitea.alexlebens.dev/alexlebens/blog/commit/a01fdbf2cffac308019a85a956eb696b96450334))
+* **deps:** update dependency astro to v7.1.3 ([3a2c1cb](https://gitea.alexlebens.dev/alexlebens/blog/commit/3a2c1cbe4175db076cedc116de98261461cc630e))
+* **deps:** update dependency marked to v18.0.7 ([071a113](https://gitea.alexlebens.dev/alexlebens/blog/commit/071a113a92fce168c2082b45a1e784b1f7d06da6))
+* **deps:** update tailwindcss monorepo to v4.3.3 ([be5105e](https://gitea.alexlebens.dev/alexlebens/blog/commit/be5105e35a0026c460544ee5abdc9e5255c9b3c4))
+
+
+### Features
+
+* add new portrait image ([66f29bf](https://gitea.alexlebens.dev/alexlebens/blog/commit/66f29bfcb623e741b7b3aa4b5f2ed125282e0830))
+
 ## [3.37.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.37.0...3.37.1) (2026-07-14)
 
 
