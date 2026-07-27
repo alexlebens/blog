@@ -1,15 +1,15 @@
 @theme {
-  /* Pine Background Scale (Cool Green Tint) */
-  --color-pine-100: #edf3f0;
-  --color-pine-200: #d1e2da;
-  --color-pine-300: #a9cac0;
-  --color-pine-400: #7aada0;
-  --color-pine-500: #559182;
-  --color-pine-600: #407466;
-  --color-pine-700: #335d53;
-  --color-pine-800: #294b43;
-  --color-pine-900: #223e38;
-  --color-pine-950: #122420;
+  /* Pine Background Scale (Cool Green Tint - Darker & Less Saturated) */
+  --color-pine-100: #eef2f1;
+  --color-pine-200: #d3dfdc;
+  --color-pine-300: #9fb9b2;
+  --color-pine-400: #6e968c;
+  --color-pine-500: #54736b;
+  --color-pine-600: #415852;
+  --color-pine-700: #31423e;
+  --color-pine-800: #24302d;
+  --color-pine-900: #1a2321;
+  --color-pine-950: #101615;
 
   /* Classic Colors (Original Hexes) */
   --color-classic-midnight: #0c354d;
