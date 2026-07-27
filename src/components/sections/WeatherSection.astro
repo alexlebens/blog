@@ -12,7 +12,9 @@ const {
 const { forecastDays, error } = await getFiveDayForecast(latitude, longitude, timezone);
 ---
 
-<section class="relative mx-auto my-6 max-w-340 px-4 py-12 sm:px-6 md:my-10 md:py-16 lg:my-14 lg:px-8 lg:py-20 2xl:max-w-full">
+<section
+  class="relative mx-auto my-6 max-w-340 px-4 py-12 sm:px-6 md:my-10 md:py-16 lg:my-14 lg:px-8 lg:py-20 2xl:max-w-full"
+>
   <!-- Animated weather effects -->
   <div
     class="mask-fade-edges-x pointer-events-none absolute inset-0 z-0 overflow-hidden"
