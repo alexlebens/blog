@@ -17,3 +17,10 @@ export interface NavigationLink {
   name: string;
   url: string;
 }
+
+export interface PostcardConfig {
+  image: string;
+  tag: string;
+  location: string;
+  number: string;
+}

@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 
 import GoLinkPrimaryButton from '@components/buttons/GoLinkPrimaryButton.astro';
 import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.astro';
+import { HeroPostcards } from '@src/config';
 
 interface Props {
   title: string;
@@ -18,25 +19,27 @@ interface Props {
 
 const { title, description, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL, src, alt } = Astro.props;
 
-let imagesToRender = [];
+let imagesToRender: any[] = [];
 if (src) {
-  imagesToRender = [{ src, imageAlt: alt || 'Hero Image' }];
+  imagesToRender = [{ src, imageAlt: alt || 'Hero Image', tag: 'HERO', location: alt || 'Hero Image' }];
 } else {
   const imageModules = import.meta.glob<{ default: ImageMetadata }>(
     '/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}',
     { eager: true }
   );
-  imagesToRender = Object.entries(imageModules).map(([path, mod]) => ({
-    src: mod.default,
-    imageAlt: path.split('/').pop()?.split('.')[0] || 'Header Image',
-  }));
-}
-
-function formatCaption(str: string) {
-  return str
-    .split('-')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+  
+  imagesToRender = HeroPostcards.map((config) => {
+    const matchedPath = Object.keys(imageModules).find((path) => path.endsWith('/' + config.image));
+    if (!matchedPath) return null;
+    
+    return {
+      src: imageModules[matchedPath].default,
+      imageAlt: config.location,
+      tag: config.tag,
+      location: config.location,
+      number: config.number,
+    };
+  }).filter(Boolean);
 }
 ---
 
@@ -86,7 +89,7 @@ function formatCaption(str: string) {
                   inferSize={true}
                 />
                 <div class="absolute top-2.5 right-2.5 flex items-center justify-center rounded border border-dashed border-neutral-400 bg-white/90 px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-neutral-600 uppercase shadow-xs">
-                  ALASKA
+                  {img.tag}
                 </div>
               </div>
               <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
@@ -102,9 +105,9 @@ function formatCaption(str: string) {
                       clip-rule="evenodd"
                     />
                   </svg>
-                  <h3 class="card-text-title truncate text-sm">{formatCaption(img.imageAlt)}</h3>
+                  <h3 class="card-text-title truncate text-sm">{img.location}</h3>
                 </span>
-                <span class="text-secondary shrink-0 font-mono text-[10px]">#0{index + 1}</span>
+                <span class="text-secondary shrink-0 font-mono text-[10px]">{img.number}</span>
               </div>
             </div>
           ))
@@ -145,9 +148,6 @@ function formatCaption(str: string) {
         this.cards = activeCards;
 
         this.cards.forEach((card, idx) => {
-          const numSpan = card.querySelector('.font-mono');
-          if (numSpan) numSpan.textContent = `#0${idx + 1}`;
-
           const rx = (Math.random() - 0.5) * 80;
           const ry = (Math.random() - 0.5) * 40;
           const rrot = (Math.random() - 0.5) * 30;
