@@ -27,11 +27,11 @@ if (src) {
     '/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}',
     { eager: true }
   );
-  
+
   imagesToRender = HeroPostcards.map((config) => {
     const matchedPath = Object.keys(imageModules).find((path) => path.endsWith('/' + config.image));
     if (!matchedPath) return null;
-    
+
     return {
       src: imageModules[matchedPath].default,
       imageAlt: config.location,
@@ -128,6 +128,8 @@ if (src) {
 
   <script>
     class PostcardStack extends HTMLElement {
+      cards: HTMLElement[];
+
       constructor() {
         super();
         this.classList.remove('no-js-fallback');
@@ -142,12 +144,12 @@ if (src) {
         const shuffled = [...this.cards].sort(() => 0.5 - Math.random());
         const activeCards = shuffled.slice(0, numCards);
 
-        this.cards.forEach((card) => {
+        this.cards.forEach((card: HTMLElement) => {
           if (!activeCards.includes(card)) card.remove();
         });
         this.cards = activeCards;
 
-        this.cards.forEach((card, idx) => {
+        this.cards.forEach((card: HTMLElement, idx: number) => {
           const rx = (Math.random() - 0.5) * 80;
           const ry = (Math.random() - 0.5) * 40;
           const rrot = (Math.random() - 0.5) * 30;
@@ -169,11 +171,11 @@ if (src) {
         });
 
         setTimeout(() => {
-          this.cards.forEach((card, idx) => {
+          this.cards.forEach((card: HTMLElement, idx: number) => {
             setTimeout(() => {
-              const x = parseFloat(card.dataset.x || 0);
-              const y = parseFloat(card.dataset.y || 0);
-              const rot = parseFloat(card.dataset.rot || 0);
+              const x = parseFloat(card.dataset.x || '0');
+              const y = parseFloat(card.dataset.y || '0');
+              const rot = parseFloat(card.dataset.rot || '0');
               card.style.transition =
                 'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, background-color 0.3s ease, border-color 0.3s ease';
               card.style.opacity = '1';
@@ -183,12 +185,12 @@ if (src) {
         }, 50);
       }
 
-      onHover(card, isHovering) {
+      onHover(card: HTMLElement, isHovering: boolean) {
         if (card !== this.cards[this.cards.length - 1]) return;
 
-        const x = parseFloat(card.dataset.x || 0);
-        const y = parseFloat(card.dataset.y || 0);
-        const rot = parseFloat(card.dataset.rot || 0);
+        const x = parseFloat(card.dataset.x || '0');
+        const y = parseFloat(card.dataset.y || '0');
+        const rot = parseFloat(card.dataset.rot || '0');
 
         if (isHovering) {
           card.style.transition =
