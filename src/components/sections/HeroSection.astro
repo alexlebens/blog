@@ -71,12 +71,12 @@ function formatCaption(str: string) {
         {
           imagesToRender.map((img, index) => (
             <div
-              class="postcard absolute w-72 cursor-default rounded-xl bg-[#fcfbf9] p-3 pb-11 shadow-2xl transition-all duration-300 ease-out select-none sm:w-80 sm:p-3.5 sm:pb-12 dark:bg-neutral-100 dark:shadow-black/60"
+              class="postcard group border-pine-300/30 dark:border-pine-500/30 absolute flex w-72 cursor-default flex-col rounded-xl border bg-[color-mix(in_srgb,var(--color-pine-100)_80%,var(--color-neutral-200))] p-3 select-none [backface-visibility:hidden] after:absolute after:-inset-12 after:content-[''] sm:w-80 sm:p-3.5 dark:bg-[color-mix(in_srgb,var(--color-pine-900)_40%,var(--color-pine-800))] dark:hover:bg-[color-mix(in_srgb,var(--color-pine-900)_70%,var(--color-pine-800))]"
               style={`z-index: ${index + 1};`}
             >
-              <div class="relative h-52 w-full overflow-hidden rounded-lg bg-neutral-200 sm:h-60 dark:bg-neutral-300">
+              <div class="relative w-full overflow-hidden rounded-lg">
                 <Image
-                  class="pointer-events-none h-full w-full object-cover object-center"
+                  class="pointer-events-none h-60 w-full object-cover object-center"
                   src={img.src}
                   alt={img.imageAlt}
                   draggable="false"
@@ -89,7 +89,7 @@ function formatCaption(str: string) {
                   ALASKA
                 </div>
               </div>
-              <div class="absolute right-0 bottom-3 left-0 flex items-center justify-between px-4 text-xs font-semibold text-neutral-700 sm:bottom-3.5 sm:px-4.5">
+              <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
                 <span class="flex items-center gap-1.5 truncate">
                   <svg
                     class="h-3.5 w-3.5 shrink-0 text-red-500"
@@ -102,9 +102,9 @@ function formatCaption(str: string) {
                       clip-rule="evenodd"
                     />
                   </svg>
-                  <span class="truncate">{formatCaption(img.imageAlt)}</span>
+                  <h3 class="card-text-title truncate text-sm">{formatCaption(img.imageAlt)}</h3>
                 </span>
-                <span class="shrink-0 font-mono text-[10px] text-neutral-400">#0{index + 1}</span>
+                <span class="text-secondary shrink-0 font-mono text-[10px]">#0{index + 1}</span>
               </div>
             </div>
           ))
@@ -157,8 +157,10 @@ function formatCaption(str: string) {
           card.dataset.rot = rrot.toString();
 
           card.style.zIndex = idx.toString();
+          card.style.pointerEvents = idx === this.cards.length - 1 ? '' : 'none';
           card.style.transition = 'none';
           card.style.opacity = '0';
+          card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
 
           card.style.transform = `translate3d(${rx}px, -420px, 0px) rotate(${rrot - 15}deg) scale(1.12)`;
           card.offsetHeight;
@@ -174,8 +176,9 @@ function formatCaption(str: string) {
               const y = parseFloat(card.dataset.y || 0);
               const rot = parseFloat(card.dataset.rot || 0);
               card.style.transition =
-                'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, box-shadow 2.4s ease';
+                'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, box-shadow 2.4s ease, background-color 0.3s ease, border-color 0.3s ease';
               card.style.opacity = '1';
+              card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
               card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
             }, idx * 180);
           });
@@ -190,13 +193,15 @@ function formatCaption(str: string) {
         const rot = parseFloat(card.dataset.rot || 0);
 
         if (isHovering) {
-          card.style.transition = 'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.85s ease';
+          card.style.transition =
+            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.85s ease, background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y - 15}px, 0px) rotate(0deg) scale(1.02)`;
           card.style.boxShadow = '0 25px 35px -10px rgba(0, 0, 0, 0.35), 0 15px 20px -5px rgba(0, 0, 0, 0.2)';
         } else {
-          card.style.transition = 'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 1.0s ease';
+          card.style.transition =
+            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 1.0s ease, background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-          card.style.boxShadow = '';
+          card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
         }
       }
     }
