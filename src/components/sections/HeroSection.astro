@@ -71,7 +71,7 @@ function formatCaption(str: string) {
         {
           imagesToRender.map((img, index) => (
             <div
-              class="postcard group border-pine-300/30 dark:border-pine-500/30 absolute flex w-72 cursor-default flex-col rounded-xl border bg-[color-mix(in_srgb,var(--color-pine-100)_80%,var(--color-neutral-200))] p-3 select-none [backface-visibility:hidden] after:absolute after:-inset-12 after:content-[''] sm:w-80 sm:p-3.5 dark:bg-[color-mix(in_srgb,var(--color-pine-900)_40%,var(--color-pine-800))] dark:hover:bg-[color-mix(in_srgb,var(--color-pine-900)_70%,var(--color-pine-800))]"
+              class="postcard group border-pine-300/30 dark:border-pine-500/30 absolute flex w-72 cursor-default flex-col rounded-xl border bg-[color-mix(in_srgb,var(--color-pine-100)_80%,var(--color-neutral-200))] p-3 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] select-none [backface-visibility:hidden] before:absolute before:inset-0 before:-z-10 before:rounded-xl before:opacity-0 before:shadow-[0_25px_35px_-10px_rgba(0,0,0,0.35),0_15px_20px_-5px_rgba(0,0,0,0.2)] before:transition-opacity before:duration-1000 before:content-[''] after:absolute after:-inset-12 after:content-[''] hover:before:opacity-100 hover:before:duration-[850ms] sm:w-80 sm:p-3.5 dark:bg-[color-mix(in_srgb,var(--color-pine-900)_40%,var(--color-pine-800))] dark:hover:bg-[color-mix(in_srgb,var(--color-pine-900)_70%,var(--color-pine-800))]"
               style={`z-index: ${index + 1};`}
             >
               <div class="relative w-full overflow-hidden rounded-lg">
@@ -160,7 +160,6 @@ function formatCaption(str: string) {
           card.style.pointerEvents = idx === this.cards.length - 1 ? '' : 'none';
           card.style.transition = 'none';
           card.style.opacity = '0';
-          card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
 
           card.style.transform = `translate3d(${rx}px, -420px, 0px) rotate(${rrot - 15}deg) scale(1.12)`;
           card.offsetHeight;
@@ -176,9 +175,8 @@ function formatCaption(str: string) {
               const y = parseFloat(card.dataset.y || 0);
               const rot = parseFloat(card.dataset.rot || 0);
               card.style.transition =
-                'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, box-shadow 2.4s ease, background-color 0.3s ease, border-color 0.3s ease';
+                'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, background-color 0.3s ease, border-color 0.3s ease';
               card.style.opacity = '1';
-              card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
               card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
             }, idx * 180);
           });
@@ -194,14 +192,12 @@ function formatCaption(str: string) {
 
         if (isHovering) {
           card.style.transition =
-            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.85s ease, background-color 0.3s ease, border-color 0.3s ease';
+            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y - 15}px, 0px) rotate(0deg) scale(1.02)`;
-          card.style.boxShadow = '0 25px 35px -10px rgba(0, 0, 0, 0.35), 0 15px 20px -5px rgba(0, 0, 0, 0.2)';
         } else {
           card.style.transition =
-            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 1.0s ease, background-color 0.3s ease, border-color 0.3s ease';
+            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-          card.style.boxShadow = '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)';
         }
       }
     }
