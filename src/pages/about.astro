@@ -9,8 +9,6 @@ import SkillsSliderSection from '@components/sections/SkillsSliderSection.astro'
 import { getSEO } from '@src/config';
 import aboutData from '@content/data/about.json';
 
-import portraitImage from '@src/assets/images/portrait-2.jpg';
-
 const entry = { data: { title: aboutData.me.title }, body: aboutData.me.body };
 ---
 
@@ -18,7 +16,7 @@ const entry = { data: { title: aboutData.me.title }, body: aboutData.me.body };
   <HeroSection
     title={entry?.data.title || 'About Me'}
     description={entry?.body || ''}
-    src={portraitImage}
+    collection="portrait"
     alt="Portrait of Alex Lebens"
   />
 

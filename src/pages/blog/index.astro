@@ -22,6 +22,7 @@ const recentPosts = posts.filter((p) => !selectedPosts.some((selected) => select
   <HeroSection
     title={entry?.data.title || 'Blog'}
     description={entry?.body || ''}
+    collection="header"
   />
 
   <SelectedPostsSection posts={selectedPosts} />
