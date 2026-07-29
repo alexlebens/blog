@@ -26,7 +26,18 @@ interface Props {
   }[];
 }
 
-const { title, description, primaryBtn, primaryBtnURL, secondaryBtn, secondaryBtnURL, src, alt, collection = 'header', postcards } = Astro.props;
+const {
+  title,
+  description,
+  primaryBtn,
+  primaryBtnURL,
+  secondaryBtn,
+  secondaryBtnURL,
+  src,
+  alt,
+  collection = 'header',
+  postcards,
+} = Astro.props;
 
 let imagesToRender: any[] = [];
 if (postcards) {
@@ -50,19 +61,21 @@ if (postcards) {
     );
     configArray = HeroPostcards;
   }
-  
-  imagesToRender = configArray.map((config) => {
-    const matchedPath = Object.keys(imageModules).find((path) => path.endsWith('/' + config.image));
-    if (!matchedPath) return null;
-    
-    return {
-      src: imageModules[matchedPath].default,
-      imageAlt: config.location,
-      tag: config.tag,
-      location: config.location,
-      number: config.number,
-    };
-  }).filter(Boolean);
+
+  imagesToRender = configArray
+    .map((config) => {
+      const matchedPath = Object.keys(imageModules).find((path) => path.endsWith('/' + config.image));
+      if (!matchedPath) return null;
+
+      return {
+        src: imageModules[matchedPath].default,
+        imageAlt: config.location,
+        tag: config.tag,
+        location: config.location,
+        number: config.number,
+      };
+    })
+    .filter(Boolean);
 }
 ---
 
