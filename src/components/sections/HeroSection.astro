@@ -115,7 +115,7 @@ if (postcards) {
             >
               <div class="relative w-full overflow-hidden rounded-lg">
                 <Image
-                  class="pointer-events-none h-60 w-full object-cover object-center"
+                  class={`pointer-events-none w-full object-cover object-center ${collection === 'portrait' ? 'aspect-[4/5]' : 'aspect-[3/2]'}`}
                   src={img.src}
                   alt={img.imageAlt}
                   draggable="false"
