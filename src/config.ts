@@ -74,4 +74,9 @@ export const HeroPostcards: PostcardConfig[] = [
   { image: 'young-green-tree.png', tag: 'NATURE', location: 'Young Green Tree', number: '#08' },
 ];
 
+export const PortraitPostcards: PostcardConfig[] = [
+  { image: 'portrait-1.jpg', tag: 'ABOUT', location: 'Me', number: '#01' },
+  { image: 'portrait-2.jpg', tag: 'ABOUT', location: 'Also Me', number: '#02' },
+];
+
 export { getSiteURL, Global, Weather, getSEO, NavigationLinks, FooterLinks, getPostSlug };
