@@ -20,9 +20,9 @@ const imageFit = post.data.imageFit || 'cover';
 <BaseCard
   href={url}
   outerClass="mx-auto flex w-full flex-col px-4 py-10"
-  baseClass="md:card-base-hidden group flex w-full flex-col-reverse md:grid md:grid-cols-2 md:h-[350px] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid lg:grid-cols-2 xl:gap-16"
+  baseClass="card-large-responsive group flex w-full flex-col-reverse md:grid md:grid-cols-2 md:h-[350px] md:items-center md:gap-8 lg:grid lg:grid-cols-2 xl:gap-16"
 >
-  <div class="card-base-hidden-md flex flex-col gap-4 overflow-hidden p-6">
+  <div class="mx-1 mt-3 mb-1 flex flex-col gap-4 md:m-0 md:gap-4 md:rounded-none md:bg-transparent md:p-6">
     <h2 class="card-text-header line-clamp-2">{post.data.title}</h2>
     <p class="card-text-title line-clamp-3 max-w-prose font-light text-pretty sm:text-lg">{post.data.description}</p>
     <div
@@ -43,14 +43,14 @@ const imageFit = post.data.imageFit || 'cover';
     !post.data.imageSecond ? (
       <div
         class:list={[
-          'h-[250px] shrink-0 md:h-full md:min-h-0',
-          imageFit === 'contain' &&
-            'bg-pine-300 dark:bg-pine-900 flex items-center justify-center rounded-2xl rounded-b-none md:rounded-2xl',
+          'h-62.5 shrink-0 md:h-full md:min-h-0',
+          'relative w-full overflow-hidden rounded-lg md:rounded-2xl',
+          imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900 flex items-center justify-center md:shadow-2xl',
         ]}
       >
         <Image
           class:list={[
-            'h-full w-full rounded-2xl rounded-b-none shadow-2xl md:rounded-2xl',
+            'h-full w-full rounded-lg md:rounded-2xl md:shadow-2xl',
             imageFit === 'contain' ? 'object-contain p-4' : 'object-cover',
           ]}
           src={post.data.image!}
@@ -61,17 +61,16 @@ const imageFit = post.data.imageFit || 'cover';
         />
       </div>
     ) : (
-      <div class="h-[250px] shrink-0 md:h-full md:min-h-0">
+      <div class="h-62.5 shrink-0 md:h-full md:min-h-0">
         <div
           class:list={[
-            'h-full md:hidden',
-            imageFit === 'contain' &&
-              'bg-pine-300 dark:bg-pine-900 flex items-center justify-center rounded-2xl rounded-b-none',
+            'relative h-full w-full overflow-hidden rounded-lg md:hidden',
+            imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900 flex items-center justify-center',
           ]}
         >
           <Image
             class:list={[
-              'h-full w-full rounded-2xl rounded-b-none shadow-2xl sm:max-h-80',
+              'h-full w-full rounded-lg shadow-2xl sm:max-h-80',
               imageFit === 'contain' ? 'object-contain p-4' : 'object-cover',
             ]}
             src={post.data.image!}

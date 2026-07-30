@@ -20,16 +20,16 @@ const imageFit = post.data.imageFit || 'cover';
   href={url}
   animation="smooth-reveal-cards"
   outerClass="group flex flex-col h-[420px] w-full"
-  innerClass="flex h-full flex-col"
+  innerClass="flex h-full flex-col p-3 sm:p-3.5"
 >
   <div
     class:list={[
-      'relative w-full shrink-0 overflow-hidden rounded-t-xl before:absolute before:inset-x-0 before:z-1 before:size-full',
+      'relative w-full shrink-0 overflow-hidden rounded-lg',
       imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900',
     ]}
   >
     <Image
-      class:list={['h-64 w-full rounded-t-xl', imageFit === 'contain' ? 'object-contain p-4' : 'object-cover']}
+      class:list={['h-64 w-full rounded-lg', imageFit === 'contain' ? 'object-contain p-4' : 'object-cover']}
       src={post.data.image!}
       alt={post.data.imageAlt || post.data.title}
       draggable="false"
@@ -37,7 +37,7 @@ const imageFit = post.data.imageFit || 'cover';
       format="webp"
     />
   </div>
-  <div class="mx-1 mb-2 flex flex-1 flex-col rounded-xl p-4 md:p-5">
+  <div class="mx-1 mt-3 mb-1 flex flex-1 flex-col md:px-2">
     <div class="mb-4 flex flex-row items-center">
       <h3 class="card-text-title card-hover-text-title line-clamp-2 text-2xl">{post.data.title}</h3>
     </div>

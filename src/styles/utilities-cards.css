@@ -16,6 +16,23 @@
     dark:hover:bg-pine-900/50;
 }
 
+@utility card-large-responsive {
+  @apply
+    bg-background-card rounded-xl
+    border border-pine-300/30 shadow-sm
+    transition-all duration-300
+    hover:bg-neutral-100 hover:shadow-md
+    dark:border-pine-500/30 dark:shadow-md
+    dark:hover:bg-pine-900/70 dark:hover:shadow-lg
+    p-3 sm:p-3.5
+    
+    md:rounded-2xl md:border-transparent md:shadow-none
+    md:bg-transparent md:dark:bg-transparent
+    md:hover:shadow-none md:dark:hover:shadow-none
+    md:hover:bg-pine-600/10 md:dark:hover:bg-pine-900/50
+    md:p-8;
+}
+
 @utility card-base-hidden-md {
   @apply
     bg-background-card rounded-b-2xl
