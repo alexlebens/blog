@@ -7,6 +7,14 @@ import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.ast
 import { HeroPostcards, PortraitPostcards } from '@src/config';
 import type { PostcardConfig } from '@/types/config';
 
+interface PostcardData {
+  src: ImageMetadata;
+  imageAlt: string;
+  tag: string;
+  location: string;
+  number: string;
+}
+
 interface Props {
   title: string;
   description?: string;
@@ -14,16 +22,10 @@ interface Props {
   primaryBtnURL?: string;
   secondaryBtn?: string;
   secondaryBtnURL?: string;
-  src?: any;
+  src?: ImageMetadata;
   alt?: string;
   collection?: 'header' | 'portrait';
-  postcards?: {
-    src: any;
-    imageAlt: string;
-    tag: string;
-    location: string;
-    number: string;
-  }[];
+  postcards?: PostcardData[];
 }
 
 const {
@@ -39,7 +41,7 @@ const {
   postcards,
 } = Astro.props;
 
-let imagesToRender: any[] = [];
+let imagesToRender: PostcardData[] = [];
 if (postcards) {
   imagesToRender = postcards;
 } else if (src) {
@@ -75,7 +77,7 @@ if (postcards) {
         number: config.number,
       };
     })
-    .filter(Boolean);
+    .filter((item): item is PostcardData => item !== null);
 }
 ---
 
@@ -164,20 +166,33 @@ if (postcards) {
 
   <script>
     class PostcardStack extends HTMLElement {
-      cards: HTMLElement[];
+      cards: HTMLElement[] = [];
+      private cleanupFns: (() => void)[] = [];
 
-      constructor() {
-        super();
+      connectedCallback() {
         this.classList.remove('no-js-fallback');
         this.cards = Array.from(this.querySelectorAll('.postcard'));
         this.init();
+      }
+
+      disconnectedCallback() {
+        this.cleanupFns.forEach((fn) => fn());
+        this.cleanupFns = [];
+      }
+
+      private shuffleArray<T>(array: T[]): T[] {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
       }
 
       init() {
         if (this.cards.length === 0) return;
 
         const numCards = Math.floor(Math.random() * 2) + 3;
-        const shuffled = [...this.cards].sort(() => 0.5 - Math.random());
+        const shuffled = this.shuffleArray([...this.cards]);
         const activeCards = shuffled.slice(0, numCards);
 
         this.cards.forEach((card: HTMLElement) => {
@@ -202,8 +217,14 @@ if (postcards) {
           card.style.transform = `translate3d(${rx}px, -420px, 0px) rotate(${rrot - 15}deg) scale(1.12)`;
           card.offsetHeight;
 
-          card.addEventListener('mouseenter', () => this.onHover(card, true));
-          card.addEventListener('mouseleave', () => this.onHover(card, false));
+          const enterHandler = () => this.onHover(card, true);
+          const leaveHandler = () => this.onHover(card, false);
+          card.addEventListener('mouseenter', enterHandler);
+          card.addEventListener('mouseleave', leaveHandler);
+          this.cleanupFns.push(
+            () => card.removeEventListener('mouseenter', enterHandler),
+            () => card.removeEventListener('mouseleave', leaveHandler)
+          );
         });
 
         setTimeout(() => {
