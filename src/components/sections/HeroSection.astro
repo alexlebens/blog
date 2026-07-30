@@ -4,8 +4,10 @@ import type { ImageMetadata } from 'astro';
 import GoLinkPrimaryButton from '@components/buttons/GoLinkPrimaryButton.astro';
 import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.astro';
 import PostcardStack from '@components/PostcardStack.astro';
-import { HeroPostcards, PortraitPostcards } from '@src/config';
-import type { PostcardConfig, PostcardData } from '@/types/config';
+import { resolvePostcards } from '@/scripts/cards';
+
+import { HeaderPostcards, PortraitPostcards } from '@src/config';
+import type { PostcardData } from '@/types/config';
 
 interface Props {
   title: string;
@@ -14,8 +16,6 @@ interface Props {
   primaryBtnURL?: string;
   secondaryBtn?: string;
   secondaryBtnURL?: string;
-  src?: ImageMetadata;
-  alt?: string;
   collection?: 'header' | 'portrait';
   postcards?: PostcardData[];
 }
@@ -27,52 +27,28 @@ const {
   primaryBtnURL,
   secondaryBtn,
   secondaryBtnURL,
-  src,
-  alt,
   collection = 'header',
   postcards,
 } = Astro.props;
 
-let imagesToRender: PostcardData[] = [];
-if (postcards) {
-  imagesToRender = postcards;
-} else if (src) {
-  imagesToRender = [{ src, imageAlt: alt || 'Hero Image', tag: 'HERO', location: alt || 'Hero Image', number: '#01' }];
-} else {
-  let imageModules: Record<string, { default: ImageMetadata }> = {};
-  let configArray: PostcardConfig[] = [];
-
-  if (collection === 'portrait') {
-    imageModules = import.meta.glob<{ default: ImageMetadata }>(
+const variant = collection === 'portrait' ? 'portrait' : 'landscape';
+const collections = {
+  portrait: {
+    modules: import.meta.glob<{ default: ImageMetadata }>(
       '/src/assets/portrait-images/*.{jpeg,jpg,png,gif,webp,avif}',
       { eager: true }
-    );
-    configArray = PortraitPostcards;
-  } else {
-    imageModules = import.meta.glob<{ default: ImageMetadata }>(
-      '/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}',
-      { eager: true }
-    );
-    configArray = HeroPostcards;
-  }
-
-  imagesToRender = configArray
-    .map((config) => {
-      const matchedPath = Object.keys(imageModules).find((path) => path.endsWith('/' + config.image));
-      if (!matchedPath) return null;
-
-      return {
-        src: imageModules[matchedPath].default,
-        imageAlt: config.location,
-        tag: config.tag,
-        location: config.location,
-        number: config.number,
-      };
-    })
-    .filter((item): item is PostcardData => item !== null);
-}
-
-const variant = collection === 'portrait' ? 'portrait' : 'landscape';
+    ),
+    configs: PortraitPostcards,
+  },
+  header: {
+    modules: import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,gif,webp,avif}', {
+      eager: true,
+    }),
+    configs: HeaderPostcards,
+  },
+} as const;
+const key = collection as keyof typeof collections;
+const imagesToRender = postcards ?? resolvePostcards(collections[key].configs, collections[key].modules);
 ---
 
 <section class="grid max-w-340 gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">

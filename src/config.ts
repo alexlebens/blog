@@ -63,7 +63,7 @@ const FooterLinks: NavigationLink[] = [
   { name: 'Docs', url: 'https://docs.alexlebens.dev' },
 ];
 
-export const HeroPostcards: PostcardConfig[] = [
+export const HeaderPostcards: PostcardConfig[] = [
   { image: 'antarctica-01.jpeg', tag: 'TRAVEL', location: 'Antarctica', number: '#01' },
   { image: 'antarctica-02.jpeg', tag: 'TRAVEL', location: 'Antarctica', number: '#02' },
   { image: 'antarctica-03.jpeg', tag: 'TRAVEL', location: 'Antarctica', number: '#03' },
