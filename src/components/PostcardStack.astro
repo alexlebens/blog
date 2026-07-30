@@ -24,11 +24,11 @@ const { postcards, variant = 'landscape' } = Astro.props;
 </postcard-stack>
 
 <style>
-  .no-js-fallback :global(.postcard) {
+  .no-js-fallback :global(.postcard-base) {
     display: none !important;
   }
 
-  .no-js-fallback :global(.postcard:first-child) {
+  .no-js-fallback :global(.postcard-base:first-child) {
     display: block !important;
     position: relative !important;
     margin: 0 auto;
@@ -42,7 +42,7 @@ const { postcards, variant = 'landscape' } = Astro.props;
 
     connectedCallback() {
       this.classList.remove('no-js-fallback');
-      this.cards = Array.from(this.querySelectorAll(':scope > .postcard'));
+      this.cards = Array.from(this.querySelectorAll(':scope > .postcard-base'));
       this.init();
     }
 
