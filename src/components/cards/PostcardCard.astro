@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
 import type { PostcardData } from '@/types/config';
 
 interface Props extends PostcardData {
@@ -32,17 +34,10 @@ const { src, imageAlt, tag, location, number, variant = 'landscape', index = 0 }
   </div>
   <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
     <span class="flex items-center gap-1.5 truncate">
-      <svg
+      <Icon
+        name="lucide:map-pin"
         class="h-3.5 w-3.5 shrink-0 text-red-500"
-        fill="currentColor"
-        viewBox="0 0 20 20"
-      >
-        <path
-          fill-rule="evenodd"
-          d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-          clip-rule="evenodd"
-        ></path>
-      </svg>
+      />
       <h3 class="card-text-title truncate text-sm">{location}</h3>
     </span>
     <span class="text-secondary shrink-0 font-mono text-[10px]">{number}</span>
@@ -99,13 +94,6 @@ const { src, imageAlt, tag, location, number, variant = 'landscape', index = 0 }
   .postcard:hover::before {
     opacity: 1;
     transition-duration: 850ms;
-  }
-
-  /* Expanded hit-area pseudo-element */
-  .postcard::after {
-    content: '';
-    position: absolute;
-    inset: -3rem;
   }
 
   /* ── Tag badge ── */

@@ -1,5 +1,6 @@
 ---
 import PostcardCard from '@components/cards/PostcardCard.astro';
+
 import type { PostcardData } from '@/types/config';
 
 interface Props {
@@ -23,7 +24,6 @@ const { postcards, variant = 'landscape' } = Astro.props;
 </postcard-stack>
 
 <style>
-  /* ── No-JS fallback ── */
   .no-js-fallback :global(.postcard) {
     display: none !important;
   }
