@@ -60,7 +60,7 @@ async function processDirectory(dir: string): Promise<Result[]> {
     return EXTENSIONS.has(ext) && !f.startsWith('.');
   });
 
-  console.log(`\n ${dir} — ${imageFiles.length} images`);
+  console.log(`\n  > ${dir} — ${imageFiles.length} images`);
 
   for (const file of imageFiles) {
     const filePath = join(dir, file);
@@ -68,7 +68,7 @@ async function processDirectory(dir: string): Promise<Result[]> {
     results.push(result);
 
     if (result.skipped) {
-      console.log(`    ${file} (${formatBytes(result.before)}) — skipped`);
+      console.log(`     ${file} (${formatBytes(result.before)}) >>> skipped`);
     } else {
       const savings = ((1 - result.after / result.before) * 100).toFixed(1);
       console.log(`   ${file}: ${formatBytes(result.before)} → ${formatBytes(result.after)} (−${savings}%)`);
@@ -79,6 +79,7 @@ async function processDirectory(dir: string): Promise<Result[]> {
 }
 
 async function main() {
+  console.log('');
   console.log('Compressing source images...');
   console.log(
     `   Max width: ${MAX_WIDTH}px | JPEG quality: ${JPEG_QUALITY} | Skip under: ${formatBytes(SKIP_THRESHOLD)}`
@@ -96,7 +97,7 @@ async function main() {
   const totalAfter = processed.reduce((sum, r) => sum + r.after, 0);
 
   console.log('\n────────────────────────────────────');
-  console.log(`📊 ${processed.length} images compressed, ${allResults.length - processed.length} skipped`);
+  console.log(`   ${processed.length} images compressed, ${allResults.length - processed.length} skipped`);
 
   if (processed.length > 0) {
     console.log(
@@ -104,7 +105,7 @@ async function main() {
     );
   }
 
-  console.log('✨ Done!\n');
+  console.log('   Done!\n');
 }
 
 main().catch((err) => {
