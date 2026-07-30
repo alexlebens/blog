@@ -213,10 +213,10 @@ if (postcards) {
               const y = parseFloat(card.dataset.y || '0');
               const rot = parseFloat(card.dataset.rot || '0');
               card.style.transition =
-                'transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease-out, background-color 0.3s ease, border-color 0.3s ease';
+                'transform 1.2s cubic-bezier(0.3, 0.5, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
               card.style.opacity = '1';
               card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-            }, idx * 180);
+            }, idx * 500);
           });
         }, 50);
       }
