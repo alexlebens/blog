@@ -27,6 +27,7 @@
     p-3 sm:p-3.5
     
     md:rounded-2xl md:border-transparent md:shadow-none
+    md:dark:border-transparent md:dark:shadow-none
     md:bg-transparent md:dark:bg-transparent
     md:hover:shadow-none md:dark:hover:shadow-none
     md:hover:bg-pine-600/10 md:dark:hover:bg-pine-900/50
