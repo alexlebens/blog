@@ -36,8 +36,7 @@
   @apply
     drop-shadow-md
     transition-transform duration-300 will-change-transform
-    group-hover:scale-105 group-hover:scale-3d
-    dark:drop-shadow-xl dark:drop-shadow-pine-500/60;
+    group-hover:scale-105 group-hover:scale-3d;
 }
 
 @utility card-text-header {
