@@ -1,3 +1,56 @@
+# [3.40.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.39.0...3.40.0) (2026-07-30)
+
+
+### Bug Fixes
+
+* bug when hovering instantly loads the card ([558ebc5](https://gitea.alexlebens.dev/alexlebens/blog/commit/558ebc50c3e240f0a72a096f69ebabe1f2ff48e1))
+* colors in the lists on the expierence section ([6e30cfc](https://gitea.alexlebens.dev/alexlebens/blog/commit/6e30cfcd427c59ded038dbaa2c3616918c152174))
+* **deps:** update astro monorepo ([06ff7bf](https://gitea.alexlebens.dev/alexlebens/blog/commit/06ff7bf7c7c2e9a97b7fa10f5064c4c0c2d82fea))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.92 ([aaf24e8](https://gitea.alexlebens.dev/alexlebens/blog/commit/aaf24e84c0ebb02cc6ea52392011d8d9ba3f0ceb))
+* **deps:** update dependency astro to v7.1.6 ([385cb30](https://gitea.alexlebens.dev/alexlebens/blog/commit/385cb304f5f8b40e4042d077f0e7c781909c8511))
+* **deps:** update dependency markdown-it to v15 ([84442e3](https://gitea.alexlebens.dev/alexlebens/blog/commit/84442e35e6f08aea9c069aea159e7313f17897b2))
+* formatting ([516a8a3](https://gitea.alexlebens.dev/alexlebens/blog/commit/516a8a31a48eaf62f4243c060834816afaba515e))
+* formatting for tailwind classes ([86f9d4d](https://gitea.alexlebens.dev/alexlebens/blog/commit/86f9d4d91b353b6eff6cc207c0b25557d2ee84f2))
+* remove border on large screens ([af6bfa0](https://gitea.alexlebens.dev/alexlebens/blog/commit/af6bfa01e6ad50bfa8950bd857c5a074bd75b8e5))
+* update types ([f8fdc3a](https://gitea.alexlebens.dev/alexlebens/blog/commit/f8fdc3a6736f47c54d03f58aaa3d2b9871c81d1d))
+
+
+### Features
+
+* add inital method of the falling postcards animation ([8e2984f](https://gitea.alexlebens.dev/alexlebens/blog/commit/8e2984f14dfc55baaf0c4f8a11e814df2d9b18b3))
+* add metadata management to the postcards ([e82e6f3](https://gitea.alexlebens.dev/alexlebens/blog/commit/e82e6f33f84012364f2a9a1883114a8ad08f9a26))
+* add new images ([199776a](https://gitea.alexlebens.dev/alexlebens/blog/commit/199776af2901544d8427637be22dd3f86960d49e))
+* add portage pass hike, unpublished ([602ac0c](https://gitea.alexlebens.dev/alexlebens/blog/commit/602ac0c701b4c56d0dd8c137ebf80068043095f2))
+* add script to pre compress images ([8a8ae15](https://gitea.alexlebens.dev/alexlebens/blog/commit/8a8ae1570ca54c2952fec18cb68b8840f55ea982))
+* add some more space for the weather section ([83275e2](https://gitea.alexlebens.dev/alexlebens/blog/commit/83275e2fe152ab8e62da54ea1d85a40d87aab15a))
+* apply appearance changes to align with cards ([c45e402](https://gitea.alexlebens.dev/alexlebens/blog/commit/c45e4024d388ec62ecc8dbb319d652376770ee0d))
+* blog cards have border around their images ([ef4792c](https://gitea.alexlebens.dev/alexlebens/blog/commit/ef4792c67c4ecc5a20ad4538f3b1b934fb5b8257))
+* change hidden hover colors ([792de3b](https://gitea.alexlebens.dev/alexlebens/blog/commit/792de3b6b3266e0cb90c438e7486bfc8d985a11a))
+* change layout of header text ([731263c](https://gitea.alexlebens.dev/alexlebens/blog/commit/731263c07d4faa3d66f1ef555dc08472f3558b00))
+* change to hover shadow ([b999c9c](https://gitea.alexlebens.dev/alexlebens/blog/commit/b999c9ced45f2e357e27a42b033c04a43e0ab4a6))
+* cleanup pass after refactor ([2a5c5ca](https://gitea.alexlebens.dev/alexlebens/blog/commit/2a5c5ca7b0db0f1501d6a576f311a5f388f184f1))
+* compress images ([3251d65](https://gitea.alexlebens.dev/alexlebens/blog/commit/3251d6548c34786f177b46e09b51684b2d698bc8))
+* desaturate dark mode colors ([6efa558](https://gitea.alexlebens.dev/alexlebens/blog/commit/6efa558be1cca29e8be65dc923024ba45856e254))
+* different size for portrait ([4357154](https://gitea.alexlebens.dev/alexlebens/blog/commit/4357154a4df46585c9bb796a3ea95a7fa5ef52ec))
+* downgrade typescript ([ef70836](https://gitea.alexlebens.dev/alexlebens/blog/commit/ef70836f5054061c7a92c453dbcb94629df49f03))
+* fine tune the speed and stagger ([145262e](https://gitea.alexlebens.dev/alexlebens/blog/commit/145262ec951a18d3d8a6fa692622fe1864e875d6))
+* fix formatting ([68e10c3](https://gitea.alexlebens.dev/alexlebens/blog/commit/68e10c38429bb14dcb81468fb1d6480d1ec170bf))
+* fixed aspect ratio for the postcard images ([128a6c3](https://gitea.alexlebens.dev/alexlebens/blog/commit/128a6c3c95b5f6ef73e6f8fc8bca6b3e774108df))
+* improve logging ([773861c](https://gitea.alexlebens.dev/alexlebens/blog/commit/773861c552f37508e4a6cd24eea1335c99c6673c))
+* make the cards slightly larger ([3b9a976](https://gitea.alexlebens.dev/alexlebens/blog/commit/3b9a976d83c201fd497fbdddd8e48a1a166de85f))
+* manage hero images with collections ([e510039](https://gitea.alexlebens.dev/alexlebens/blog/commit/e510039a177d481e0459e913cac50c1435e0581e))
+* pull out style classes to css ([caf52f6](https://gitea.alexlebens.dev/alexlebens/blog/commit/caf52f6c4b581b0f9d8a2fb11b1248dd4ae199e5))
+* refactor and extract postcard and stack into separate components ([21d4185](https://gitea.alexlebens.dev/alexlebens/blog/commit/21d4185483570db75a168573c6b8f310ee5b6c79))
+* refactor and organize css to global files ([a757470](https://gitea.alexlebens.dev/alexlebens/blog/commit/a757470fd9d55b7127da4f62197f2952c14167f0))
+* refactor pass ([f786771](https://gitea.alexlebens.dev/alexlebens/blog/commit/f78677115a568c45223402b7056feebeb2faaf89))
+* refactor script that manages metadata for the postcards ([1c1b766](https://gitea.alexlebens.dev/alexlebens/blog/commit/1c1b766dc4ddccbd14241ce60f031e4e25155127))
+* remove icon swapping for dark mode ([4c7a647](https://gitea.alexlebens.dev/alexlebens/blog/commit/4c7a6471b75b8bc8f918b9d6e79ccaf149022b48))
+* update alt text ([cb76523](https://gitea.alexlebens.dev/alexlebens/blog/commit/cb765236747c88387cfea482d726e98274899cdc))
+* update button colors ([e127dd4](https://gitea.alexlebens.dev/alexlebens/blog/commit/e127dd4336d24fafcb141a1e0e1e74932733e7da))
+* update deps ([edd6b49](https://gitea.alexlebens.dev/alexlebens/blog/commit/edd6b49f080c30051c693b1600a6ba3b8fac5f1e))
+* update metadata ([a8d3943](https://gitea.alexlebens.dev/alexlebens/blog/commit/a8d39431562eb17277e30f673dede677d09b6988))
+* use blues for hover of title on cards ([31bf50e](https://gitea.alexlebens.dev/alexlebens/blog/commit/31bf50eff45e97bc1f169c1e73c6f44bf46930f2))
+
 # [3.39.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.38.0...3.39.0) (2026-07-26)
 
 
