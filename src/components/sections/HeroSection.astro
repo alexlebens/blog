@@ -195,7 +195,7 @@ if (postcards) {
           card.dataset.rot = rrot.toString();
 
           card.style.zIndex = idx.toString();
-          card.style.pointerEvents = idx === this.cards.length - 1 ? '' : 'none';
+          card.style.pointerEvents = 'none';
           card.style.transition = 'none';
           card.style.opacity = '0';
 
@@ -212,11 +212,16 @@ if (postcards) {
               const x = parseFloat(card.dataset.x || '0');
               const y = parseFloat(card.dataset.y || '0');
               const rot = parseFloat(card.dataset.rot || '0');
+
+              if (idx === this.cards.length - 1) {
+                card.style.pointerEvents = '';
+              }
+
               card.style.transition =
                 'transform 1.2s cubic-bezier(0.3, 0.5, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
               card.style.opacity = '1';
               card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-            }, idx * 500);
+            }, idx * 450);
           });
         }, 50);
       }
@@ -230,11 +235,11 @@ if (postcards) {
 
         if (isHovering) {
           card.style.transition =
-            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, border-color 0.3s ease';
+            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y - 15}px, 0px) rotate(0deg) scale(1.02)`;
         } else {
           card.style.transition =
-            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease, border-color 0.3s ease';
+            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
           card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
         }
       }
