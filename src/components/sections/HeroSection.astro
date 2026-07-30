@@ -1,19 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 import GoLinkPrimaryButton from '@components/buttons/GoLinkPrimaryButton.astro';
 import GoLinkSecondaryButton from '@components/buttons/GoLinkSecondaryButton.astro';
+import PostcardStack from '@components/cards/PostcardStack.astro';
 import { HeroPostcards, PortraitPostcards } from '@src/config';
-import type { PostcardConfig } from '@/types/config';
-
-interface PostcardData {
-  src: ImageMetadata;
-  imageAlt: string;
-  tag: string;
-  location: string;
-  number: string;
-}
+import type { PostcardConfig, PostcardData } from '@/types/config';
 
 interface Props {
   title: string;
@@ -79,6 +71,8 @@ if (postcards) {
     })
     .filter((item): item is PostcardData => item !== null);
 }
+
+const variant = collection === 'portrait' ? 'portrait' : 'landscape';
 ---
 
 <section class="grid max-w-340 gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">
@@ -108,242 +102,10 @@ if (postcards) {
   </div>
   <div class="smooth-reveal-fade hidden w-full md:mr-12 md:block">
     <div class="relative mx-auto flex h-100 w-full max-w-90 items-center justify-center sm:h-110 sm:max-w-100 md:ml-4">
-      <postcard-stack class="no-js-fallback relative flex h-full w-full items-center justify-center">
-        {
-          imagesToRender.map((img, index) => (
-            <div
-              class:list={['postcard', 'group', collection === 'portrait' ? 'w-72 sm:w-80' : 'w-80 sm:w-96']}
-              style={`z-index: ${index + 1};`}
-            >
-              <div class="relative w-full overflow-hidden rounded-lg">
-                <Image
-                  class={`pointer-events-none w-full object-cover object-center ${collection === 'portrait' ? 'aspect-4/5' : 'aspect-3/2'}`}
-                  src={img.src}
-                  alt={img.imageAlt}
-                  draggable="false"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  format="webp"
-                  widths={[640]}
-                  inferSize={true}
-                />
-                <div class="postcard-tag">{img.tag}</div>
-              </div>
-              <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
-                <span class="flex items-center gap-1.5 truncate">
-                  <svg
-                    class="h-3.5 w-3.5 shrink-0 text-red-500"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                      clip-rule="evenodd"
-                    />
-                  </svg>
-                  <h3 class="card-text-title truncate text-sm">{img.location}</h3>
-                </span>
-                <span class="text-secondary shrink-0 font-mono text-[10px]">{img.number}</span>
-              </div>
-            </div>
-          ))
-        }
-      </postcard-stack>
+      <PostcardStack
+        postcards={imagesToRender}
+        variant={variant}
+      />
     </div>
   </div>
-
-  <script>
-    class PostcardStack extends HTMLElement {
-      cards: HTMLElement[] = [];
-      private cleanupFns: (() => void)[] = [];
-
-      connectedCallback() {
-        this.classList.remove('no-js-fallback');
-        this.cards = Array.from(this.querySelectorAll('.postcard'));
-        this.init();
-      }
-
-      disconnectedCallback() {
-        this.cleanupFns.forEach((fn) => fn());
-        this.cleanupFns = [];
-      }
-
-      private shuffleArray<T>(array: T[]): T[] {
-        for (let i = array.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
-      }
-
-      init() {
-        if (this.cards.length === 0) return;
-
-        const numCards = Math.floor(Math.random() * 2) + 3;
-        const shuffled = this.shuffleArray([...this.cards]);
-        const activeCards = shuffled.slice(0, numCards);
-
-        this.cards.forEach((card: HTMLElement) => {
-          if (!activeCards.includes(card)) card.remove();
-        });
-        this.cards = activeCards;
-
-        this.cards.forEach((card: HTMLElement, idx: number) => {
-          const rx = (Math.random() - 0.5) * 80;
-          const ry = (Math.random() - 0.5) * 40;
-          const rrot = (Math.random() - 0.5) * 30;
-
-          card.dataset.x = rx.toString();
-          card.dataset.y = ry.toString();
-          card.dataset.rot = rrot.toString();
-
-          card.style.zIndex = idx.toString();
-          card.style.pointerEvents = 'none';
-          card.style.transition = 'none';
-          card.style.opacity = '0';
-
-          card.style.transform = `translate3d(${rx}px, -420px, 0px) rotate(${rrot - 15}deg) scale(1.12)`;
-          card.offsetHeight;
-
-          const enterHandler = () => this.onHover(card, true);
-          const leaveHandler = () => this.onHover(card, false);
-          card.addEventListener('mouseenter', enterHandler);
-          card.addEventListener('mouseleave', leaveHandler);
-          this.cleanupFns.push(
-            () => card.removeEventListener('mouseenter', enterHandler),
-            () => card.removeEventListener('mouseleave', leaveHandler)
-          );
-        });
-
-        setTimeout(() => {
-          this.cards.forEach((card: HTMLElement, idx: number) => {
-            setTimeout(() => {
-              const x = parseFloat(card.dataset.x || '0');
-              const y = parseFloat(card.dataset.y || '0');
-              const rot = parseFloat(card.dataset.rot || '0');
-
-              if (idx === this.cards.length - 1) {
-                card.style.pointerEvents = '';
-              }
-
-              card.style.transition =
-                'transform 1.2s cubic-bezier(0.3, 0.5, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
-              card.style.opacity = '1';
-              card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-            }, idx * 450);
-          });
-        }, 50);
-      }
-
-      onHover(card: HTMLElement, isHovering: boolean) {
-        if (card !== this.cards[this.cards.length - 1]) return;
-
-        const x = parseFloat(card.dataset.x || '0');
-        const y = parseFloat(card.dataset.y || '0');
-        const rot = parseFloat(card.dataset.rot || '0');
-
-        if (isHovering) {
-          card.style.transition =
-            'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
-          card.style.transform = `translate3d(${x}px, ${y - 15}px, 0px) rotate(0deg) scale(1.02)`;
-        } else {
-          card.style.transition =
-            'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
-          card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
-        }
-      }
-    }
-    customElements.define('postcard-stack', PostcardStack);
-  </script>
 </section>
-
-<style>
-  /* ── Postcard card ── */
-  .postcard {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    cursor: default;
-    user-select: none;
-    backface-visibility: hidden;
-    border-radius: var(--radius-xl);
-    border: 1px solid color-mix(in srgb, var(--color-pine-300) 30%, transparent);
-    background: color-mix(in srgb, var(--color-pine-100) 80%, var(--color-neutral-200));
-    padding: 0.75rem;
-    box-shadow:
-      0 10px 15px -3px rgba(0, 0, 0, 0.1),
-      0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  }
-
-  @media (min-width: 640px) {
-    .postcard {
-      padding: 0.875rem;
-    }
-  }
-
-  :global(.dark) .postcard {
-    border-color: color-mix(in srgb, var(--color-pine-500) 30%, transparent);
-    background: color-mix(in srgb, var(--color-pine-900) 40%, var(--color-pine-800));
-  }
-
-  :global(.dark) .postcard:hover {
-    background: color-mix(in srgb, var(--color-pine-900) 70%, var(--color-pine-800));
-  }
-
-  /* Deep shadow pseudo-element */
-  .postcard::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: var(--radius-xl);
-    opacity: 0;
-    box-shadow:
-      0 25px 35px -10px rgba(0, 0, 0, 0.35),
-      0 15px 20px -5px rgba(0, 0, 0, 0.2);
-    transition: opacity 1s ease;
-  }
-
-  .postcard:hover::before {
-    opacity: 1;
-    transition-duration: 850ms;
-  }
-
-  /* Expanded hit-area pseudo-element */
-  .postcard::after {
-    content: '';
-    position: absolute;
-    inset: -3rem;
-  }
-
-  /* ── Tag badge ── */
-  .postcard-tag {
-    position: absolute;
-    top: 0.625rem;
-    right: 0.625rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-default, 0.25rem);
-    border: 1px dashed var(--color-neutral-400);
-    background: rgba(255, 255, 255, 0.9);
-    padding: 0.125rem 0.375rem;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--color-neutral-600);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  }
-
-  /* ── No-JS fallback ── */
-  .no-js-fallback .postcard {
-    display: none !important;
-  }
-
-  .no-js-fallback .postcard:first-child {
-    display: block !important;
-    position: relative !important;
-    margin: 0 auto;
-  }
-</style>

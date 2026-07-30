@@ -1,0 +1,140 @@
+---
+import PostcardCard from '@components/cards/PostcardCard.astro';
+import type { PostcardData } from '@/types/config';
+
+interface Props {
+  postcards: PostcardData[];
+  variant?: 'landscape' | 'portrait';
+}
+
+const { postcards, variant = 'landscape' } = Astro.props;
+---
+
+<postcard-stack class="no-js-fallback relative flex h-full w-full items-center justify-center">
+  {
+    postcards.map((img, index) => (
+      <PostcardCard
+        {...img}
+        variant={variant}
+        index={index}
+      />
+    ))
+  }
+</postcard-stack>
+
+<style>
+  /* ── No-JS fallback ── */
+  .no-js-fallback :global(.postcard) {
+    display: none !important;
+  }
+
+  .no-js-fallback :global(.postcard:first-child) {
+    display: block !important;
+    position: relative !important;
+    margin: 0 auto;
+  }
+</style>
+
+<script>
+  class PostcardStack extends HTMLElement {
+    cards: HTMLElement[] = [];
+    private cleanupFns: (() => void)[] = [];
+
+    connectedCallback() {
+      this.classList.remove('no-js-fallback');
+      this.cards = Array.from(this.querySelectorAll(':scope > .postcard'));
+      this.init();
+    }
+
+    disconnectedCallback() {
+      this.cleanupFns.forEach((fn) => fn());
+      this.cleanupFns = [];
+    }
+
+    private shuffleArray<T>(array: T[]): T[] {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    init() {
+      if (this.cards.length === 0) return;
+
+      const numCards = Math.floor(Math.random() * 2) + 3;
+      const shuffled = this.shuffleArray([...this.cards]);
+      const activeCards = shuffled.slice(0, numCards);
+
+      this.cards.forEach((card: HTMLElement) => {
+        if (!activeCards.includes(card)) card.remove();
+      });
+      this.cards = activeCards;
+
+      this.cards.forEach((card: HTMLElement, idx: number) => {
+        const rx = (Math.random() - 0.5) * 80;
+        const ry = (Math.random() - 0.5) * 40;
+        const rrot = (Math.random() - 0.5) * 30;
+
+        card.dataset.x = rx.toString();
+        card.dataset.y = ry.toString();
+        card.dataset.rot = rrot.toString();
+
+        card.style.zIndex = idx.toString();
+        card.style.pointerEvents = 'none';
+        card.style.transition = 'none';
+        card.style.opacity = '0';
+
+        card.style.transform = `translate3d(${rx}px, -420px, 0px) rotate(${rrot - 15}deg) scale(1.12)`;
+        card.offsetHeight;
+
+        const enterHandler = () => this.onHover(card, true);
+        const leaveHandler = () => this.onHover(card, false);
+        card.addEventListener('mouseenter', enterHandler);
+        card.addEventListener('mouseleave', leaveHandler);
+        this.cleanupFns.push(
+          () => card.removeEventListener('mouseenter', enterHandler),
+          () => card.removeEventListener('mouseleave', leaveHandler)
+        );
+      });
+
+      setTimeout(() => {
+        this.cards.forEach((card: HTMLElement, idx: number) => {
+          setTimeout(() => {
+            const x = parseFloat(card.dataset.x || '0');
+            const y = parseFloat(card.dataset.y || '0');
+            const rot = parseFloat(card.dataset.rot || '0');
+
+            if (idx === this.cards.length - 1) {
+              card.style.pointerEvents = '';
+            }
+
+            card.style.transition =
+              'transform 1.2s cubic-bezier(0.3, 0.5, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
+            card.style.opacity = '1';
+            card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
+          }, idx * 450);
+        });
+      }, 50);
+    }
+
+    onHover(card: HTMLElement, isHovering: boolean) {
+      if (card !== this.cards[this.cards.length - 1]) return;
+
+      const x = parseFloat(card.dataset.x || '0');
+      const y = parseFloat(card.dataset.y || '0');
+      const rot = parseFloat(card.dataset.rot || '0');
+
+      if (isHovering) {
+        card.style.transition =
+          'transform 0.85s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
+        card.style.transform = `translate3d(${x}px, ${y - 15}px, 0px) rotate(0deg) scale(1.02)`;
+      } else {
+        card.style.transition =
+          'transform 1.0s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s ease-out, background-color 0.3s ease, border-color 0.3s ease';
+        card.style.transform = `translate3d(${x}px, ${y}px, 0px) rotate(${rot}deg) scale(1)`;
+      }
+    }
+  }
+  customElements.define('postcard-stack', PostcardStack);
+</script>

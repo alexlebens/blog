@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import type { PostcardData } from '@/types/config';
+
+interface Props extends PostcardData {
+  variant?: 'landscape' | 'portrait';
+  index?: number;
+}
+
+const { src, imageAlt, tag, location, number, variant = 'landscape', index = 0 } = Astro.props;
+---
+
+<div
+  class:list={['postcard', 'group', variant === 'portrait' ? 'w-72 sm:w-80' : 'w-80 sm:w-96']}
+  style={`z-index: ${index + 1};`}
+>
+  <div class="relative w-full overflow-hidden rounded-lg">
+    <Image
+      class:list={[
+        'pointer-events-none w-full object-cover object-center',
+        variant === 'portrait' ? 'aspect-4/5' : 'aspect-3/2',
+      ]}
+      src={src}
+      alt={imageAlt}
+      draggable="false"
+      loading={index === 0 ? 'eager' : 'lazy'}
+      format="webp"
+      widths={[640]}
+      inferSize={true}
+    />
+    <div class="postcard-tag">{tag}</div>
+  </div>
+  <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
+    <span class="flex items-center gap-1.5 truncate">
+      <svg
+        class="h-3.5 w-3.5 shrink-0 text-red-500"
+        fill="currentColor"
+        viewBox="0 0 20 20"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+          clip-rule="evenodd"
+        ></path>
+      </svg>
+      <h3 class="card-text-title truncate text-sm">{location}</h3>
+    </span>
+    <span class="text-secondary shrink-0 font-mono text-[10px]">{number}</span>
+  </div>
+</div>
+
+<style>
+  /* ── Postcard card ── */
+  .postcard {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    user-select: none;
+    backface-visibility: hidden;
+    border-radius: var(--radius-xl);
+    border: 1px solid color-mix(in srgb, var(--color-pine-300) 30%, transparent);
+    background: color-mix(in srgb, var(--color-pine-100) 80%, var(--color-neutral-200));
+    padding: 0.75rem;
+    box-shadow:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  }
+
+  @media (min-width: 640px) {
+    .postcard {
+      padding: 0.875rem;
+    }
+  }
+
+  :global(.dark) .postcard {
+    border-color: color-mix(in srgb, var(--color-pine-500) 30%, transparent);
+    background: color-mix(in srgb, var(--color-pine-900) 40%, var(--color-pine-800));
+  }
+
+  :global(.dark) .postcard:hover {
+    background: color-mix(in srgb, var(--color-pine-900) 70%, var(--color-pine-800));
+  }
+
+  /* Deep shadow pseudo-element */
+  .postcard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: var(--radius-xl);
+    opacity: 0;
+    box-shadow:
+      0 25px 35px -10px rgba(0, 0, 0, 0.35),
+      0 15px 20px -5px rgba(0, 0, 0, 0.2);
+    transition: opacity 1s ease;
+  }
+
+  .postcard:hover::before {
+    opacity: 1;
+    transition-duration: 850ms;
+  }
+
+  /* Expanded hit-area pseudo-element */
+  .postcard::after {
+    content: '';
+    position: absolute;
+    inset: -3rem;
+  }
+
+  /* ── Tag badge ── */
+  .postcard-tag {
+    position: absolute;
+    top: 0.625rem;
+    right: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-default, 0.25rem);
+    border: 1px dashed var(--color-neutral-400);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.125rem 0.375rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-neutral-600);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+</style>

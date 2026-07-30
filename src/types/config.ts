@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export type GlobalConfig = {
   name: string;
   initials: string;
@@ -20,6 +22,14 @@ export interface NavigationLink {
 
 export interface PostcardConfig {
   image: string;
+  tag: string;
+  location: string;
+  number: string;
+}
+
+export interface PostcardData {
+  src: ImageMetadata;
+  imageAlt: string;
   tag: string;
   location: string;
   number: string;
