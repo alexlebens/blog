@@ -52,12 +52,12 @@ const imagesToRender = postcards ?? resolvePostcards(collections[key].configs, c
 ---
 
 <section class="grid max-w-340 gap-4 px-4 py-14 sm:px-6 md:grid-cols-2 md:items-center md:gap-8 lg:px-8 2xl:max-w-full">
-  <div class="md:ml-12">
+  <div class="w-full px-4 sm:px-8 md:px-0 md:pl-12 lg:pl-24 xl:pl-40">
     <h1 class="smooth-reveal card-text-header block lg:text-7xl">
       <Fragment set:html={title} />
     </h1>
-    {description && <p class="smooth-reveal card-text-header-description mt-6 lg:w-4/5">{description}</p>}
-    <div class="smooth-reveal mt-7 grid w-full gap-3 sm:inline-flex">
+    {description && <p class="smooth-reveal card-text-header-description mt-6 py-1 sm:text-lg">{description}</p>}
+    <div class="smooth-reveal mt-8 grid w-full gap-3 sm:inline-flex md:ml-2 lg:ml-4">
       {
         primaryBtn && (
           <GoLinkPrimaryButton
