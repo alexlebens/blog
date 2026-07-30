@@ -1,5 +1,5 @@
 @theme {
-  /* Pine Background Scale (Cool Green Tint - Darker & Less Saturated) */
+  /* Pine Background Scale */
   --color-pine-100: #eef2f1;
   --color-pine-200: #d3dfdc;
   --color-pine-300: #9fb9b2;
@@ -26,10 +26,16 @@
   --color-marine: #255F85;
   --color-powder: #82B2C2;
   --color-slate-blue: #5C8DAB;
-  --color-teal: #2B9E95;
-  --color-mint: #88C5BD;
   --color-peach: #F7D1A1;
   --color-terracotta: #BC8A5F;
+
+  /* Light Mode Set (Olive) */
+  --color-olive-main: #7d9384;
+  --color-olive-accent: #607166;
+
+  /* Dark Mode Set (Sage) */
+  --color-sage-main: #475752;
+  --color-sage-accent: #5e736c;
 
   /* Brand Colors */
   --color-brand-facebook: #1877F2;

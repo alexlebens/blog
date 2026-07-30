@@ -52,12 +52,11 @@
 @utility button-bg-teal {
   @apply
     bg-theme-secondary
+    border-theme-secondary-alt
+    text-theme-secondary-text
     transition-all duration-300
     hover:bg-theme-secondary-alt
-    group-hover:bg-theme-secondary-alt
-    dark:bg-theme-secondary-alt
-    dark:hover:bg-theme-secondary
-    dark:group-hover:bg-theme-secondary;
+    group-hover:bg-theme-secondary-alt;
 }
 
 @utility button-bg-neutral {

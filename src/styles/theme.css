@@ -1,20 +1,23 @@
 @theme {
   /* Theme Abstraction Layer */
-  --color-theme-primary: var(--color-slate-blue); /* (Replaces steel) */
-  --color-theme-primary-alt: var(--color-powder); /* (Replaces cobalt) */
+  --color-theme-primary: light-dark(var(--color-slate-blue), var(--color-slate-blue));
+  --color-theme-primary-alt: light-dark(var(--color-powder), var(--color-powder));
+  --color-theme-primary-text: light-dark(var(--color-neutral-100), var(--color-neutral-100));
   
-  --color-theme-secondary: var(--color-mint); /* (Replaces bermuda) */
-  --color-theme-secondary-alt: var(--color-teal); /* (Replaces turquoise) */
+  --color-theme-secondary: light-dark(var(--color-olive-main), var(--color-sage-main));
+  --color-theme-secondary-alt: light-dark(var(--color-olive-accent), var(--color-sage-accent));
+  --color-theme-secondary-text: light-dark(var(--color-pine-950), var(--color-neutral-100));
 
-  --color-theme-accent: var(--color-peach); /* (Replaces desert) */
-  --color-theme-accent-alt: var(--color-terracotta); /* (Replaces bronze) */
+  --color-theme-accent: light-dark(var(--color-olive-main), var(--color-sage-main));
+  --color-theme-accent-alt: light-dark(var(--color-olive-accent), var(--color-sage-accent));
+  --color-theme-accent-text: light-dark(var(--color-pine-950), var(--color-neutral-100));
 
-  --color-theme-dark: var(--color-marine); /* (Replaces ocean) */
-  --color-theme-dark-alt: var(--color-navy); /* (Replaces midnight) */
+  --color-theme-dark: light-dark(var(--color-marine), var(--color-navy));
+  --color-theme-dark-alt: light-dark(var(--color-navy), var(--color-marine));
 
   /* Theme colors */
-  --color-main: light-dark(var(--color-theme-primary), var(--color-theme-secondary));
-  --color-accent: light-dark(var(--color-theme-accent-alt), var(--color-theme-accent));
+  --color-main: var(--color-theme-secondary-alt);
+  --color-accent-main: var(--color-theme-accent-alt);
   --color-active: light-dark(var(--color-orange-500), var(--color-orange-300));
 
   /* Text colors */
