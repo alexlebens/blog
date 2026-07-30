@@ -12,8 +12,8 @@
   @apply
     rounded-2xl border border-transparent
     transition-all duration-300
-    hover:bg-pine-400/20
-    dark:hover:bg-pine-800/40;
+    hover:bg-pine-600/10
+    dark:hover:bg-pine-900/50;
 }
 
 @utility card-base-hidden-md {
