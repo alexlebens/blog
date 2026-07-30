@@ -16,8 +16,8 @@
   --color-theme-dark-alt: light-dark(var(--color-navy), var(--color-marine));
 
   /* Theme colors */
-  --color-main: var(--color-theme-secondary-alt);
-  --color-accent-main: var(--color-theme-accent-alt);
+  --color-main: light-dark(var(--color-theme-primary), var(--color-theme-primary-alt));
+  --color-accent-main: light-dark(var(--color-theme-primary), var(--color-theme-primary-alt));
   --color-active: light-dark(var(--color-orange-500), var(--color-orange-300));
 
   /* Text colors */
