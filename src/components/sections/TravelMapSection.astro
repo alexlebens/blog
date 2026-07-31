@@ -1,5 +1,6 @@
 ---
 import Map from '@components/images/Map.astro';
+import { Icon } from 'astro-icon/components';
 import type { TravelEntry } from '@/types/data';
 
 import mapDataRaw from '@content/data/travel.json';
@@ -28,35 +29,17 @@ const mapData = mapDataRaw as TravelEntry[];
         mapData.map((loc) => (
           <a
             href={loc.postUrl || '#'}
-            class={`group absolute z-10 -translate-x-1/2 -translate-y-full transform transition-transform hover:scale-125 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
+            class={`group absolute z-10 origin-bottom -translate-x-1/2 -translate-y-full transition-all duration-300 hover:z-20 hover:scale-125 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
             style={`left: ${loc.x}%; top: ${loc.y}%;`}
-            title={loc.name}
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill={loc.postUrl ? '#ea580c' : 'currentColor'}
-              stroke={loc.postUrl ? '#ea580c' : 'currentColor'}
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class={`h-5 w-5 drop-shadow-sm md:h-6 md:w-6 ${loc.postUrl ? 'text-orange-600 dark:text-orange-500' : 'text-neutral-500 dark:text-neutral-400'}`}
-            >
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-              <circle
-                cx="12"
-                cy="10"
-                r="3"
-                fill={loc.postUrl ? '#fff' : 'transparent'}
-                stroke={loc.postUrl ? '#fff' : 'currentColor'}
-              />
-            </svg>
+            <Icon
+              name="lucide:map-pin"
+              class={`h-5 w-5 drop-shadow-sm transition-colors duration-300 md:h-6 md:w-6 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500 dark:text-red-500 dark:group-hover:text-red-400'}`}
+            />
 
-            <div class="absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-lg bg-neutral-900/95 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white shadow-lg backdrop-blur-sm transition-opacity group-hover:block dark:bg-neutral-100/95 dark:text-neutral-900">
+            <div class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-2 rounded-lg bg-neutral-900/95 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 dark:bg-neutral-100/95 dark:text-neutral-900">
               {loc.name}
-              {loc.postUrl && <span class="ml-2 font-bold text-orange-400 dark:text-orange-600">Read Post &rarr;</span>}
+              {loc.postUrl && <span class="ml-2 font-bold text-blue-400 dark:text-blue-600">Read Post &rarr;</span>}
             </div>
           </a>
         ))
