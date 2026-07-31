@@ -65,24 +65,22 @@ const mapData = mapDataRaw as TravelEntry[];
   </div>
 </section>
 
-{
-  import.meta.env.DEV && (
-    <script>
-      const container = document.getElementById('travel-map-container');
-      if (container) {
-        container.addEventListener('click', (e) => {
-          const rect = container.getBoundingClientRect();
-          const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2);
-          const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2);
-          const msg = `Map Clicked - x: ${x}%, y: ${y}%`;
-          console.log(msg);
-          navigator.clipboard.writeText(`"x": ${parseFloat(x)}, "y": ${parseFloat(y)}`).catch(() => {});
-          alert(`${msg}\n\nCoordinates have been copied to your clipboard! Paste them directly into travel.json.`);
-        });
-      }
-    </script>
-  )
-}
+<script>
+  if (import.meta.env.DEV) {
+    const container = document.getElementById('travel-map-container');
+    if (container) {
+      container.addEventListener('click', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2);
+        const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2);
+        const msg = `Map Clicked - x: ${x}%, y: ${y}%`;
+        console.log(msg);
+        navigator.clipboard.writeText(`"x": ${parseFloat(x)}, "y": ${parseFloat(y)}`).catch(() => {});
+        alert(`${msg}\n\nCoordinates have been copied to your clipboard! Paste them directly into travel.json.`);
+      });
+    }
+  }
+</script>
 
 <style>
   @keyframes map-animate-float {
