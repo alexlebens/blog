@@ -1,0 +1,29 @@
+---
+import type { HobbyEntry } from '@/types/data';
+
+import hobbiesDataRaw from '@content/data/hobbies.json';
+
+const hobbiesData = hobbiesDataRaw as HobbyEntry[];
+---
+
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <div class="smooth-reveal mx-auto mb-10 max-w-2xl text-center">
+    <h2 class="card-text-header">Hobbies & Interests</h2>
+    <p class="card-text-header-description mt-4">A few of the things I enjoy doing when I'm away from the keyboard.</p>
+  </div>
+
+  <div class="smooth-reveal mx-auto max-w-5xl">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        hobbiesData.map((item) => (
+          <div class="group card-base relative flex h-full flex-col overflow-hidden">
+            <div class="grow p-6">
+              <h3 class="card-text-title text-xl">{item.title}</h3>
+              <p class="card-text-description mt-2">{item.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+import type { FocusEntry } from '@/types/data';
+
+import focusDataRaw from '@content/data/focus.json';
+
+const focusData = focusDataRaw as FocusEntry[];
+---
+
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <div class="smooth-reveal mx-auto mb-10 max-w-2xl text-center">
+    <h2 class="card-text-header">What I'm doing now</h2>
+    <p class="card-text-header-description mt-4">
+      A quick look at my current focus, what I'm reading, and other active pursuits.
+    </p>
+  </div>
+
+  <div class="smooth-reveal mx-auto max-w-3xl">
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      {
+        focusData.map((item) => (
+          <div class="group card-base flex flex-col justify-center p-4 text-center">
+            <p class="text-sm tracking-wide text-orange-600 uppercase dark:text-orange-500">{item.label}</p>
+            <h3 class="card-text-title mt-2 text-lg">{item.value}</h3>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

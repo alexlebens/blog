@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HeroSection from '@components/sections/HeroSection.astro';
+import ExperienceSection from '@components/sections/ExperienceSection.astro';
+import EducationSection from '@components/sections/EducationSection.astro';
+import ProjectSection from '@components/sections/ProjectSection.astro';
+import SkillsSliderSection from '@components/sections/SkillsSliderSection.astro';
+
+import { getSEO } from '@src/config';
+import aboutData from '@content/data/headers.json';
+
+const entry = { data: { title: aboutData.career.title }, body: aboutData.career.body };
+---
+
+<BaseLayout {...getSEO(entry?.data.title || 'Career', entry?.body || '', Astro.url)}>
+  <HeroSection
+    title={entry?.data.title || 'Career'}
+    description={entry?.body || ''}
+    collection="portrait"
+  />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <div class="flex flex-col gap-y-12 md:gap-y-20">
+      <ExperienceSection className="smooth-reveal" />
+      <EducationSection className="smooth-reveal" />
+      <ProjectSection className="smooth-reveal" />
+      <SkillsSliderSection className="smooth-reveal" />
+    </div>
+  </section>
+</BaseLayout>

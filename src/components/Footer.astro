@@ -1,16 +1,15 @@
 ---
-import type { AboutData } from '@/types/data';
-
 import { Image } from 'astro:assets';
 
 import BrandLogo from '@components/images/BrandLogo.astro';
+import type { HeadersData } from '@/types/data';
 
 import { Global, NavigationLinks, FooterLinks } from '@/config';
-import aboutDataRaw from '@content/data/about.json';
+import aboutDataRaw from '@content/data/headers.json';
 
 import footerImg from '@assets/images/flowers.png';
 
-const aboutData = aboutDataRaw as AboutData;
+const aboutData = aboutDataRaw as HeadersData;
 
 const currentYear = new Date().getFullYear();
 ---
@@ -40,7 +39,7 @@ const currentYear = new Date().getFullYear();
             </div>
           </a>
           <p class="text-primary mt-4 text-sm leading-relaxed text-pretty lg:text-base">
-            {aboutData.me.body}
+            {aboutData.about.body}
           </p>
         </div>
         <!-- Left links -->
