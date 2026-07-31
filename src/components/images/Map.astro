@@ -186,3 +186,40 @@ const { class: className = '' } = Astro.props;
     </g>
   </g>
 </svg>
+
+<script is:inline>
+  (function () {
+    const mapGroups = [
+      'map-region-africa',
+      'map-region-eurasia-na',
+      'map-region-islands',
+      'map-region-oceania',
+      'map-region-sa',
+      'map-region-antarctica',
+      'map-region-teal',
+    ];
+
+    const shuffled = [...mapGroups];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    const colorMap = {};
+    mapGroups.forEach((group, index) => {
+      colorMap[group] = shuffled[index];
+    });
+
+    const svg = document.getElementById('Abstract-World-Map');
+    if (svg) {
+      const paths = svg.querySelectorAll('path');
+      paths.forEach((path) => {
+        const currentClass = path.getAttribute('class') || '';
+        const originalClass = currentClass.split(' ').find((c) => c.startsWith('map-region-'));
+        if (originalClass && colorMap[originalClass]) {
+          path.setAttribute('class', currentClass.replace(originalClass, colorMap[originalClass]));
+        }
+      });
+    }
+  })();
+</script>
