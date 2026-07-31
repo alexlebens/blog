@@ -1,0 +1,101 @@
+---
+import Map from '@components/images/Map.astro';
+import type { TravelEntry } from '@/types/data';
+
+import mapDataRaw from '@content/data/travel.json';
+
+const mapData = mapDataRaw as TravelEntry[];
+---
+
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <div class="smooth-reveal mx-auto mb-10 max-w-2xl text-center">
+    <h2 class="card-text-header">Where I've Been</h2>
+    <p class="card-text-header-description mt-4">A map of some memorable places I've visited over the years.</p>
+  </div>
+
+  <div class="smooth-reveal relative mx-auto max-w-5xl p-4">
+    <div
+      id="travel-map-container"
+      class="relative w-full overflow-hidden"
+      style="padding-bottom: 55.26%;"
+    >
+      <div class="absolute inset-0 flex items-center justify-center">
+        <Map class="map-animate-float h-full w-full drop-shadow-sm transition-opacity" />
+      </div>
+
+      <!-- Map Pins -->
+      {
+        mapData.map((loc) => (
+          <a
+            href={loc.postUrl || '#'}
+            class={`group absolute z-10 -translate-x-1/2 -translate-y-full transform transition-transform hover:scale-125 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
+            style={`left: ${loc.x}%; top: ${loc.y}%;`}
+            title={loc.name}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill={loc.postUrl ? '#ea580c' : 'currentColor'}
+              stroke={loc.postUrl ? '#ea580c' : 'currentColor'}
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class={`h-5 w-5 drop-shadow-sm md:h-6 md:w-6 ${loc.postUrl ? 'text-orange-600 dark:text-orange-500' : 'text-neutral-500 dark:text-neutral-400'}`}
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle
+                cx="12"
+                cy="10"
+                r="3"
+                fill={loc.postUrl ? '#fff' : 'transparent'}
+                stroke={loc.postUrl ? '#fff' : 'currentColor'}
+              />
+            </svg>
+
+            <div class="absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-lg bg-neutral-900/95 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white shadow-lg backdrop-blur-sm transition-opacity group-hover:block dark:bg-neutral-100/95 dark:text-neutral-900">
+              {loc.name}
+              {loc.postUrl && <span class="ml-2 font-bold text-orange-400 dark:text-orange-600">Read Post &rarr;</span>}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+{
+  import.meta.env.DEV && (
+    <script>
+      const container = document.getElementById('travel-map-container');
+      if (container) {
+        container.addEventListener('click', (e) => {
+          const rect = container.getBoundingClientRect();
+          const x = (((e.clientX - rect.left) / rect.width) * 100).toFixed(2);
+          const y = (((e.clientY - rect.top) / rect.height) * 100).toFixed(2);
+          const msg = `Map Clicked - x: ${x}%, y: ${y}%`;
+          console.log(msg);
+          navigator.clipboard.writeText(`"x": ${parseFloat(x)}, "y": ${parseFloat(y)}`).catch(() => {});
+          alert(`${msg}\n\nCoordinates have been copied to your clipboard! Paste them directly into travel.json.`);
+        });
+      }
+    </script>
+  )
+}
+
+<style>
+  @keyframes map-animate-float {
+    0%,
+    100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-5px) scale(1.01);
+    }
+  }
+
+  .map-animate-float {
+    animation: map-animate-float 8s ease-in-out infinite;
+  }
+</style>

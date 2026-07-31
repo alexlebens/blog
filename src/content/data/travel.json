@@ -1,0 +1,7 @@
+[
+  { "name": "St. Paul, MN", "x": 21.0, "y": 32.0, "postUrl": "" },
+  { "name": "Antarctica", "x": 50.0, "y": 95.0, "postUrl": "/blog/antarctica-trip" },
+  { "name": "Tokyo, Japan", "x": 88.0, "y": 35.0, "postUrl": "" },
+  { "name": "Cologne, Germany", "x": 50.0, "y": 28.0, "postUrl": "" },
+  { "name": "Kenai Fjords, AK", "x": 5.0, "y": 18.0, "postUrl": "" }
+]
