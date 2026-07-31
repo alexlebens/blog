@@ -54,7 +54,8 @@ const NavigationLinks: NavigationLink[] = [
   { name: 'Home', url: '/' },
   { name: 'Blog', url: '/blog/' },
   { name: 'Categories', url: '/categories/' },
-  { name: 'About Me', url: '/about/' },
+  { name: 'Career', url: '/career/' },
+  { name: 'About', url: '/about/' },
 ];
 
 const FooterLinks: NavigationLink[] = [

@@ -3,12 +3,13 @@ export interface AboutEntry {
   body: string;
 }
 
-export interface AboutData {
+export interface HeadersData {
   all: AboutEntry;
   blog: AboutEntry;
   categories: AboutEntry;
   description: AboutEntry;
-  me: AboutEntry;
+  career: AboutEntry;
+  about: AboutEntry;
 }
 
 export interface CategoryEntry {
@@ -69,4 +70,26 @@ export interface SkillEntry {
   title: string;
   icon: string;
   level: number;
+}
+
+export interface FocusEntry {
+  label: string;
+  value: string;
+}
+
+export interface GearEntry {
+  category: string;
+  description: string;
+}
+
+export interface HobbyEntry {
+  title: string;
+  description: string;
+}
+
+export interface TravelEntry {
+  name: string;
+  x: number;
+  y: number;
+  postUrl: string;
 }

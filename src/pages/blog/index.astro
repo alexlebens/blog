@@ -7,7 +7,7 @@ import SelectedPostsSection from '@components/sections/SelectedPostsSection.astr
 import RecentPostsSection from '@components/sections/RecentPostsSection.astro';
 
 import { getSEO } from '@src/config';
-import aboutData from '@content/data/about.json';
+import aboutData from '@content/data/headers.json';
 
 const entry = { data: { title: aboutData.blog.title }, body: aboutData.blog.body };
 const posts = await getCollection('blog', ({ data }) => {

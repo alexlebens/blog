@@ -15,8 +15,12 @@
     "title": "Home",
     "body": "When I'm not working on cloud infrastructure or optimizing my homelab, I'm usually out exploring Minnesota, reading a book, or driving around with my jeep."
   },
-  "me": {
-    "title": "About Me",
+  "career": {
+    "title": "Career",
     "body": "I'm a cloud engineer and developer with my home in St. Paul, Minnesota."
+  },
+  "about": {
+    "title": "About Me",
+    "body": "Outside of work, I love exploring the outdoors, reading, and tinkering with new tech."
   }
 }

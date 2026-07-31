@@ -6,7 +6,7 @@ import HeaderSection from '@components/sections/HeaderSection.astro';
 import BlogCard from '@components/cards/BlogCard.astro';
 
 import { getSEO } from '@src/config';
-import aboutData from '@content/data/about.json';
+import aboutData from '@content/data/headers.json';
 
 const entry = { data: { title: aboutData.all.title }, body: aboutData.all.body };
 const posts = await getCollection('blog', ({ data }) => {

@@ -9,7 +9,7 @@ import RecentPostsSection from '@components/sections/RecentPostsSection.astro';
 import GiteaSection from '@components/sections/GiteaSection.astro';
 
 import { Global, getSEO, Weather } from '@src/config';
-import aboutData from '@content/data/about.json';
+import aboutData from '@content/data/headers.json';
 
 const entry = { data: { title: aboutData.description.title }, body: aboutData.description.body };
 const posts = await getCollection('blog', ({ data }) => {

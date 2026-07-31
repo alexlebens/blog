@@ -9,9 +9,9 @@ import sanitize from 'ultrahtml/transformers/sanitize';
 import MarkdownIt from 'markdown-it';
 
 import { Global, getPostSlug } from '@src/config';
-import aboutData from '@content/data/about.json';
+import aboutData from '@content/data/headers.json';
 
-const description = aboutData.me.body || '';
+const description = aboutData.about.body || '';
 
 export async function GET(context: APIContext) {
   let baseUrl = context.site?.href || Global.siteUrl;
