@@ -1,0 +1,27 @@
+@utility map-region-africa {
+  @apply fill-classic-turquoise dark:fill-pine-500 transition-colors duration-300;
+}
+
+@utility map-region-eurasia-na {
+  @apply fill-classic-cobalt dark:fill-classic-ocean transition-colors duration-300;
+}
+
+@utility map-region-islands {
+  @apply fill-classic-bermuda dark:fill-classic-turquoise transition-colors duration-300;
+}
+
+@utility map-region-oceania {
+  @apply fill-powder dark:fill-marine transition-colors duration-300;
+}
+
+@utility map-region-sa {
+  @apply fill-slate-blue dark:fill-slate-blue transition-colors duration-300;
+}
+
+@utility map-region-antarctica {
+  @apply fill-olive-main dark:fill-sage-main transition-colors duration-300;
+}
+
+@utility map-region-teal {
+  @apply fill-pine-400 dark:fill-pine-600 transition-colors duration-300;
+}
