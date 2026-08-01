@@ -42,6 +42,8 @@ export default defineConfig({
     icon({
       include: {
         mdi: ['*'],
+        lucide: ['*'],
+        'simple-icons': ['*'],
       },
     }),
     swup({
