@@ -3,10 +3,10 @@ title: 'Portage Pass'
 description: 'A quick hike up 800 feet to see a glacier'
 category: 'hiking'
 tags: ['Hiking', 'Alaska', 'Trail']
-published: false
+published: true
 selected: false
-publishedDate: 2000-01-01T00:00:00
-updatedDate: 2026-07-26T20:47:06
+publishedDate: 2026-08-01T02:24:53Z
+updatedDate: 2026-08-01T02:24:53Z
 image: ./cover-1.jpeg
 imageAlt: 'A view looking down a fjord from a middle elevation'
 imageSecond: ./cover-2.jpeg
