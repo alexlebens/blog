@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import MapPinIcon from '@components/icons/MapPinIcon.astro';
 
 import type { PostcardData } from '@/types/config';
 
@@ -34,10 +35,7 @@ const { src, imageAlt, tag, location, number, variant = 'landscape', index = 0 }
   </div>
   <div class="mt-4 mb-2 flex items-center justify-between px-2 sm:px-3">
     <span class="flex items-center gap-1.5 truncate">
-      <Icon
-        name="lucide:map-pin"
-        class="h-3.5 w-3.5 shrink-0 text-red-500 dark:text-red-700"
-      />
+      <MapPinIcon class="h-3.5 w-3.5 shrink-0 text-red-500 dark:text-red-700" />
       <h3 class="card-text-title truncate text-sm">{location}</h3>
     </span>
     <span class="text-secondary shrink-0 font-mono text-[10px]">{number}</span>

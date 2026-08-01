@@ -1,6 +1,8 @@
 ---
-import Map from '@components/images/Map.astro';
 import { Icon } from 'astro-icon/components';
+
+import Map from '@components/images/Map.astro';
+import MapPinIcon from '@components/icons/MapPinIcon.astro';
 import type { TravelEntry } from '@/types/data';
 
 import mapDataRaw from '@content/data/travel.json';
@@ -29,17 +31,20 @@ const mapData = mapDataRaw as TravelEntry[];
         mapData.map((loc) => (
           <a
             href={loc.postUrl || '#'}
-            class={`group absolute z-10 origin-bottom -translate-x-1/2 -translate-y-full transition-all duration-300 hover:z-20 hover:scale-125 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
+            class={`group absolute z-10 origin-bottom -translate-x-1/2 -translate-y-full transition-all duration-300 hover:z-20 hover:scale-110 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
             style={`left: ${loc.x}%; top: ${loc.y}%;`}
           >
-            <Icon
-              name="lucide:map-pin"
-              class={`h-5 w-5 drop-shadow-sm transition-colors duration-300 md:h-6 md:w-6 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500 dark:text-red-500 dark:group-hover:text-red-400'}`}
+            <MapPinIcon
+              class={`h-5 w-5 transition-colors duration-300 md:h-6 md:w-6 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500 dark:text-red-500 dark:group-hover:text-red-400'}`}
             />
-
-            <div class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-2 rounded-lg bg-neutral-900/95 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 dark:bg-neutral-100/95 dark:text-neutral-900">
+            <div class="border-pine-300/30 text-header dark:border-pine-500/30 bg-pine-100 dark:bg-pine-800 pointer-events-none absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-md border px-3 py-2 text-xs whitespace-nowrap opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
               {loc.name}
-              {loc.postUrl && <span class="ml-2 font-bold text-blue-400 dark:text-blue-600">Read Post &rarr;</span>}
+              {loc.postUrl && (
+                <Icon
+                  name="lucide:chevron-right"
+                  class="text-main h-4 w-4"
+                />
+              )}
             </div>
           </a>
         ))
