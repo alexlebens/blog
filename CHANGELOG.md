@@ -1,3 +1,10 @@
+## [3.40.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.0...3.40.1) (2026-08-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency shiki to v4.4.1 ([7fd51ba](https://gitea.alexlebens.dev/alexlebens/blog/commit/7fd51bad04022a0790a567102b3be58d85f16284))
+
 # [3.40.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.39.0...3.40.0) (2026-07-30)
 
 
