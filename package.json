@@ -40,7 +40,7 @@
     "@swup/astro": "1.8.0",
     "@tailwindcss/vite": "4.3.3",
     "astro": "7.1.6",
-    "astro-compress": "2.4.2",
+    "astro-compress": "2.4.3",
     "astro-icon": "1.1.5",
     "dayjs": "1.11.21",
     "markdown-it": "15.0.0",
