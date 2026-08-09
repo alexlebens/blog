@@ -1,3 +1,14 @@
+## [3.40.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.1...3.40.2) (2026-08-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.93 ([c7a410a](https://gitea.alexlebens.dev/alexlebens/blog/commit/c7a410a5f8e94572645dc1981d9e0e15e075fec0))
+* **deps:** update dependency astro-compress to v2.4.2 ([5dde703](https://gitea.alexlebens.dev/alexlebens/blog/commit/5dde703062589e746282940f59d8a92dd16e7fbd))
+* **deps:** update dependency astro-compress to v2.4.3 ([5908ddb](https://gitea.alexlebens.dev/alexlebens/blog/commit/5908ddb044d4aee4c2b321293b92a577fa6f951b))
+* **deps:** update dependency marked to v18.0.9 ([cb4d0b2](https://gitea.alexlebens.dev/alexlebens/blog/commit/cb4d0b208efecbac3428c9251902473fcb09ef71))
+* **deps:** update dependency shiki to v4.4.2 ([d1bc392](https://gitea.alexlebens.dev/alexlebens/blog/commit/d1bc3925f762c5abd0030af59f0ffe0a10f58f4f))
+
 ## [3.40.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.0...3.40.1) (2026-08-02)
 
 
