@@ -1,3 +1,13 @@
+## [3.40.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.2...3.40.3) (2026-08-16)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([6af6daf](https://gitea.alexlebens.dev/alexlebens/blog/commit/6af6daf69663ea0c0df8a9022a6d0dbe0bd49fce))
+* **deps:** update astro monorepo ([53d3497](https://gitea.alexlebens.dev/alexlebens/blog/commit/53d349783f62e274d937a501f2688087f3d33042))
+* **deps:** update astro monorepo ([f9595af](https://gitea.alexlebens.dev/alexlebens/blog/commit/f9595affb74b103b12dbc8268b12ef9cc5bdeea9))
+* **deps:** update dependency shiki to v4.4.3 ([f2e9409](https://gitea.alexlebens.dev/alexlebens/blog/commit/f2e9409fb843f0955b1fc35e5a70c19139b13225))
+
 ## [3.40.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.1...3.40.2) (2026-08-09)
 
 
