@@ -1,32 +1,182 @@
 [
   {
-    "name": "St. Paul, MN",
-    "x": 21.0,
-    "y": 32.0,
+    "name": "",
+    "x": 0,
+    "y": 0,
+    "postUrl": ""
+  },
+  {
+    "name": "Orlando, FL",
+    "x": 25.54,
+    "y": 46.43,
+    "postUrl": ""
+  },
+  {
+    "name": "Chicago, IL",
+    "x": 24.25,
+    "y": 33.03,
+    "postUrl": ""
+  },
+  {
+    "name": "Berlin, Germany",
+    "x": 51.65,
+    "y": 31.75,
+    "postUrl": ""
+  },
+  {
+    "name": "Munich, Germany",
+    "x": 51.53,
+    "y": 33.88,
+    "postUrl": ""
+  },
+  {
+    "name": "Vienna, Austria",
+    "x": 52.7,
+    "y": 34.09,
+    "postUrl": ""
+  },
+  {
+    "name": "Bratislava, Slovakia",
+    "x": 53.7,
+    "y": 34.09,
+    "postUrl": ""
+  },
+  {
+    "name": "Biloxi, MS",
+    "x": 23.54,
+    "y": 45.16,
+    "postUrl": ""
+  },
+  {
+    "name": "Tokyo, Japan",
+    "x": 85.86,
+    "y": 41.96,
+    "postUrl": "/blog/mt-fuji-japan"
+  },
+  {
+    "name": "Seoul, South Korea",
+    "x": 81.63,
+    "y": 41.11,
+    "postUrl": ""
+  },
+  {
+    "name": "Bejing, China",
+    "x": 78.92,
+    "y": 38.35,
+    "postUrl": ""
+  },
+  {
+    "name": "San Antonio, DC",
+    "x": 21.07,
+    "y": 44.94,
+    "postUrl": ""
+  },
+  {
+    "name": "Big Bend, TX",
+    "x": 20.13,
+    "y": 45.37,
+    "postUrl": ""
+  },
+  {
+    "name": "Gudalupe, TX",
+    "x": 19.54,
+    "y": 43.03,
+    "postUrl": "/blog/guadalupe-peak"
+  },
+  {
+    "name": "Seattle, WA",
+    "x": 13.67,
+    "y": 36.1,
+    "postUrl": ""
+  },
+  {
+    "name": "Washington, DC",
+    "x": 28.25,
+    "y": 37.71,
+    "postUrl": ""
+  },
+  {
+    "name": "Denver, CO",
+    "x": 18.72,
+    "y": 37.92,
+    "postUrl": ""
+  },
+  {
+    "name": "San Juan, PR",
+    "x": 29.07,
+    "y": 50.9,
+    "postUrl": ""
+  },
+  {
+    "name": "Reykjavík, Iceland",
+    "x": 41.42,
+    "y": 23.88,
+    "postUrl": ""
+  },
+  {
+    "name": "Nuuk, Greenland",
+    "x": 33.54,
+    "y": 20.26,
+    "postUrl": ""
+  },
+  {
+    "name": "Ushuaia, Argentina",
+    "x": 28.83,
+    "y": 94.74,
     "postUrl": ""
   },
   {
     "name": "Antarctica",
     "x": 50.0,
     "y": 95.0,
-    "postUrl": "/blog/antarctica-trip"
+    "postUrl": ""
   },
   {
-    "name": "Tokyo, Japan",
-    "x": 88.0,
-    "y": 35.0,
+    "name": "Falkland Islands",
+    "x": 34.13,
+    "y": 88.3,
+    "postUrl": ""
+  },
+  {
+    "name": "Buenos Aires, Argentina",
+    "x": 31.42,
+    "y": 84.31,
+    "postUrl": ""
+  },
+  {
+    "name": "Amsterdam, Netherlands",
+    "x": 48.47,
+    "y": 31.54,
     "postUrl": ""
   },
   {
     "name": "Cologne, Germany",
-    "x": 50.0,
-    "y": 28.0,
+    "x": 49.65,
+    "y": 33.66,
     "postUrl": ""
   },
   {
-    "name": "Kenai Fjords, AK",
-    "x": 5.0,
-    "y": 18.0,
+    "name": "Strasbourg, France",
+    "x": 48.94,
+    "y": 34.43,
+    "postUrl": ""
+  },
+  {
+    "name": "Anchorage, AK",
+    "x": 7.55,
+    "y": 25.58,
+    "postUrl": "/blog/travel-through-alaska"
+  },
+  {
+    "name": "Juneau, AK",
+    "x": 10.49,
+    "y": 27.63,
+    "postUrl": "/blog/travel-through-alaska"
+  },
+  {
+    "name": "Vancouver, Canada",
+    "x": 13.47,
+    "y": 34.3,
     "postUrl": ""
   }
 ]
