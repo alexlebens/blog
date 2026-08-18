@@ -7,8 +7,8 @@ import { Global } from '@src/config';
 
 <section class="mx-auto mb-2 max-w-340 px-4 py-10 md:mb-8 2xl:max-w-full">
   <div class="flex items-center justify-center">
-    <div class="max-w-5xl">
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
+    <div class="w-full max-w-5xl">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         <FeatureCard
           title="Cloud Engineer"
           description="Full stack and cloud engineer."
@@ -17,26 +17,21 @@ import { Global } from '@src/config';
           logoDark={resolveLogo('cloud-dark.png')}
         />
         <FeatureCard
-          title="Homelab"
-          description="Tinkering, testing, deploying, etc, etc ..."
-          url="/categories/homelab/"
-          logoLight={resolveLogo('homelab.png')}
-          logoDark={resolveLogo('homelab-dark.png')}
-        />
-        <FeatureCard
           title="Documentation"
           description="Reference and guides for my homelab."
           url="https://docs.alexlebens.dev"
           logoLight={resolveLogo('documentation.png')}
           logoDark={resolveLogo('documentation-dark.png')}
         />
-        <FeatureCard
-          title="Email"
-          description={`Send me a message.`}
-          url={`mailto:${Global.email}`}
-          logoLight={resolveLogo('email.png')}
-          logoDark={resolveLogo('email-dark.png')}
-        />
+        <div class="md:col-span-2 md:w-full md:max-w-[calc(50%-0.5rem)] md:justify-self-center lg:col-span-1 lg:max-w-none">
+          <FeatureCard
+            title="Email"
+            description={`Send me a message.`}
+            url={`mailto:${Global.email}`}
+            logoLight={resolveLogo('email.png')}
+            logoDark={resolveLogo('email-dark.png')}
+          />
+        </div>
       </div>
     </div>
   </div>
