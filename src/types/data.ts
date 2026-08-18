@@ -77,9 +77,14 @@ export interface FocusEntry {
   value: string;
 }
 
+export interface GearItem {
+  name: string;
+  url?: string;
+}
+
 export interface GearEntry {
   category: string;
-  description: string;
+  items: GearItem[];
 }
 
 export interface HobbyEntry {

@@ -20,7 +20,25 @@ const gearData = gearDataRaw as GearEntry[];
         gearData.map((item) => (
           <div class="card-base p-5">
             <h3 class="card-text-title text-lg">{item.category}</h3>
-            <p class="card-text-description mt-1">{item.description}</p>
+            <p class="card-text-description mt-1">
+              {item.items.map((gear, index) => (
+                <>
+                  {gear.url ? (
+                    <a
+                      href={gear.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="hover:text-primary underline decoration-dotted underline-offset-3 transition-colors"
+                    >
+                      {gear.name}
+                    </a>
+                  ) : (
+                    <span>{gear.name}</span>
+                  )}
+                  {index < item.items.length - 1 && ', '}
+                </>
+              ))}
+            </p>
           </div>
         ))
       }

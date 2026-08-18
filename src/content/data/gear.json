@@ -1,14 +1,27 @@
 [
   {
     "category": "Hardware",
-    "description": "MacBook Pro M3 Max, Keychron Q1 Pro, Logitech MX Master 3S"
+    "items": [
+      { "name": "MacBook Pro M4", "url": "https://www.apple.com/macbook-pro/" },
+      { "name": "Naya Create", "url": "https://naya.tech/pages/naya-create" },
+      { "name": "Logitech MX Master 4", "url": "https://www.logitech.com/en-us/shop/p/mx-master-4.910-007558" }
+    ]
   },
   {
     "category": "Software",
-    "description": "VS Code, Arc Browser, Raycast, Obsidian"
+    "items": [
+      { "name": "VS Code", "url": "https://code.visualstudio.com/" },
+      { "name": "Headlamp", "url": "https://headlamp.dev/" },
+      { "name": "Ghostty", "url": "https://ghostty.org/" },
+      { "name": "Zettlr", "url": "https://www.zettlr.com/" }
+    ]
   },
   {
     "category": "EDC",
-    "description": "Garmin Epix Gen 2, Ridge Wallet, Leatherman Skeletool"
+    "items": [
+      { "name": "Pixel 9 Pro", "url": "https://store.google.com/product/pixel_9_pro" },
+      { "name": "Pixel Buds", "url": "https://store.google.com/product/pixel_buds_pro_2" },
+      { "name": "Nalgene Water Bottle", "url": "https://nalgene.com/water-bottles/wide-mouth/" }
+    ]
   }
 ]
