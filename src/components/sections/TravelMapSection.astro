@@ -37,7 +37,7 @@ const mapData = mapDataRaw as TravelEntry[];
             <MapPinIcon
               class={`h-3 w-3 transition-colors duration-300 md:h-3.5 md:w-3.5 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500 dark:group-hover:text-red-400'}`}
             />
-            <div class="pointer-events-none group-hover:pointer-events-auto invisible group-hover:visible border-pine-300/30 text-header dark:border-pine-500/30 bg-pine-100 dark:bg-pine-800 absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-md border px-3 py-2 text-xs whitespace-nowrap opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 after:absolute after:inset-x-0 after:-bottom-2 after:h-2">
+            <div class="border-pine-300/30 text-header dark:border-pine-500/30 bg-pine-100 dark:bg-pine-800 pointer-events-none invisible absolute bottom-full left-1/2 mb-2 flex -translate-x-1/2 translate-y-1 items-center gap-1.5 rounded-md border px-3 py-2 text-xs whitespace-nowrap opacity-0 shadow-sm transition-all duration-300 group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 after:absolute after:inset-x-0 after:-bottom-2 after:h-2">
               {loc.name}
               {loc.postUrl && (
                 <Icon
