@@ -1,11 +1,5 @@
 [
   {
-    "name": "",
-    "x": 0,
-    "y": 0,
-    "postUrl": ""
-  },
-  {
     "name": "Orlando, FL",
     "x": 25.54,
     "y": 46.43,
@@ -66,7 +60,7 @@
     "postUrl": ""
   },
   {
-    "name": "San Antonio, DC",
+    "name": "San Antonio, TX",
     "x": 21.07,
     "y": 44.94,
     "postUrl": ""
@@ -91,8 +85,8 @@
   },
   {
     "name": "Washington, DC",
-    "x": 28.25,
-    "y": 37.71,
+    "x": 27.31,
+    "y": 39.2,
     "postUrl": ""
   },
   {
