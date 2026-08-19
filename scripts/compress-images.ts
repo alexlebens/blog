@@ -2,13 +2,16 @@ import sharp from 'sharp';
 import { readdir, stat } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
-const IMAGE_DIRS = ['src/assets/header-images', 'src/assets/portrait-images'];
+const STATIC_IMAGE_DIRS = ['src/assets/header-images', 'src/assets/portrait-images'];
+const BLOG_DIR = 'src/content/blog';
 
 const MAX_WIDTH = 1920;
 const JPEG_QUALITY = 85;
-const EXTENSIONS = new Set(['.jpeg', '.jpg', '.png']);
+const EXTENSIONS = new Set(['.jpeg', '.jpg', '.png', '.webp']);
 
 const SKIP_THRESHOLD = 500_000; // 500 KB
+const COMPRESSED_MARKER = 'blog-compressed';
+const MARKER_BUFFER = Buffer.from(COMPRESSED_MARKER);
 
 interface Result {
   file: string;
@@ -25,6 +28,32 @@ function formatBytes(bytes: number): string {
   return `${mb.toFixed(2)} MB`;
 }
 
+function isAlreadyCompressed(metadata: sharp.Metadata): boolean {
+  return metadata.exif ? metadata.exif.includes(MARKER_BUFFER) : false;
+}
+
+async function getDirectories(baseDir: string): Promise<string[]> {
+  const dirs: string[] = [];
+  try {
+    const entries = await readdir(baseDir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (entry.isDirectory() && !entry.name.startsWith('.')) {
+        const fullPath = join(baseDir, entry.name);
+        dirs.push(fullPath);
+        dirs.push(...(await getDirectories(fullPath)));
+      }
+    }
+  } catch {
+    // Directory might not exist or cannot be read
+  }
+  return dirs;
+}
+
+async function getImageDirectories(): Promise<string[]> {
+  const blogDirs = await getDirectories(BLOG_DIR);
+  return [...STATIC_IMAGE_DIRS, BLOG_DIR, ...blogDirs];
+}
+
 async function compressImage(filePath: string): Promise<Result> {
   const before = (await stat(filePath)).size;
 
@@ -35,13 +64,34 @@ async function compressImage(filePath: string): Promise<Result> {
   const image = sharp(filePath);
   const metadata = await image.metadata();
 
-  let pipeline = sharp(filePath).rotate();
+  if (isAlreadyCompressed(metadata)) {
+    return { file: filePath, before, after: before, skipped: true };
+  }
+
+  let pipeline = sharp(filePath)
+    .rotate()
+    .withMetadata({
+      exif: {
+        IFD0: {
+          ImageDescription: COMPRESSED_MARKER,
+        },
+      },
+    });
 
   if (metadata.width && metadata.width > MAX_WIDTH) {
     pipeline = pipeline.resize({ width: MAX_WIDTH, withoutEnlargement: true });
   }
 
-  const buffer = await pipeline.jpeg({ quality: JPEG_QUALITY, mozjpeg: true }).toBuffer();
+  const ext = extname(filePath).toLowerCase();
+  let buffer: Buffer;
+
+  if (ext === '.png' || metadata.format === 'png') {
+    buffer = await pipeline.png({ compressionLevel: 9, effort: 7 }).toBuffer();
+  } else if (ext === '.webp' || metadata.format === 'webp') {
+    buffer = await pipeline.webp({ quality: JPEG_QUALITY }).toBuffer();
+  } else {
+    buffer = await pipeline.jpeg({ quality: JPEG_QUALITY, mozjpeg: true }).toBuffer();
+  }
 
   if (buffer.length < before) {
     await Bun.write(filePath, buffer);
@@ -53,12 +103,22 @@ async function compressImage(filePath: string): Promise<Result> {
 
 async function processDirectory(dir: string): Promise<Result[]> {
   const results: Result[] = [];
-  const entries = await readdir(dir);
+  let entries: string[] = [];
+
+  try {
+    entries = await readdir(dir);
+  } catch {
+    return results;
+  }
 
   const imageFiles = entries.filter((f) => {
     const ext = extname(f).toLowerCase();
     return EXTENSIONS.has(ext) && !f.startsWith('.');
   });
+
+  if (imageFiles.length === 0) {
+    return results;
+  }
 
   console.log(`\n  > ${dir} — ${imageFiles.length} images`);
 
@@ -85,9 +145,10 @@ async function main() {
     `   Max width: ${MAX_WIDTH}px | JPEG quality: ${JPEG_QUALITY} | Skip under: ${formatBytes(SKIP_THRESHOLD)}`
   );
 
+  const imageDirs = await getImageDirectories();
   const allResults: Result[] = [];
 
-  for (const dir of IMAGE_DIRS) {
+  for (const dir of imageDirs) {
     const results = await processDirectory(dir);
     allResults.push(...results);
   }
