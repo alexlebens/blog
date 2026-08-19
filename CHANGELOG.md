@@ -1,3 +1,53 @@
+# [3.41.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.3...3.41.0) (2026-08-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency dayjs to v1.11.22 ([ac1960d](https://gitea.alexlebens.dev/alexlebens/blog/commit/ac1960d500d434f56c87fa41c620cdc973a95042))
+* **deps:** update dependency dayjs to v1.11.23 ([077d382](https://gitea.alexlebens.dev/alexlebens/blog/commit/077d382456e809c73a15bb2f95712e985e40ea53))
+* **deps:** update dependency marked to v18.0.10 ([c8c279b](https://gitea.alexlebens.dev/alexlebens/blog/commit/c8c279b16d094519fe70470d062feea0f80e9fe7))
+* formatting ([f5c0187](https://gitea.alexlebens.dev/alexlebens/blog/commit/f5c0187e5038b28e64416fcd7f4f537b955944e2))
+* formatting ([8b0591e](https://gitea.alexlebens.dev/alexlebens/blog/commit/8b0591e00ab75e0af7a8cbb3329710ac86519917))
+
+
+### Features
+
+* add icon packs to integration ([3f5fd06](https://gitea.alexlebens.dev/alexlebens/blog/commit/3f5fd068d0b7fc3ab77764b63b23d45568be4bda))
+* add new carreer page and migrate sections to it, create new about page ([f451284](https://gitea.alexlebens.dev/alexlebens/blog/commit/f4512848ce69a45c7f55dd776e0b3d7bb3259b98))
+* add script to randomize colors ([02e65e6](https://gitea.alexlebens.dev/alexlebens/blog/commit/02e65e630b4e4aba64dbefac54c70779f488c125))
+* add section for a travel map, svg of map, and script to support ([b4e0a0f](https://gitea.alexlebens.dev/alexlebens/blog/commit/b4e0a0f45520d5d463ec0d2e5078055a819cd78d))
+* allow mouse hover of card on map pin ([4771d17](https://gitea.alexlebens.dev/alexlebens/blog/commit/4771d17124db610196d532063e6226c3e83492ae))
+* brighten weather dodads ([b643b02](https://gitea.alexlebens.dev/alexlebens/blog/commit/b643b02453081428a03dc43228503dfc0262d61d))
+* chagne order of sections ([a9509bc](https://gitea.alexlebens.dev/alexlebens/blog/commit/a9509bcb3757313c32cc376bf23753a93322d475))
+* change layout of features ([5b29dbf](https://gitea.alexlebens.dev/alexlebens/blog/commit/5b29dbfe4387eaee967d8b855f17784c8717f244))
+* change order of sections ([10c4104](https://gitea.alexlebens.dev/alexlebens/blog/commit/10c41042adaf2d31b859cfa1afb30bf72d53762f))
+* change out the map pins for lucide ([da755ec](https://gitea.alexlebens.dev/alexlebens/blog/commit/da755ec8503b575760ee767366cc1eae69a5216d))
+* downgrade typescript ([8dfa04d](https://gitea.alexlebens.dev/alexlebens/blog/commit/8dfa04d73386b1487bc1b7d4fb49a4e7b9afe8cf))
+* each field on a new line ([539fb21](https://gitea.alexlebens.dev/alexlebens/blog/commit/539fb216b60bacb3de94e7f2513ee17d7da1ab5e))
+* enable dark logos ([1e7b549](https://gitea.alexlebens.dev/alexlebens/blog/commit/1e7b549ccb60d9d7adced1283bacf91eedd52567))
+* format ([9d09a47](https://gitea.alexlebens.dev/alexlebens/blog/commit/9d09a4794c0afbc466ede4d7e7399607271e78e7))
+* format ([255aef1](https://gitea.alexlebens.dev/alexlebens/blog/commit/255aef17cb53ebf645dfbc12c8923290e82a4e2b))
+* increase size of map ([507f218](https://gitea.alexlebens.dev/alexlebens/blog/commit/507f218ccd21e84757a3e0644a4bd5d1d4a87752))
+* increase size of map ([2164a6b](https://gitea.alexlebens.dev/alexlebens/blog/commit/2164a6b196ec88622ab1303ec6e8f119dade9082))
+* no hover on hidden text ([213b6b8](https://gitea.alexlebens.dev/alexlebens/blog/commit/213b6b87df916bf2e60a9a46332a25fa543210d9))
+* organize colors of map to utlity file ([d3f4f8d](https://gitea.alexlebens.dev/alexlebens/blog/commit/d3f4f8d3175dd29dbb57b6c7f815a0d99b0997f4))
+* published ([d7a61f0](https://gitea.alexlebens.dev/alexlebens/blog/commit/d7a61f0815cb37d69fe84cfdf5ca391ba4a2bbb6))
+* release post ([91935d1](https://gitea.alexlebens.dev/alexlebens/blog/commit/91935d18006b9a9be4955c1af6a1e4283749dd92))
+* remove shadow from map ([1d24138](https://gitea.alexlebens.dev/alexlebens/blog/commit/1d241385a419897752d466ed4b25f34e8072c9e2))
+* remove transistion classes ([730938f](https://gitea.alexlebens.dev/alexlebens/blog/commit/730938fea0191ee2e05dbaa17dcafdf0bde522fe))
+* remove unsued import ([98c3224](https://gitea.alexlebens.dev/alexlebens/blog/commit/98c3224629e8a7cbf3e3c3c5e3e8cf3bad16c536))
+* rename about.json to header.json ([b7c26ac](https://gitea.alexlebens.dev/alexlebens/blog/commit/b7c26acdf95701da6aa7fe6454a7c9a87b25cc7d))
+* replace icon with builtin svg ([724f8cf](https://gitea.alexlebens.dev/alexlebens/blog/commit/724f8cfdaf1180d3a1eb8120e5d5a72592e357db))
+* update deps ([234e672](https://gitea.alexlebens.dev/alexlebens/blog/commit/234e672ef9ed98607ee840c7c2ad89182ddc6e9f))
+* update focus ([e071ed5](https://gitea.alexlebens.dev/alexlebens/blog/commit/e071ed553c7aafcddc7d2cd5287b6df2c7803704))
+* update gear ([7bb7250](https://gitea.alexlebens.dev/alexlebens/blog/commit/7bb7250290396f898f022e4373966aa65ba6d7da))
+* update lock ([832df40](https://gitea.alexlebens.dev/alexlebens/blog/commit/832df40c245db5c3a73991084c77b9fc09fb54ee))
+* update logos ([273242d](https://gitea.alexlebens.dev/alexlebens/blog/commit/273242d910390b43c93a913bc56719d26a2f37d6))
+* update map pin icon ([58fc34c](https://gitea.alexlebens.dev/alexlebens/blog/commit/58fc34c134e37456d4b3abe487208ba5f9b52f32))
+* update pins ([c4295ab](https://gitea.alexlebens.dev/alexlebens/blog/commit/c4295ab637d8624ed4a4fe01bc76793268390e99))
+* update travel data ([4a11b8c](https://gitea.alexlebens.dev/alexlebens/blog/commit/4a11b8c5992da5e659e36f8d71ef9919f8504c80))
+* use active color ([9f4d50f](https://gitea.alexlebens.dev/alexlebens/blog/commit/9f4d50f3b1eca77413b5ab4688716e4c9df3f832))
+
 ## [3.40.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.2...3.40.3) (2026-08-16)
 
 
