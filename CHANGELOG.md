@@ -1,3 +1,18 @@
+# [3.42.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.41.0...3.42.0) (2026-08-19)
+
+
+### Bug Fixes
+
+* build failure ([130e565](https://gitea.alexlebens.dev/alexlebens/blog/commit/130e5658951d89178d7f0071d1683b956d9bf24a))
+
+
+### Features
+
+* change images ([11faac9](https://gitea.alexlebens.dev/alexlebens/blog/commit/11faac9aad50e3acf1d2a26c1b94dde308544901))
+* change images ([f46a2fd](https://gitea.alexlebens.dev/alexlebens/blog/commit/f46a2fd104f5a24981e5387435ec752dff7752eb))
+* compress images ([cb71b1b](https://gitea.alexlebens.dev/alexlebens/blog/commit/cb71b1b487e72bf79157b82acdb7240188a80a27))
+* update script to include cover images ([f509b77](https://gitea.alexlebens.dev/alexlebens/blog/commit/f509b774478e5a75a600ae89e1b530b813dda82b))
+
 # [3.41.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.40.3...3.41.0) (2026-08-19)
 
 
