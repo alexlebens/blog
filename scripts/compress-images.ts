@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+import sharp, { type Metadata } from 'sharp';
 import { readdir, stat } from 'node:fs/promises';
 import { join, extname } from 'node:path';
 
@@ -28,7 +28,7 @@ function formatBytes(bytes: number): string {
   return `${mb.toFixed(2)} MB`;
 }
 
-function isAlreadyCompressed(metadata: sharp.Metadata): boolean {
+function isAlreadyCompressed(metadata: Metadata): boolean {
   return metadata.exif ? metadata.exif.includes(MARKER_BUFFER) : false;
 }
 
