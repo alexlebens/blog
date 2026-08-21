@@ -15,7 +15,7 @@
         "@iconify-json/mdi": "1.2.3",
         "@iconify-json/pajamas": "1.2.15",
         "@iconify-json/simple-icons": "1.2.93",
-        "@preline/collapse": "4.2.0",
+        "@preline/collapse": "5.0.0",
         "@swup/astro": "1.8.0",
         "@tailwindcss/vite": "4.3.3",
         "astro": "7.2.4",
@@ -628,7 +628,7 @@
 
     "@pnpm/npm-conf": ["@pnpm/npm-conf@3.0.3", "", { "dependencies": { "@pnpm/config.env-replace": "^1.1.0", "@pnpm/network.ca-file": "^1.0.1", "config-chain": "^1.1.11" } }, "sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA=="],
 
-    "@preline/collapse": ["@preline/collapse@4.2.0", "", {}, "sha512-ge7sUQiHRGb7DOyl8q6KnybJDVL7R/kv9ah8svgmDslpmGYK7LIGR/H68mZyWbhh75mRTeoxhlnXGZEii/3Y0A=="],
+    "@preline/collapse": ["@preline/collapse@5.0.0", "", {}, "sha512-yXm2w15f5SuwmcsE2Qjj4iAobnyEkTGRUvOTdx3Q0SRMHtmM/UehgqsCzn/cGietTvi2bLVyOdTADCQxJlLIwA=="],
 
     "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.1.4", "", { "os": "android", "cpu": "arm64" }, "sha512-EZLpf/8y7GXkkra90ML47kzik/GMP3EMcE9bPyHmRfxLC6z9+aW5A8poCsoxjrT5GfEcNAAvWwUHjvP1pUQkfw=="],
 
