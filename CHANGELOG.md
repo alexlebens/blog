@@ -1,3 +1,12 @@
+## [3.42.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.42.0...3.42.1) (2026-08-23)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([d91661f](https://gitea.alexlebens.dev/alexlebens/blog/commit/d91661fd0f4dad36842dad6af1025acb1fdaf2e5))
+* **deps:** update dependency @preline/collapse to v5 ([4df4e67](https://gitea.alexlebens.dev/alexlebens/blog/commit/4df4e673935adbcd78aff65eea73431cb72d85dd))
+* **deps:** update dependency preline to v5 ([c7ac37c](https://gitea.alexlebens.dev/alexlebens/blog/commit/c7ac37cb1b954a96905f393c92393a0d1c4bd93f))
+
 # [3.42.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.41.0...3.42.0) (2026-08-19)
 
 
