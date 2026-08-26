@@ -17,7 +17,7 @@
     [
       "@saithodev/semantic-release-gitea",
       {
-        "giteaUrl": "https://gitea.alexlebens.net"
+        "giteaUrl": "https://gitea.alexlebens.dev"
       }
     ]
   ]
