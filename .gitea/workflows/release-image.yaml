@@ -73,7 +73,7 @@ jobs:
           tags: action,failed
           details: "Build has failed for ${{ github.repository }} on branch ${{ github.ref_name }}"
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
   guarddog:
@@ -104,7 +104,7 @@ jobs:
           tags: action,failed
           details: "Guarddog scan failed for ${{ github.repository }} during release."
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
   semantic:
@@ -163,7 +163,7 @@ jobs:
           tags: action,skipped
           details: "Semantic Release evaluated ${{ github.repository }} but no new version was required."
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
       - name: ntfy Failed
@@ -178,7 +178,7 @@ jobs:
           tags: action,failed
           details: "Semantic Release has failed for ${{ github.repository }} on branch ${{ github.ref_name }}"
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
 
   release:
@@ -192,14 +192,14 @@ jobs:
       - name: Login to Harbor Registry
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
-          registry: ${{ vars.REGISTRY_HOST }}
-          username: ${{ vars.REGISTRY_USER }}
-          password: ${{ secrets.REGISTRY_SECRET }}
+          registry: ${{ vars.HARBOR_HOST }}
+          username: ${{ vars.HARBOR_USER }}
+          password: ${{ secrets.HARBOR_USER_SECRET }}
 
       - name: Login to Gitea Registry
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
-          registry: ${{ vars.REPOSITORY_HOST }}
+          registry: ${{ vars.GIT_HOST }}
           username: alexlebens
           password: ${{ secrets.REPOSITORY_TOKEN }}
 
@@ -235,8 +235,8 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: |
-            ${{ vars.REGISTRY_HOST }}/images/blog
-            ${{ vars.REPOSITORY_HOST }}/${{ gitea.repository }}
+            ${{ vars.HARBOR_HOST }}/images/blog
+            ${{ vars.GIT_HOST }}/${{ gitea.repository }}
           tags: |
             type=ref,event=branch
             type=sha,format=long
@@ -286,5 +286,5 @@ jobs:
           tags: action,failed
           details: "Image for Blog has failed to be released."
           icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions: '[{"action": "view", "label": "Open Gitea", "url": "https://gitea.alexlebens.dev/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
+          actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
           image: true
