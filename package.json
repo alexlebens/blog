@@ -44,7 +44,7 @@
     "astro-compress": "2.4.3",
     "astro-icon": "1.2.0",
     "dayjs": "1.11.23",
-    "markdown-it": "15.0.0",
+    "markdown-it": "15.0.1",
     "marked": "18.0.11",
     "marked-shiki": "1.2.1",
     "mdast-util-to-string": "4.0.0",
