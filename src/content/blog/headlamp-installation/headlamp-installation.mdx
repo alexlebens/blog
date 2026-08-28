@@ -47,7 +47,7 @@ httpRoute:
       name: traefik-gateway
       namespace: traefik
   hostnames:
-    - headlamp.alexlebens.net
+    - headlamp.alexlebens.dev
   rules:
     - matches:
         - path:
@@ -109,7 +109,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 subjects:
   - kind: User
-    name: https://authentik.alexlebens.net/application/o/headlamp/#alexanderlebens@gmail.com
+    name: https://authentik.alexlebens.dev/application/o/headlamp/#alexanderlebens@gmail.com
     apiGroup: rbac.authorization.k8s.io
 ```
 
