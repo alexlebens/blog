@@ -1,3 +1,25 @@
+# [3.43.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.42.1...3.43.0) (2026-08-28)
+
+
+### Bug Fixes
+
+* **deps:** update dependency astro to v7.2.6 ([0a7e00b](https://gitea.alexlebens.dev/alexlebens/blog/commit/0a7e00bc56a46632d18496a936d529c7bebc7f55))
+* **deps:** update dependency astro to v7.2.7 ([a698184](https://gitea.alexlebens.dev/alexlebens/blog/commit/a698184bfddad20c48a5aec62f00897c59fe4f2b))
+* **deps:** update dependency astro to v7.2.8 ([18d6209](https://gitea.alexlebens.dev/alexlebens/blog/commit/18d620943997bc37b2ccaa55c79db9e093f1b0ac))
+* **deps:** update dependency astro to v7.2.9 ([8f1e6f5](https://gitea.alexlebens.dev/alexlebens/blog/commit/8f1e6f5003aa427e34f7a09404cea5b1d5730b63))
+* **deps:** update dependency markdown-it to v15.0.1 ([bc1842b](https://gitea.alexlebens.dev/alexlebens/blog/commit/bc1842b8a806c8166caccc7702feeafede3b445d))
+* **deps:** update dependency marked to v18.0.11 ([3ecd258](https://gitea.alexlebens.dev/alexlebens/blog/commit/3ecd25840cb74d50cbcbac9b5da885067c72fa67))
+* **deps:** update dependency sharp to v0.35.4 ([7dbbb4b](https://gitea.alexlebens.dev/alexlebens/blog/commit/7dbbb4b947b07f2c47a08b32e54cf674d5888cb9))
+
+
+### Features
+
+* change domain ([036b16c](https://gitea.alexlebens.dev/alexlebens/blog/commit/036b16c84bccdfce0215f038959182e9ebd5d418))
+* change email ([ff742d5](https://gitea.alexlebens.dev/alexlebens/blog/commit/ff742d5c631499403e88670416cb001f6f04183c))
+* downgrade ([ea9dd19](https://gitea.alexlebens.dev/alexlebens/blog/commit/ea9dd19f6e3b1731086457a1f8498f390038a667))
+* update deps ([af34187](https://gitea.alexlebens.dev/alexlebens/blog/commit/af341875fd666e51d9243a3c5fd6ebc9b34ef303))
+* update lock ([7567b18](https://gitea.alexlebens.dev/alexlebens/blog/commit/7567b1839a6c029127f4c568b1e85e9e28c90334))
+
 ## [3.42.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.42.0...3.42.1) (2026-08-23)
 
 
