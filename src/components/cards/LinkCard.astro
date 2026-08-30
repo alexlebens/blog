@@ -25,11 +25,13 @@ const { title, description, url, visitText = 'Visit Site', logoLight, logoDark }
     <div class="flex items-center">
       {
         logoLight ? (
-          <div class="card-hover-icon-scale mr-5">
+          <div class="card-hover-icon-scale border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 mr-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
             <Logo
               srcLight={logoLight}
               srcDark={logoDark || logoLight}
               alt={`Logo of ${title}`}
+              width={44}
+              height={44}
             />
           </div>
         ) : null
