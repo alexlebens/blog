@@ -19,7 +19,7 @@ const openInNewTab = target || (isPdf || isExternal ? '_blank' : undefined);
   href={url}
   target={openInNewTab}
   rel={openInNewTab ? 'noopener noreferrer' : undefined}
-  {...(!isPdf && !isExternal ? { 'data-astro-prefetch': '' } : {})}
+  {...!isPdf && !isExternal ? { 'data-astro-prefetch': '' } : {}}
 >
   <div class="button-text-title relative flex items-center text-center">
     <span class="mr-2">
