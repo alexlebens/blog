@@ -99,6 +99,8 @@ export interface GearEntry {
 export interface HobbyEntry {
   title: string;
   description: string;
+  icon?: string;
+  url?: string;
 }
 
 export interface TravelEntry {
