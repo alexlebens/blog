@@ -6,6 +6,8 @@ interface Props {
   outerClass?: string;
   innerClass?: string;
   prefetch?: boolean;
+  target?: string;
+  rel?: string;
 }
 
 const {
@@ -15,7 +17,14 @@ const {
   outerClass = 'group flex flex-col',
   innerClass = '',
   prefetch = true,
+  target,
+  rel,
 } = Astro.props;
+
+const isExternal = href?.startsWith('http://') || href?.startsWith('https://');
+const openInNewTab = target || (isExternal ? '_blank' : undefined);
+const linkRel = rel || (openInNewTab ? 'noopener noreferrer' : undefined);
+const shouldPrefetch = prefetch && !isExternal;
 
 const outerClasses = [animation, outerClass].filter(Boolean).join(' ');
 const innerClasses = [baseClass, innerClass].filter(Boolean).join(' ');
@@ -27,7 +36,9 @@ const innerClasses = [baseClass, innerClass].filter(Boolean).join(' ');
       <a
         href={href}
         class={innerClasses}
-        {...(prefetch ? { 'data-astro-prefetch': '' } : {})}
+        target={openInNewTab}
+        rel={linkRel}
+        {...(shouldPrefetch ? { 'data-astro-prefetch': '' } : {})}
       >
         <slot />
       </a>
