@@ -9,53 +9,60 @@ interface Props {
   title: string;
   description?: string;
   url: string;
-  visitText?: string;
   logoLight?: string | ImageMetadata;
   logoDark?: string | ImageMetadata;
+  animation?: string;
 }
 
-const { title, description, url, visitText = 'Visit Site', logoLight, logoDark } = Astro.props;
+const {
+  title,
+  description,
+  url,
+  logoLight,
+  logoDark,
+  animation = 'smooth-reveal',
+} = Astro.props;
+
+const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || targetUrl?.startsWith('https://');
 ---
 
 <BaseCard
   href={url}
-  innerClass="flex items-center"
+  animation={animation}
+  innerClass="flex min-h-28 w-full items-center p-6 sm:min-h-32 sm:p-7"
+  prefetch={!isExternal(url)}
 >
-  <div class="w-full p-4 md:p-10">
-    <div class="flex items-center">
-      {
-        logoLight ? (
-          <div class="card-hover-icon-scale border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 mr-5 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
-            <Logo
-              srcLight={logoLight}
-              srcDark={logoDark || logoLight}
-              alt={`Logo of ${title}`}
-              width={44}
-              height={44}
-            />
-          </div>
-        ) : null
-      }
-      <div class="grow text-left">
-        <span class="card-text-title block text-lg">
-          {title}
-        </span>
+  <div class="flex w-full items-center gap-5 sm:gap-6">
+    {
+      logoLight && (
+        <div class="card-hover-icon-scale border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
+          <Logo
+            srcLight={logoLight}
+            srcDark={logoDark || logoLight}
+            alt={`Logo of ${title}`}
+            width={44}
+            height={44}
+          />
+        </div>
+      )
+    }
+    <div class="min-w-0 grow text-left">
+      <h3 class="card-text-title card-hover-text-title flex items-center gap-2 text-lg leading-snug font-bold sm:text-xl">
+        <span>{title}</span>
         {
-          description && (
-            <span class="card-text-description mt-1 block text-xs font-medium uppercase">{description}</span>
+          url && isExternal(url) && (
+            <Icon
+              name="lucide:external-link"
+              class="h-4 w-4 opacity-50 transition-opacity group-hover:opacity-100"
+            />
           )
         }
-      </div>
-    </div>
-
-    <div
-      class="card-text-title card-hover-text-title text-md mt-4 ml-6 flex min-h-11 w-fit items-center font-semibold sm:mt-8"
-    >
-      <span class="ml-2 overflow-hidden">{visitText}</span>
-      <Icon
-        name="lucide:chevron-right"
-        class="button-hover-arrow"
-      />
+      </h3>
+      {
+        description && (
+          <p class="card-text-description mt-1 text-sm sm:text-base">{description}</p>
+        )
+      }
     </div>
   </div>
 </BaseCard>
