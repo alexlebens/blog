@@ -3,30 +3,22 @@
     "label": "Reading",
     "title": "Matter",
     "author": "Iain M. Banks",
-    "icon": "lucide:book-open",
-    "iconBg": "bg-peach/20 dark:bg-peach/10 border-terracotta/20 dark:border-peach/20",
-    "iconColor": "text-terracotta dark:text-peach"
+    "image": "matter.jpeg"
   },
   {
     "label": "Listening",
     "title": "Norwest Passage",
     "author": "Stan Rogers",
-    "icon": "lucide:headphones",
-    "iconBg": "bg-slate-blue/15 dark:bg-powder/10 border-slate-blue/20 dark:border-powder/20",
-    "iconColor": "text-slate-blue dark:text-powder"
+    "image": "stan-rogers.jpg"
   },
   {
     "label": "Learning",
     "title": "Azure Cloud",
-    "icon": "lucide:sparkles",
-    "iconBg": "bg-powder/20 dark:bg-powder/10 border-powder/30 dark:border-powder/20",
-    "iconColor": "text-marine dark:text-powder"
+    "logo": "microsoft-azure.webp"
   },
   {
     "label": "Playing",
     "title": "Battlefield 6",
-    "icon": "lucide:gamepad-2",
-    "iconBg": "bg-olive-main/20 dark:bg-sage-main/20 border-olive-accent/20 dark:border-sage-accent/25",
-    "iconColor": "text-olive-accent dark:text-sage-accent"
+    "image": "battlefield-6.jpg"
   }
 ]

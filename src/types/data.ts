@@ -79,6 +79,7 @@ export interface FocusEntry {
   icon?: string;
   iconBg?: string;
   iconColor?: string;
+  image?: string;
   logo?: string;
   logoLight?: string;
   logoDark?: string;
