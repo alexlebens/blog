@@ -1,3 +1,29 @@
+# [3.44.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.43.0...3.44.0) (2026-08-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.94 ([60259bb](https://gitea.alexlebens.dev/alexlebens/blog/commit/60259bb727d7ba43de6c5efa18fc19ac3a8ae6b1))
+* format ([aa073a1](https://gitea.alexlebens.dev/alexlebens/blog/commit/aa073a16cc2e6fd5e95cd40942dd33799485a90a))
+* stop sharp clipping on non square images ([433b708](https://gitea.alexlebens.dev/alexlebens/blog/commit/433b70845b5f8e0b7c2e2d7126caf5d13105cd2d))
+
+
+### Features
+
+* add border to link card logos ([d2f7bb7](https://gitea.alexlebens.dev/alexlebens/blog/commit/d2f7bb7ea736cd7a51dcd5596767b8a3e2d4900d))
+* add image option instead of logo or icon ([bc056a5](https://gitea.alexlebens.dev/alexlebens/blog/commit/bc056a5c075da88991e14343d4066f614496d110))
+* add images to use ([7f9ecfb](https://gitea.alexlebens.dev/alexlebens/blog/commit/7f9ecfb28b38463e059228c3dc0c18e2e403d3f9))
+* add links ([daca589](https://gitea.alexlebens.dev/alexlebens/blog/commit/daca5894af3a5e7de4b1db2bc16e447f46f1ffd9))
+* add resume ([51ce842](https://gitea.alexlebens.dev/alexlebens/blog/commit/51ce842b0771029be8b62e9c7936b66617a85bc8))
+* change sizeing ([51bd651](https://gitea.alexlebens.dev/alexlebens/blog/commit/51bd651879ca74ab4b005a28b18624f5d8d04188))
+* enable selective link handling for external or internal links ([3f7236b](https://gitea.alexlebens.dev/alexlebens/blog/commit/3f7236b15087ee57aa61d24ab152eb200f19d007))
+* improve layout of the link cards, making content larger, but the card smaller ([13fcd52](https://gitea.alexlebens.dev/alexlebens/blog/commit/13fcd52ba516ce13021c4a0553c5799c491ffdba))
+* link to resume ([7459469](https://gitea.alexlebens.dev/alexlebens/blog/commit/74594695ca3dceb0d825a908ec4a910a9f2f9703))
+* pull card out to card file ([66cc32d](https://gitea.alexlebens.dev/alexlebens/blog/commit/66cc32db1d2b6c764d64e73046e9711354bce60b))
+* rework focus cards ([fafe2d0](https://gitea.alexlebens.dev/alexlebens/blog/commit/fafe2d027fe4953ab7d41c2a2bdcb1f8228fb188))
+* shrink gap between sections ([d0362de](https://gitea.alexlebens.dev/alexlebens/blog/commit/d0362deb4e5fd6d6940044f456e976101d61cd57))
+* update wording ([fbe6a69](https://gitea.alexlebens.dev/alexlebens/blog/commit/fbe6a698e7fdb63d7e53b74973942e8b9d0ddbe5))
+
 # [3.43.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.42.1...3.43.0) (2026-08-28)
 
 
