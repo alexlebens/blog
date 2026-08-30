@@ -15,15 +15,7 @@ interface Props {
   animation?: string;
 }
 
-const {
-  url,
-  title,
-  description,
-  icon,
-  logoLight,
-  logoDark,
-  animation = 'smooth-reveal',
-} = Astro.props;
+const { url, title, description, icon, logoLight, logoDark, animation = 'smooth-reveal' } = Astro.props;
 ---
 
 <BaseCard
