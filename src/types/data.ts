@@ -74,7 +74,15 @@ export interface SkillEntry {
 
 export interface FocusEntry {
   label: string;
-  value: string;
+  title: string;
+  author?: string;
+  icon?: string;
+  iconBg?: string;
+  iconColor?: string;
+  logo?: string;
+  logoLight?: string;
+  logoDark?: string;
+  url?: string;
 }
 
 export interface GearItem {
