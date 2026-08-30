@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 
 import BaseCard from '@components/cards/BaseCard.astro';
+import Logo from '@components/images/Logo.astro';
 import ImageTheme from '@components/images/ImageTheme.astro';
 import { resolveLogo } from '@/scripts/logos';
 
@@ -50,7 +51,6 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
   prefetch={!isExternal(url)}
 >
   <div class="flex w-full items-center gap-5 sm:gap-6">
-    <!-- Left: Full-bleed Image, Contained Logo, or Vector Icon -->
     {
       resolvedImage ? (
         <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border shadow-xs sm:h-16 sm:w-16">
@@ -58,21 +58,20 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
             srcLight={resolvedImage}
             alt={`Image for ${title}`}
             class="h-full w-full object-cover"
+            fit="cover"
             style="color: transparent;"
             width={64}
             height={64}
           />
         </div>
       ) : resolvedLogoLight ? (
-        <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border p-2.5 shadow-xs sm:h-16 sm:w-16 sm:p-3">
-          <ImageTheme
+        <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
+          <Logo
             srcLight={resolvedLogoLight}
             srcDark={resolvedLogoDark || resolvedLogoLight}
             alt={`Logo for ${title}`}
-            class="h-full w-full object-contain"
-            style="color: transparent;"
-            width={52}
-            height={52}
+            width={44}
+            height={44}
           />
         </div>
       ) : (
@@ -87,7 +86,6 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
       )
     }
 
-    <!-- Right: Label, Title & Author -->
     <div class="min-w-0 grow text-left">
       <span class="card-text-description mb-1 block text-xs font-semibold tracking-wider uppercase sm:text-sm">
         {label}

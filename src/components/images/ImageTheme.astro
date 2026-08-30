@@ -9,17 +9,30 @@ interface Props {
   style?: string;
   width?: number;
   height?: number;
+  fit?: 'cover' | 'contain' | 'fill' | 'inside' | 'outside';
   loading?: 'lazy' | 'eager';
   draggable?: string;
 }
 
-const { srcLight, srcDark, alt, class: className, style, width, height, loading = 'lazy' } = Astro.props;
+const {
+  srcLight,
+  srcDark,
+  alt,
+  class: className,
+  style,
+  width,
+  height,
+  fit = 'inside',
+  loading = 'lazy',
+} = Astro.props;
 
+const isRemoteOrSvg = (src: any) =>
+  typeof src === 'string' && (src.startsWith('http') || src.startsWith('/') || src.endsWith('.svg'));
 const getSrcString = (src: any) => (src && typeof src === 'object' && 'src' in src ? src.src : src);
 const hasDark = Boolean(srcDark && srcLight && getSrcString(srcDark) !== getSrcString(srcLight));
 ---
 
-<div class:list={['grid grid-cols-1 grid-rows-1', className]}>
+<div class:list={['grid grid-cols-1 grid-rows-1 place-items-center', className]}>
   <Image
     src={srcLight}
     alt={alt}
@@ -29,9 +42,9 @@ const hasDark = Boolean(srcDark && srcLight && getSrcString(srcDark) !== getSrcS
       className,
     ]}
     style={style}
-    inferSize={true}
+    inferSize={isRemoteOrSvg(srcLight)}
     width={width}
-    height={height}
+    height={fit === 'cover' ? height : undefined}
     loading={loading}
   />
   {
@@ -44,9 +57,9 @@ const hasDark = Boolean(srcDark && srcLight && getSrcString(srcDark) !== getSrcS
           className,
         ]}
         style={style}
-        inferSize={true}
+        inferSize={isRemoteOrSvg(srcDark)}
         width={width}
-        height={height}
+        height={fit === 'cover' ? height : undefined}
         loading={loading}
       />
     )
