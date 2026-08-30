@@ -3,22 +3,26 @@
     "label": "Reading",
     "title": "Matter",
     "author": "Iain M. Banks",
-    "image": "matter.jpeg"
+    "image": "matter.jpeg",
+    "url": "https://www.goodreads.com/en/book/show/886066.Matter"
   },
   {
     "label": "Listening",
     "title": "Norwest Passage",
     "author": "Stan Rogers",
-    "image": "stan-rogers.jpg"
+    "image": "stan-rogers.jpg",
+    "url": "https://www.youtube.com/watch?v=FIjFpwsXhuI"
   },
   {
     "label": "Learning",
     "title": "Azure Cloud",
-    "logo": "microsoft-azure.webp"
+    "logo": "microsoft-azure.webp",
+    "url": "https://azure.microsoft.com/en-us"
   },
   {
     "label": "Playing",
     "title": "Battlefield 6",
-    "image": "battlefield-6.jpg"
+    "image": "battlefield-6.jpg",
+    "url": "https://www.ea.com/games/battlefield/battlefield-6"
   }
 ]
