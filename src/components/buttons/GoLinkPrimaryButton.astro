@@ -5,15 +5,21 @@ interface Props {
   title?: string;
   url?: string;
   noArrow?: boolean;
+  target?: string;
 }
 
-const { title, url, noArrow } = Astro.props;
+const { title, url, noArrow, target } = Astro.props;
+const isPdf = url?.endsWith('.pdf');
+const isExternal = url?.startsWith('http://') || url?.startsWith('https://');
+const openInNewTab = target || (isPdf || isExternal ? '_blank' : undefined);
 ---
 
 <a
   class="button-base button-bg-teal group inline-flex gap-x-2 rounded-lg"
   href={url}
-  data-astro-prefetch
+  target={openInNewTab}
+  rel={openInNewTab ? 'noopener noreferrer' : undefined}
+  {...(!isPdf && !isExternal ? { 'data-astro-prefetch': '' } : {})}
 >
   <div class="button-text-title relative flex items-center text-center">
     <span class="mr-2">
