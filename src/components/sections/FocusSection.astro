@@ -1,18 +1,10 @@
 ---
-import { Icon } from 'astro-icon/components';
-
-import Logo from '@components/images/Logo.astro';
-import { resolveLogo } from '@/scripts/logos';
+import FocusCard from '@components/cards/FocusCard.astro';
 import type { FocusEntry } from '@/types/data';
 
 import focusDataRaw from '@content/data/focus.json';
 
 const focusData = focusDataRaw as FocusEntry[];
-
-const defaultIconBg = 'bg-pine-400/20 dark:bg-pine-600/20 border-pine-400/30 dark:border-pine-500/30';
-const defaultIconColor = 'text-pine-600 dark:text-pine-300';
-
-const isExternal = (url?: string) => url?.startsWith('http://') || url?.startsWith('https://');
 ---
 
 <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
@@ -23,79 +15,9 @@ const isExternal = (url?: string) => url?.startsWith('http://') || url?.startsWi
     </p>
   </div>
 
-  <div class="smooth-reveal mx-auto max-w-5xl">
+  <div class="mx-auto max-w-5xl">
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-      {
-        focusData.map((item) => {
-          const logoLight = resolveLogo(item.logoLight || item.logo);
-          const logoDark = resolveLogo(item.logoDark || item.logoLight || item.logo);
-          const iconName = item.icon || 'lucide:activity';
-          const iconBg = item.iconBg || defaultIconBg;
-          const iconColor = item.iconColor || defaultIconColor;
-          const cardClass = 'group card-base flex min-h-28 w-full items-center p-6 sm:min-h-32 sm:p-7';
-
-          const cardContent = (
-            <div class="flex w-full items-center gap-5 sm:gap-6">
-              {logoLight ? (
-                <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
-                  <Logo
-                    srcLight={logoLight}
-                    srcDark={logoDark || logoLight}
-                    alt={`Logo for ${item.title}`}
-                    width={52}
-                    height={52}
-                  />
-                </div>
-              ) : (
-                <div
-                  class={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${iconBg} ${iconColor} shadow-xs sm:h-16 sm:w-16`}
-                >
-                  <Icon
-                    name={iconName}
-                    class="h-7 w-7"
-                  />
-                </div>
-              )}
-              <div class="min-w-0 grow text-left">
-                <span class="card-text-description mb-1 block text-xs font-semibold tracking-wider uppercase sm:text-sm">
-                  {item.label}
-                </span>
-                <h3 class="card-text-title card-hover-text-title flex items-center gap-2 text-lg leading-snug font-bold sm:text-xl">
-                  <span>{item.title}</span>
-                  {item.url && isExternal(item.url) && (
-                    <Icon
-                      name="lucide:external-link"
-                      class="h-4 w-4 opacity-50 transition-opacity group-hover:opacity-100"
-                    />
-                  )}
-                </h3>
-                {item.author && (
-                  <p class="card-text-description mt-1 text-sm sm:text-base">
-                    <span class="opacity-60">by </span>
-                    <span>{item.author}</span>
-                  </p>
-                )}
-              </div>
-            </div>
-          );
-
-          return item.url ? (
-            <a
-              href={item.url}
-              class={cardClass}
-              target={isExternal(item.url) ? '_blank' : undefined}
-              rel={isExternal(item.url) ? 'noopener noreferrer' : undefined}
-              data-astro-prefetch={!isExternal(item.url) ? '' : undefined}
-            >
-              {cardContent}
-            </a>
-          ) : (
-            <div class={cardClass}>
-              {cardContent}
-            </div>
-          );
-        })
-      }
+      {focusData.map((item) => <FocusCard {...item} />)}
     </div>
   </div>
 </section>

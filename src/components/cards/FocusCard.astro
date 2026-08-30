@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+
+import BaseCard from '@components/cards/BaseCard.astro';
+import Logo from '@components/images/Logo.astro';
+import { resolveLogo } from '@/scripts/logos';
+
+interface Props {
+  label: string;
+  title: string;
+  author?: string;
+  url?: string;
+  icon?: string;
+  iconBg?: string;
+  iconColor?: string;
+  logo?: string | ImageMetadata;
+  logoLight?: string | ImageMetadata;
+  logoDark?: string | ImageMetadata;
+  animation?: string;
+}
+
+const {
+  label,
+  title,
+  author,
+  url,
+  icon = 'lucide:activity',
+  iconBg = 'bg-pine-400/20 dark:bg-pine-600/20 border-pine-400/30 dark:border-pine-500/30',
+  iconColor = 'text-pine-600 dark:text-pine-300',
+  logo,
+  logoLight: propLogoLight,
+  logoDark: propLogoDark,
+  animation = 'smooth-reveal',
+} = Astro.props;
+
+const resolve = (val?: string | ImageMetadata) => (typeof val === 'string' ? resolveLogo(val) : val);
+const resolvedLogoLight = resolve(propLogoLight || logo);
+const resolvedLogoDark = resolve(propLogoDark || propLogoLight || logo);
+const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || targetUrl?.startsWith('https://');
+---
+
+<BaseCard
+  href={url}
+  animation={animation}
+  innerClass="flex min-h-28 w-full items-center p-6 sm:min-h-32 sm:p-7"
+  prefetch={!isExternal(url)}
+>
+  <div class="flex w-full items-center gap-5 sm:gap-6">
+    {
+      resolvedLogoLight ? (
+        <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-16 sm:w-16">
+          <Logo
+            srcLight={resolvedLogoLight}
+            srcDark={resolvedLogoDark || resolvedLogoLight}
+            alt={`Logo for ${title}`}
+            width={52}
+            height={52}
+          />
+        </div>
+      ) : (
+        <div
+          class={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border ${iconBg} ${iconColor} shadow-xs sm:h-16 sm:w-16`}
+        >
+          <Icon
+            name={icon}
+            class="h-7 w-7"
+          />
+        </div>
+      )
+    }
+
+    <div class="min-w-0 grow text-left">
+      <span class="card-text-description mb-1 block text-xs font-semibold tracking-wider uppercase sm:text-sm">
+        {label}
+      </span>
+      <h3
+        class="card-text-title card-hover-text-title flex items-center gap-2 text-lg leading-snug font-bold sm:text-xl"
+      >
+        <span>{title}</span>
+        {
+          url && isExternal(url) && (
+            <Icon
+              name="lucide:external-link"
+              class="h-4 w-4 opacity-50 transition-opacity group-hover:opacity-100"
+            />
+          )
+        }
+      </h3>
+      {
+        author && (
+          <p class="card-text-description mt-1 text-sm sm:text-base">
+            <span class="opacity-60">by </span>
+            <span>{author}</span>
+          </p>
+        )
+      }
+    </div>
+  </div>
+</BaseCard>
