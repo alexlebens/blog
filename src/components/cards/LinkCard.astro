@@ -14,14 +14,7 @@ interface Props {
   animation?: string;
 }
 
-const {
-  title,
-  description,
-  url,
-  logoLight,
-  logoDark,
-  animation = 'smooth-reveal',
-} = Astro.props;
+const { title, description, url, logoLight, logoDark, animation = 'smooth-reveal' } = Astro.props;
 
 const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || targetUrl?.startsWith('https://');
 ---
@@ -47,7 +40,9 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
       )
     }
     <div class="min-w-0 grow text-left">
-      <h3 class="card-text-title card-hover-text-title flex items-center gap-2 text-lg leading-snug font-bold sm:text-xl">
+      <h3
+        class="card-text-title card-hover-text-title flex items-center gap-2 text-lg leading-snug font-bold sm:text-xl"
+      >
         <span>{title}</span>
         {
           url && isExternal(url) && (
@@ -58,11 +53,7 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
           )
         }
       </h3>
-      {
-        description && (
-          <p class="card-text-description mt-1 text-sm sm:text-base">{description}</p>
-        )
-      }
+      {description && <p class="card-text-description mt-1 text-sm sm:text-base">{description}</p>}
     </div>
   </div>
 </BaseCard>

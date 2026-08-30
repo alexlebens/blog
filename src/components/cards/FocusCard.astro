@@ -47,6 +47,7 @@ const isExternal = (targetUrl?: string) => targetUrl?.startsWith('http://') || t
 <BaseCard
   href={url}
   animation={animation}
+  outerClass="w-full"
   innerClass="flex min-h-28 w-full items-center p-6 sm:min-h-32 sm:p-7"
   prefetch={!isExternal(url)}
 >
