@@ -1,30 +1,136 @@
 ---
-import type { HobbyEntry } from '@/types/data';
-import FeatureCard from '@components/cards/FeatureCard.astro';
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
 
+import HobbyCard from '@components/cards/HobbyCard.astro';
+import type { HobbyEntry } from '@/types/data';
 import hobbiesDataRaw from '@content/data/hobbies.json';
 
 const hobbiesData = hobbiesDataRaw as HobbyEntry[];
+
+const headerImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/header-images/*.{jpeg,jpg,png,webp}', {
+  eager: true,
+});
+const generalImages = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/*.{jpeg,jpg,png,webp}', {
+  eager: true,
+});
+
+function resolveImage(name?: string): ImageMetadata | undefined {
+  if (!name) return undefined;
+  for (const [path, mod] of Object.entries({ ...headerImages, ...generalImages })) {
+    if (path.endsWith(`/${name}`)) {
+      return mod.default;
+    }
+  }
+  return undefined;
+}
 ---
 
-<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+<section class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <!-- Desktop Animated Doodads -->
+  <!-- Camera -->
+  <div
+    class="smooth-reveal pointer-events-none absolute top-4 left-4 hidden opacity-35 xl:left-12 xl:block dark:opacity-20"
+  >
+    <Icon
+      name="lucide:camera"
+      class="hobby-animate-hover hobby-animate-hover-1 h-12 w-12 text-amber-500"
+    />
+  </div>
+
+  <!-- Mountain -->
+  <div
+    class="smooth-reveal pointer-events-none absolute top-28 left-8 hidden opacity-35 xl:left-24 xl:block dark:opacity-20"
+  >
+    <Icon
+      name="lucide:mountain"
+      class="hobby-animate-hover hobby-animate-hover-2 h-12 w-12 text-emerald-500"
+    />
+  </div>
+
+  <!-- Server -->
+  <div
+    class="smooth-reveal pointer-events-none absolute top-4 right-4 hidden opacity-35 xl:right-12 xl:block dark:opacity-20"
+  >
+    <Icon
+      name="lucide:server"
+      class="hobby-animate-hover hobby-animate-hover-3 h-12 w-12 text-sky-500"
+    />
+  </div>
+
+  <!-- Heading -->
   <div class="smooth-reveal mx-auto mb-10 max-w-2xl text-center">
+    <!-- Mobile Doodads -->
+    <div class="relative mx-auto mb-6 h-11 w-60 max-w-full xl:hidden">
+      <!-- Camera -->
+      <div class="absolute -top-1 left-2 scale-90 -rotate-6 opacity-50 dark:opacity-35">
+        <Icon
+          name="lucide:camera"
+          class="hobby-animate-hover hobby-animate-hover-1 h-8 w-8 text-amber-500"
+        />
+      </div>
+
+      <!-- Mountain -->
+      <div class="absolute top-2 left-[44%] scale-105 rotate-3 opacity-50 dark:opacity-35">
+        <Icon
+          name="lucide:mountain"
+          class="hobby-animate-hover hobby-animate-hover-2 h-8.5 w-8.5 text-emerald-500"
+        />
+      </div>
+
+      <!-- Server -->
+      <div class="absolute -top-1.5 right-3 scale-95 -rotate-3 opacity-50 dark:opacity-35">
+        <Icon
+          name="lucide:server"
+          class="hobby-animate-hover hobby-animate-hover-3 h-7.5 w-7.5 text-sky-500"
+        />
+      </div>
+    </div>
+
     <h2 class="card-text-header">Hobbies & Interests</h2>
     <p class="card-text-header-description mt-4">A few of the things I enjoy doing when I'm away from the keyboard.</p>
   </div>
 
+  <!-- Cards Grid -->
   <div class="smooth-reveal mx-auto max-w-5xl">
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
       {
         hobbiesData.map((item) => (
-          <FeatureCard
+          <HobbyCard
             title={item.title}
             description={item.description}
-            icon={item.icon}
             url={item.url}
+            image={resolveImage(item.image)}
           />
         ))
       }
     </div>
   </div>
 </section>
+
+<style>
+  @keyframes hobby-animate-hover {
+    from {
+      transform: translateY(12px) rotate(-3deg);
+    }
+    to {
+      transform: translateY(-12px) rotate(3deg);
+    }
+  }
+
+  .hobby-animate-hover {
+    animation: hobby-animate-hover ease-in-out infinite alternate;
+  }
+
+  .hobby-animate-hover-1 {
+    animation-duration: 5s;
+  }
+
+  .hobby-animate-hover-2 {
+    animation-duration: 6s;
+  }
+
+  .hobby-animate-hover-3 {
+    animation-duration: 5.5s;
+  }
+</style>

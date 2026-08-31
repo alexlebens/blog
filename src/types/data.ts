@@ -101,6 +101,7 @@ export interface HobbyEntry {
   description: string;
   icon?: string;
   url?: string;
+  image?: string;
 }
 
 export interface TravelEntry {

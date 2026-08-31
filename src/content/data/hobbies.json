@@ -2,16 +2,19 @@
   {
     "title": "Photography",
     "description": "Capturing landscapes and wildlife on my travels.",
-    "icon": "lucide:camera"
+    "icon": "lucide:camera",
+    "image": "antarctica-01.jpeg"
   },
   {
     "title": "Hiking",
     "description": "Exploring national parks and local trails.",
-    "icon": "lucide:mountain"
+    "icon": "lucide:mountain",
+    "image": "mt-roberts-hike-07.jpeg"
   },
   {
     "title": "Homelab",
     "description": "Self-hosting services and managing my own cloud.",
-    "icon": "lucide:server"
+    "icon": "lucide:server",
+    "image": "homelab.jpg"
   }
 ]
