@@ -5,6 +5,8 @@ import ico from 'sharp-ico';
 
 const faviconSrc = path.resolve('src/assets/images/favicon.png');
 
+export const prerender = true;
+
 export const GET: APIRoute = async () => {
   // Resize the image to multiple sizes
   const sizes = [16, 32];
