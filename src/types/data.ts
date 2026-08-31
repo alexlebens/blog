@@ -93,6 +93,8 @@ export interface GearItem {
 
 export interface GearEntry {
   category: string;
+  icon?: string;
+  color?: string;
   items: GearItem[];
 }
 
