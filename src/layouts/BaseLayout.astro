@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 import BaseHead from '@components/BaseHead.astro';
 import Footer from '@components/Footer.astro';
@@ -12,7 +13,7 @@ import { Global } from '@src/config';
 interface Props {
   title?: string;
   description?: string;
-  ogImage?: any;
+  ogImage?: ImageMetadata | string;
   lang?: string;
   structuredData?: object;
 }
@@ -96,12 +97,12 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
     <!-- Load Preline -->
     <script>
       import 'preline';
-      if (typeof (window as any).HSStaticMethods !== 'undefined') {
-        (window as any).HSStaticMethods.autoInit();
+      if (window.HSStaticMethods) {
+        window.HSStaticMethods.autoInit();
       }
       document.addEventListener('swup:page:view', () => {
-        if (typeof (window as any).HSStaticMethods !== 'undefined') {
-          (window as any).HSStaticMethods.autoInit();
+        if (window.HSStaticMethods) {
+          window.HSStaticMethods.autoInit();
         }
       });
     </script>
@@ -126,8 +127,8 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
 
     if (hasNewNodes) {
       animateContent();
-      if (typeof (window as any).HSStaticMethods !== 'undefined') {
-        (window as any).HSStaticMethods.autoInit();
+      if (window.HSStaticMethods) {
+        window.HSStaticMethods.autoInit();
       }
     }
   });
@@ -141,11 +142,11 @@ const normalizeTitle = !title ? Global.name : `${title} | ${Global.name}`;
     resetScroll();
     initPhotoSwipe();
     animateContent();
-    if (typeof (window as any).HSStaticMethods !== 'undefined') {
-      (window as any).HSStaticMethods.autoInit();
+    if (window.HSStaticMethods) {
+      window.HSStaticMethods.autoInit();
     }
-    if (typeof (window as any).rybbit === 'function') {
-      (window as any).rybbit('trackPageview');
+    if (window.rybbit) {
+      window.rybbit('trackPageview');
     }
   });
 </script>
