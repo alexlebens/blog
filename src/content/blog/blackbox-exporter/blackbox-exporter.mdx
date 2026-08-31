@@ -183,7 +183,6 @@ cache {
 
 And lastly a dashboard in Grafana. I started using [this dashboard](https://grafana.com/grafana/dashboards/13659-blackbox-exporter-http-prober/) as base and I made a few small tweaks. Because I use Grafana Operator I can define my dashboard as a CRD. I keep my dashboard jsons in a separate git repo, so I point the url at the raw data file. The resync and cache options are necessary to make sure it automatically keeps up to date if I push changes to that repo.
 
-<!-- prettier-ignore -->
 ```yaml
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
