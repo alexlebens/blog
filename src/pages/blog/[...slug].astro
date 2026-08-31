@@ -4,7 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 import { marked } from 'marked';
 import markedShiki from 'marked-shiki';
-import { createHighlighter } from 'shiki';
+import { bundledLanguages, createHighlighter } from 'shiki';
 
 import BaseLayout from '@layouts/BaseLayout.astro';
 import SocialShareButton from '@components/buttons/SocialShareButton.astro';
@@ -20,7 +20,7 @@ export async function getStaticPaths() {
   });
   const highlighter = await createHighlighter({
     themes: ['github-light', 'github-dark'],
-    langs: ['typescript', 'python', 'css', 'html', 'yaml', 'bash', 'json'],
+    langs: Object.keys(bundledLanguages),
   });
   const renderer = {
     image({ href, title, text }: { href: string; title: string | null; text: string }) {
