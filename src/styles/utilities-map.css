@@ -1,27 +1,31 @@
 @utility map-region-africa {
-  @apply fill-classic-turquoise dark:fill-pine-500;
+  @apply fill-[#a8c6bd] dark:fill-[#486359];
 }
 
-@utility map-region-eurasia-na {
-  @apply fill-classic-cobalt dark:fill-classic-ocean;
+@utility map-region-asia {
+  @apply fill-[#688e84] dark:fill-[#2a3c35];
 }
 
-@utility map-region-islands {
-  @apply fill-classic-bermuda dark:fill-classic-turquoise;
+@utility map-region-europe {
+  @apply fill-[#7fa398] dark:fill-[#374e45];
 }
 
-@utility map-region-oceania {
-  @apply fill-powder dark:fill-marine;
+@utility map-region-na {
+  @apply fill-[#769b91] dark:fill-[#32473f];
 }
 
 @utility map-region-sa {
-  @apply fill-slate-blue dark:fill-slate-blue;
+  @apply fill-[#92b2a8] dark:fill-[#435d54];
 }
 
-@utility map-region-antarctica {
-  @apply fill-olive-main dark:fill-sage-main;
+@utility map-region-oceania {
+  @apply fill-[#9dc0b6] dark:fill-[#527065];
 }
 
-@utility map-region-teal {
-  @apply fill-pine-400 dark:fill-pine-600;
+@utility map-region-greenland {
+  @apply fill-[#86aba1] dark:fill-[#6e9286];
+}
+
+@utility map-region-islands {
+  @apply fill-[#8eb2a8] dark:fill-[#5f8176];
 }
