@@ -1,3 +1,40 @@
+# [3.45.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.44.0...3.45.0) (2026-08-31)
+
+
+### Bug Fixes
+
+* add preline type ([f468533](https://gitea.alexlebens.dev/alexlebens/blog/commit/f46853303719b6923f9364376a1f89ce21c569cb))
+* generate path name ([b33eab1](https://gitea.alexlebens.dev/alexlebens/blog/commit/b33eab1e134644a8b77876cc86778b32fd2aaed3))
+* have optional image loading ([bb965e5](https://gitea.alexlebens.dev/alexlebens/blog/commit/bb965e5c1634451bc19a9989d66ef9004cf568bc))
+* lazy load the footer image ([f3b5252](https://gitea.alexlebens.dev/alexlebens/blog/commit/f3b5252e3c14bf14b8a0695ac69a349f5b356b98))
+* load preline without as is ([16ee4ca](https://gitea.alexlebens.dev/alexlebens/blog/commit/16ee4ca435d51eba62dc12ff4ff491347d4c6a4e))
+* prerender favicon ([871de0e](https://gitea.alexlebens.dev/alexlebens/blog/commit/871de0ef658da8c7d2750089a1473503d75ffabf))
+* reduce calls to weather service ([ea47c16](https://gitea.alexlebens.dev/alexlebens/blog/commit/ea47c16b6f8200a152c4e815bd1ae5cfb42e17a1))
+* remove unused references ([79551e7](https://gitea.alexlebens.dev/alexlebens/blog/commit/79551e76a12dfc483840626831e684263a23dcce))
+* type in file name ([81ac09b](https://gitea.alexlebens.dev/alexlebens/blog/commit/81ac09bc7ffd72e0d33505b10be8d904b81a0c8c))
+* type in title generation ([1c07c6b](https://gitea.alexlebens.dev/alexlebens/blog/commit/1c07c6becb8017ee7b1e6860384d35b85371ed8f))
+* typo in name ([cd20f67](https://gitea.alexlebens.dev/alexlebens/blog/commit/cd20f672742d07ff52b5880c7e6538c6e45ef8e4))
+* typo in type ([465f8e9](https://gitea.alexlebens.dev/alexlebens/blog/commit/465f8e931f700ac51a48cf87da2d36497135d480))
+* wrong comment ([48e562f](https://gitea.alexlebens.dev/alexlebens/blog/commit/48e562fc78aba922b22e7a9cfee2344b88433a57))
+
+
+### Features
+
+* add dodads to the map ([d07179d](https://gitea.alexlebens.dev/alexlebens/blog/commit/d07179dcc9f1216385eea4e019de0df33a98c8dd))
+* add hobby card for image on hobbies, add dodads as well ([b0db2b3](https://gitea.alexlebens.dev/alexlebens/blog/commit/b0db2b3a6c31d3a272016654fe96ea96a872384a))
+* add outline, strengthen shadow on map ([b9a1a19](https://gitea.alexlebens.dev/alexlebens/blog/commit/b9a1a19e44f897917123cb5fea412dd74b36453a))
+* adjust colors on the map, make them static ([ae443a4](https://gitea.alexlebens.dev/alexlebens/blog/commit/ae443a4516a6a26585f6e4d88877a5cebbc4d259))
+* adjust typograpghy, layout of the hover card ([e64270f](https://gitea.alexlebens.dev/alexlebens/blog/commit/e64270fcc3e2ba47b406bf6c66e3720bf773bd36))
+* format ([42b9865](https://gitea.alexlebens.dev/alexlebens/blog/commit/42b9865f2d2a4bb4b34671e13c275f82376b33c7))
+* format ([bcb5793](https://gitea.alexlebens.dev/alexlebens/blog/commit/bcb579379425dac1ce54fba10c1c3a4cf873f19a))
+* improve behavor of hover on map pins ([23a7d12](https://gitea.alexlebens.dev/alexlebens/blog/commit/23a7d1227500f6043df1240495ffd1e2d543d248))
+* remove unsued component ([fc22922](https://gitea.alexlebens.dev/alexlebens/blog/commit/fc22922b9bf1e49d7a7432e0c39b9b6edd920146))
+* rework the layout of gear section ([c2f19e9](https://gitea.alexlebens.dev/alexlebens/blog/commit/c2f19e990d2e3e6f5de7a0a161439014d6e2c83a))
+* syntax highlight all bundledLanguages ([25c947e](https://gitea.alexlebens.dev/alexlebens/blog/commit/25c947e5443af6b4dc1e4b9f0800a437f575260f))
+* update feature cards to allow more configuration, outline of icon ([91cadb5](https://gitea.alexlebens.dev/alexlebens/blog/commit/91cadb5d7d784e8994799edefd240b758ba51b48))
+* update phone ([14e6347](https://gitea.alexlebens.dev/alexlebens/blog/commit/14e6347b92203c3682318d4773697e63dd87d712))
+* use feature card for hobbies ([971bc54](https://gitea.alexlebens.dev/alexlebens/blog/commit/971bc54e333b8a1d4793ae34b7b659d0f67d9fa8))
+
 # [3.44.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.43.0...3.44.0) (2026-08-30)
 
 
