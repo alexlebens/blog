@@ -19,10 +19,9 @@ const gearData = gearDataRaw as GearEntry[];
       {
         gearData.map((item) => (
           <div class="card-base flex h-full flex-col p-6">
-            <!-- Category Header with Icon Badge -->
             <div class="mb-5 flex items-center gap-3">
               {item.icon && (
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg border border-pine-200/50 bg-pine-50 dark:border-pine-800/50 dark:bg-pine-900/60">
+                <div class="border-pine-200/50 bg-pine-50 dark:border-pine-800/50 dark:bg-pine-900/60 flex h-10 w-10 items-center justify-center rounded-lg border">
                   <Icon
                     name={item.icon}
                     class={`h-5 w-5 ${item.color || 'text-primary'}`}
@@ -31,9 +30,7 @@ const gearData = gearDataRaw as GearEntry[];
               )}
               <div>
                 <h3 class="card-text-title text-base font-bold">{item.category}</h3>
-                <p class="text-pine-600/70 dark:text-pine-400/60 text-xs font-medium">
-                  {item.items.length} items
-                </p>
+                <p class="text-pine-600/70 dark:text-pine-400/60 text-xs font-medium">{item.items.length} items</p>
               </div>
             </div>
             <div class="flex flex-1 flex-col gap-2.5">
@@ -43,9 +40,9 @@ const gearData = gearDataRaw as GearEntry[];
                     href={gear.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="group/gear flex items-center justify-between rounded-lg border border-pine-200/40 bg-pine-50/40 px-3.5 py-2.5 transition-colors duration-200 hover:border-pine-300 hover:bg-pine-100/70 hover:shadow-sm dark:border-pine-800/40 dark:bg-pine-950/40 dark:hover:border-pine-700 dark:hover:bg-pine-900/60"
+                    class="group/gear border-pine-200/40 bg-pine-50/40 hover:border-pine-300 hover:bg-pine-100/70 dark:border-pine-800/40 dark:bg-pine-950/40 dark:hover:border-pine-700 dark:hover:bg-pine-900/60 flex items-center justify-between rounded-lg border px-3.5 py-2.5 transition-colors duration-200 hover:shadow-sm"
                   >
-                    <span class="text-primary text-sm font-medium transition-colors group-hover/gear:text-main">
+                    <span class="text-primary group-hover/gear:text-main text-sm font-medium transition-colors">
                       {gear.name}
                     </span>
                     <Icon
@@ -54,10 +51,10 @@ const gearData = gearDataRaw as GearEntry[];
                     />
                   </a>
                 ) : (
-                  <div class="flex items-center rounded-lg border border-pine-200/30 bg-pine-50/30 px-3.5 py-2.5 text-sm font-medium text-primary dark:border-pine-800/30 dark:bg-pine-950/30">
+                  <div class="border-pine-200/30 bg-pine-50/30 text-primary dark:border-pine-800/30 dark:bg-pine-950/30 flex items-center rounded-lg border px-3.5 py-2.5 text-sm font-medium">
                     <span>{gear.name}</span>
                   </div>
-                ),
+                )
               )}
             </div>
           </div>
