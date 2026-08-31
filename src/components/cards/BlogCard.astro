@@ -28,14 +28,20 @@ const imageFit = post.data.imageFit || 'cover';
       imageFit === 'contain' && 'bg-pine-300 dark:bg-pine-900',
     ]}
   >
-    <Image
-      class:list={['h-64 w-full rounded-lg', imageFit === 'contain' ? 'object-contain p-4' : 'object-cover']}
-      src={post.data.image!}
-      alt={post.data.imageAlt || post.data.title}
-      draggable="false"
-      loading="lazy"
-      format="webp"
-    />
+    {
+      post.data.image ? (
+        <Image
+          class:list={['h-64 w-full rounded-lg', imageFit === 'contain' ? 'object-contain p-4' : 'object-cover']}
+          src={post.data.image}
+          alt={post.data.imageAlt || post.data.title}
+          draggable="false"
+          loading="lazy"
+          format="webp"
+        />
+      ) : (
+        <div class="bg-pine-200 dark:bg-pine-800 flex h-64 w-full items-center justify-center rounded-lg" />
+      )
+    }
   </div>
   <div class="mx-1 mt-3 mb-1 flex flex-1 flex-col md:px-2">
     <div class="mb-4 flex flex-row items-center">

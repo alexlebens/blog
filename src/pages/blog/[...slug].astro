@@ -103,14 +103,22 @@ const { post, global, content } = Astro.props;
   <section class="mx-auto max-w-6xl px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-12">
     <div class="smooth-reveal relative w-full">
       <div class="mt-4 rounded-2xl sm:mt-0">
-        <Image
-          class="max-h-150 w-full rounded-2xl object-cover sm:rounded-b-none"
-          src={post.data.image!}
-          alt={post.data.imageAlt || post.data.title}
-          draggable="false"
-          format="webp"
-          loading="lazy"
-        />
+        {
+          post.data.image ? (
+            <Image
+              class="max-h-150 w-full rounded-2xl object-cover sm:rounded-b-none"
+              src={post.data.image}
+              alt={post.data.imageAlt || post.data.title}
+              draggable="false"
+              format="webp"
+              loading="lazy"
+            />
+          ) : (
+            <div class="bg-pine-200 dark:bg-pine-800 flex min-h-64 w-full items-center justify-center rounded-2xl sm:rounded-b-none">
+              <span class="text-secondary text-lg">No image available</span>
+            </div>
+          )
+        }
         <div class="sm:bg-background-card rounded-b-2xl px-0 py-6 sm:px-6 md:px-10 lg:px-14">
           <div class="mt-4 text-center sm:text-left">
             <h2 class="card-text-header block">
