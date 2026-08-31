@@ -46,12 +46,13 @@ async function getFiveDayForecast(latitude: string, longitude: string, timezone:
   }
 
   const forecastDays = data.daily.time.slice(0, 5).map((date: string, index: number): DayForecast => {
+    const weatherInfo = getWeatherInfo(data.daily.weather_code[index]);
     return {
       date,
       temp: Math.round(data.daily.temperature_2m_max[index]),
       code: data.daily.weather_code[index],
-      label: getWeatherInfo(data.daily.weather_code[index]).label,
-      icon: getWeatherInfo(data.daily.weather_code[index]).icon,
+      label: weatherInfo.label,
+      icon: weatherInfo.icon,
       dayName: getDayName(date),
     };
   });
