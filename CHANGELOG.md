@@ -1,3 +1,20 @@
+# [3.46.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.45.0...3.46.0) (2026-09-01)
+
+
+### Bug Fixes
+
+* **deps:** sync bun.lock and add src/icons/.gitkeep ([4f9ce0f](https://gitea.alexlebens.dev/alexlebens/blog/commit/4f9ce0f8b88eb6665ddf74e40a9535799d75051a))
+* **deps:** update astro monorepo ([e682297](https://gitea.alexlebens.dev/alexlebens/blog/commit/e682297b4f7198b0674dbe095cb95fa70beae6dd))
+* **deps:** update astro monorepo ([172e99b](https://gitea.alexlebens.dev/alexlebens/blog/commit/172e99b29fdb5eacb699594284aed7f3e0fbb588))
+* **deps:** update dependency @iconify-json/lucide to v1.2.128 ([819d6d5](https://gitea.alexlebens.dev/alexlebens/blog/commit/819d6d59daa1090c677c8390966b5be2a854bff1))
+
+
+### Features
+
+* add portrait image ([0965b65](https://gitea.alexlebens.dev/alexlebens/blog/commit/0965b65c260eb2178a830c6b03d9dd525c6da824))
+* rebase ([8c87609](https://gitea.alexlebens.dev/alexlebens/blog/commit/8c87609547eea2dc295c388984521faa8bb7253a))
+* update homelab image ([917b084](https://gitea.alexlebens.dev/alexlebens/blog/commit/917b084e354bbd4ec410e17ed8156c55e99686c3))
+
 # [3.45.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.44.0...3.45.0) (2026-08-31)
 
 
