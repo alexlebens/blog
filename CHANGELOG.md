@@ -1,3 +1,11 @@
+# [3.47.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.46.0...3.47.0) (2026-09-01)
+
+
+### Features
+
+* add state fair post ([22d0527](https://gitea.alexlebens.dev/alexlebens/blog/commit/22d0527e17b2f952da8169ecda5277d506d74463))
+* compress images ([fc950ca](https://gitea.alexlebens.dev/alexlebens/blog/commit/fc950ca210c36c40de3ba4a846281b84077bf86e))
+
 # [3.46.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.45.0...3.46.0) (2026-09-01)
 
 
