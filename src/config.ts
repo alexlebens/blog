@@ -97,6 +97,7 @@ export const HeaderPostcards: PostcardConfig[] = [
   { image: 'skagway-01.jpeg', tag: 'TRAVEL', location: 'Skagway, Alaska', number: '#30' },
   { image: 'skagway-05.jpeg', tag: 'TRAVEL', location: 'Skagway, Alaska', number: '#31' },
   { image: 'stanley-park-01.jpeg', tag: 'TRAVEL', location: 'Stanley Park, Vancouver', number: '#32' },
+  { image: 'state-fair-2026.jpg', tag: 'MINNESOTA', location: 'St Paul, Minnesota', number: '#33' },
 ];
 
 export const PortraitPostcards: PostcardConfig[] = [
