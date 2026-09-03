@@ -17,7 +17,7 @@ FROM build-deps AS build
 COPY . .
 RUN bun run build
 
-FROM ${REGISTRY}/bun:1.3.14-alpine3.22@sha256:b169efde3cf30151d66f3d7988cad69b4d08833cc4cfaeca7da6bda2bd0a89b3 AS runtime
+FROM ${REGISTRY}/bun:1.3.14-alpine3.22@sha256:1ee89037ca11fff0e3eb4537b8000aec467fe07004b4c1b9e1b1e21ff03ac834 AS runtime
 WORKDIR /app
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=build /app/dist /app/dist
