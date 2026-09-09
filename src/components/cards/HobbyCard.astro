@@ -21,20 +21,18 @@ const { title, description, url, image, imageAlt } = Astro.props;
   outerClass="group flex h-full w-full flex-col"
   innerClass="flex h-full flex-col p-3 sm:p-3.5"
 >
-  {
-    image && (
-      <div class="relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-lg">
-        <Image
-          class="h-full w-full object-cover"
-          src={image}
-          alt={imageAlt || title}
-          draggable="false"
-          loading="lazy"
-          format="webp"
-        />
-      </div>
-    )
-  }
+  {image && (
+    <div class="relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-lg">
+      <Image
+        class="h-full w-full object-cover"
+        src={image}
+        alt={imageAlt || title}
+        draggable="false"
+        loading="lazy"
+        format="webp"
+      />
+    </div>
+  )}
   <div class="mx-1 mt-3.5 mb-1 flex flex-1 flex-col px-1">
     <h3 class="card-text-title card-hover-text-title text-xl leading-snug font-bold">{title}</h3>
     <p class="card-text-description mt-2 text-sm leading-relaxed">{description}</p>

@@ -12,15 +12,13 @@ const { postcards, variant = 'landscape' } = Astro.props;
 ---
 
 <postcard-stack class="no-js-fallback relative flex h-full w-full items-center justify-center">
-  {
-    postcards.map((img, index) => (
-      <PostcardCard
-        {...img}
-        variant={variant}
-        index={index}
-      />
-    ))
-  }
+  {postcards.map((img, index) => (
+    <PostcardCard
+      {...img}
+      variant={variant}
+      index={index}
+    />
+  ))}
 </postcard-stack>
 
 <style>

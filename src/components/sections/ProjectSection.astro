@@ -14,16 +14,14 @@ const projects = (projectsDataRaw as ProjectEntry[]).sort((a, b) => {
 <section class:list={['flex flex-col gap-y-8', Astro.props.className]}>
   <h3 class="smooth-reveal card-text-header relative flex w-full items-center gap-3 pb-5">Projects</h3>
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8 print:flex print:flex-col">
-    {
-      projects.map((project) => (
-        <HighlightCard
-          title={project.name}
-          description={project.description}
-          url={project.source}
-          highlights={project.highlights}
-          visitSource={true}
-        />
-      ))
-    }
+    {projects.map((project) => (
+      <HighlightCard
+        title={project.name}
+        description={project.description}
+        url={project.source}
+        highlights={project.highlights}
+        visitSource={true}
+      />
+    ))}
   </div>
 </section>

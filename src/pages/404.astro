@@ -18,14 +18,10 @@ import { Global, getSEO } from '@src/config';
             Not Found
           </h1>
         </div>
-        <h1
-          class="smooth-reveal text-highlight mt-30 text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl"
-        >
+        <h1 class="smooth-reveal text-highlight mt-30 text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
           Page Not Found:
         </h1>
-        <h1 class="smooth-reveal card-text-header mt-8 mb-30">
-          {Astro.url.pathname.replace(/^\/|\/$/g, '')}
-        </h1>
+        <h1 class="smooth-reveal card-text-header mt-8 mb-30">{Astro.url.pathname.replace(/^\/|\/$/g, '')}</h1>
         <div class="smooth-reveal card-base mx-auto mt-16 max-w-md p-6">
           <h3 class="card-text-title text-sm tracking-wider uppercase">Did you know?</h3>
           <p

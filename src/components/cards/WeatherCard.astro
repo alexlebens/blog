@@ -16,9 +16,7 @@ const { dayName, label, icon, temp } = Astro.props;
   innerClass="w-32 sm:w-40"
 >
   <div class="fade-in p-5 text-center">
-    <span class="card-text-description block text-xs font-bold tracking-widest uppercase">
-      {dayName}
-    </span>
+    <span class="card-text-description block text-xs font-bold tracking-widest uppercase">{dayName}</span>
     <div class="my-2 flex justify-center">
       <img
         src={`https://openweathermap.org/img/wn/${icon}@2x.png`}
@@ -27,12 +25,8 @@ const { dayName, label, icon, temp } = Astro.props;
       />
     </div>
     <div class="mt-2">
-      <span class="card-text-title card-hover-text-title block text-2xl">
-        {temp}°F
-      </span>
-      <span class="card-text-description mt-1 block text-xs capitalize">
-        {label}
-      </span>
+      <span class="card-text-title card-hover-text-title block text-2xl">{temp}°F</span>
+      <span class="card-text-description mt-1 block text-xs capitalize">{label}</span>
     </div>
   </div>
 </BaseCard>

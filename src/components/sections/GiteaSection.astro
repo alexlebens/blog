@@ -113,22 +113,18 @@ const { title, description, url } = Astro.props;
   </div>
   <!-- Heading -->
   <div class="smooth-reveal-2 mx-auto mt-5 max-w-xl text-center">
-    <h1 class="card-text-header block">
-      {title}
-    </h1>
+    <h1 class="card-text-header block">{title}</h1>
   </div>
   <!-- Sub-heading -->
   <div class="smooth-reveal-2 mx-auto mt-5 max-w-3xl text-center">
     {description && <p class="card-text-header-description">{description}</p>}
   </div>
   <!-- Gitea Button -->
-  {
-    url && (
-      <div class="smooth-reveal-2 mt-8 flex justify-center gap-3">
-        <GiteaButton url={url} />
-      </div>
-    )
-  }
+  {url && (
+    <div class="smooth-reveal-2 mt-8 flex justify-center gap-3">
+      <GiteaButton url={url} />
+    </div>
+  )}
 </section>
 
 <style>

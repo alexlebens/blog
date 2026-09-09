@@ -54,13 +54,11 @@ const recentPosts = posts.slice(0, 3);
         </div>
       </div>
       <div class="flex flex-wrap justify-center gap-4 lg:gap-6">
-        {
-          Array.from({ length: 5 }).map((_, index) => (
-            <div
-              class={`card-base h-44 w-32 animate-pulse bg-neutral-200 sm:w-40 dark:bg-neutral-800 ${index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}`}
-            />
-          ))
-        }
+        {Array.from({ length: 5 }).map((_, index) => (
+          <div
+            class={`card-base h-44 w-32 animate-pulse bg-neutral-200 sm:w-40 dark:bg-neutral-800 ${index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}`}
+          />
+        ))}
       </div>
     </div>
   </WeatherSection>

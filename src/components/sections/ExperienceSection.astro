@@ -15,149 +15,147 @@ const experiences = (experienceDataRaw as ExperienceEntry[]).sort((a, b) => {
 <section class:list={['flex flex-col gap-8', Astro.props.className]}>
   <h3 class="smooth-reveal card-text-header relative flex w-full items-center gap-3 pb-10">Experience</h3>
   <ul class="flex w-full flex-col gap-8">
-    {
-      experiences.map((experience, index: number) => {
-        const startYear = new Date(experience.startDate).getFullYear();
-        const endYear = experience.endDate != null ? new Date(experience.endDate).getFullYear() : 'Present';
+    {experiences.map((experience, index: number) => {
+      const startYear = new Date(experience.startDate).getFullYear();
+      const endYear = experience.endDate != null ? new Date(experience.endDate).getFullYear() : 'Present';
 
-        return (
-          <li class="smooth-reveal card-base-hidden -mx-4 flex gap-x-4 px-4 py-4 md:-mx-8 md:px-8 md:py-6">
-            <div class="w-28 shrink-0 pt-1 text-end md:w-32">
-              <header class="text-header text-sm font-semibold md:text-base">
-                <time
-                  datetime={experience.startDate}
-                  data-title={experience.startDate}
-                >
-                  {startYear}
-                </time>{' '}
-                -{' '}
-                <time
-                  datetime={experience.endDate}
-                  data-title={experience.endDate}
-                >
-                  {endYear}
-                </time>
-              </header>
+      return (
+        <li class="smooth-reveal card-base-hidden -mx-4 flex gap-x-4 px-4 py-4 md:-mx-8 md:px-8 md:py-6">
+          <div class="w-28 shrink-0 pt-1 text-end md:w-32">
+            <header class="text-header text-sm font-semibold md:text-base">
+              <time
+                datetime={experience.startDate}
+                data-title={experience.startDate}
+              >
+                {startYear}
+              </time>{' '}
+              -{' '}
+              <time
+                datetime={experience.endDate}
+                data-title={experience.endDate}
+              >
+                {endYear}
+              </time>
+            </header>
+          </div>
+          <div class="after:bg-divider relative after:absolute after:inset-s-3.5 after:top-6 after:-bottom-2 after:w-px after:translate-x-[-0.5px] last:after:hidden md:after:-bottom-4">
+            <div class="relative z-10 flex size-7 items-center justify-center">
+              <div class="bg-active size-2 rounded-full" />
             </div>
-            <div class="after:bg-divider relative after:absolute after:inset-s-3.5 after:top-6 after:-bottom-2 after:w-px after:translate-x-[-0.5px] last:after:hidden md:after:-bottom-4">
-              <div class="relative z-10 flex size-7 items-center justify-center">
-                <div class="bg-active size-2 rounded-full" />
+          </div>
+          <div class="grow pt-0.5">
+            <h3>
+              <div
+                class="inline-flex items-center text-2xl leading-tight font-semibold"
+                aria-label="{position} - {company}"
+              >
+                <span class="text-header">
+                  {experience.position} <span>@</span>
+                  {experience.url ? (
+                    <a
+                      class="hover:text-main"
+                      href={experience.url}
+                      title={`View ${experience.name}`}
+                      target="_blank"
+                    >
+                      {experience.name}
+                    </a>
+                  ) : (
+                    <span>{experience.name}</span>
+                  )}
+                </span>
               </div>
-            </div>
-            <div class="grow pt-0.5">
-              <h3>
-                <div
-                  class="inline-flex items-center text-2xl leading-tight font-semibold"
-                  aria-label="{position} - {company}"
-                >
-                  <span class="text-header">
-                    {experience.position} <span>@</span>
-                    {experience.url ? (
-                      <a
-                        class="hover:text-main"
-                        href={experience.url}
-                        title={`View ${experience.name}`}
-                        target="_blank"
-                      >
-                        {experience.name}
-                      </a>
-                    ) : (
-                      <span>{experience.name}</span>
-                    )}
-                  </span>
-                </div>
-              </h3>
-              {(experience.location || experience.location_type) && (
-                <div class="text-secondary text-sm">
-                  {experience.location} {experience.location && experience.location_type && '-'}{' '}
-                  {experience.location_type}
+            </h3>
+            {(experience.location || experience.location_type) && (
+              <div class="text-secondary text-sm">
+                {experience.location} {experience.location && experience.location_type && '-'}{' '}
+                {experience.location_type}
+              </div>
+            )}
+            <div class="text-md mt-4 flex flex-col">
+              {experience.summary && (
+                <div class="mb-4 flex flex-col gap-1">
+                  <h4 class="text-header font-semibold">Summary:</h4>
+                  <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
+                    <li class="marker:text-main">{experience.summary}</li>
+                  </ul>
                 </div>
               )}
-              <div class="text-md mt-4 flex flex-col">
-                {experience.summary && (
-                  <div class="mb-4 flex flex-col gap-1">
-                    <h4 class="text-header font-semibold">Summary:</h4>
-                    <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
-                      <li class="marker:text-main">{experience.summary}</li>
-                    </ul>
-                  </div>
-                )}
-                {(experience.responsibilities || experience.achievements) && (
-                  <>
-                    <div
-                      id={`hs-show-hide-collapse-heading-${index}`}
-                      class="hs-collapse hidden w-full overflow-hidden transition-[height] duration-500"
-                    >
-                      <div class="relative flex flex-col gap-4 pb-4">
-                        {experience.responsibilities && (
-                          <div class="flex flex-col gap-1">
-                            <h4 class="text-header font-semibold">Responsibilities:</h4>
-                            <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
-                              {experience.responsibilities.map((responsibility) => (
-                                <li class="marker:text-main">{responsibility}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                        {experience.achievements && (
-                          <div class="flex flex-col gap-1">
-                            <h4 class="text-header font-semibold">Achievements:</h4>
-                            <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
-                              {experience.achievements.map((achievement) => (
-                                <li class="marker:text-main">{achievement}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
+              {(experience.responsibilities || experience.achievements) && (
+                <>
+                  <div
+                    id={`hs-show-hide-collapse-heading-${index}`}
+                    class="hs-collapse hidden w-full overflow-hidden transition-[height] duration-500"
+                  >
+                    <div class="relative flex flex-col gap-4 pb-4">
+                      {experience.responsibilities && (
+                        <div class="flex flex-col gap-1">
+                          <h4 class="text-header font-semibold">Responsibilities:</h4>
+                          <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
+                            {experience.responsibilities.map((responsibility) => (
+                              <li class="marker:text-main">{responsibility}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {experience.achievements && (
+                        <div class="flex flex-col gap-1">
+                          <h4 class="text-header font-semibold">Achievements:</h4>
+                          <ul class="text-primary flex list-disc flex-col gap-2 [&>li]:ml-4">
+                            {experience.achievements.map((achievement) => (
+                              <li class="marker:text-main">{achievement}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </div>
-                    <p class="mb-4">
-                      <button
-                        type="button"
-                        class="hs-collapse-toggle text-primary hover:text-primary-hover inline-flex items-center gap-x-1 rounded-lg text-sm disabled:pointer-events-none disabled:opacity-50"
-                        id={`hs-show-hide-collapse-${index}`}
-                        aria-expanded="false"
-                        aria-controls={`hs-show-hide-collapse-heading-${index}`}
-                        data-hs-collapse={`#hs-show-hide-collapse-heading-${index}`}
-                      >
-                        <span class="hs-collapse-open:hidden">Read more</span>
-                        <span class="hs-collapse-open:block hidden">Read less</span>
+                  </div>
+                  <p class="mb-4">
+                    <button
+                      type="button"
+                      class="hs-collapse-toggle text-primary hover:text-primary-hover inline-flex items-center gap-x-1 rounded-lg text-sm disabled:pointer-events-none disabled:opacity-50"
+                      id={`hs-show-hide-collapse-${index}`}
+                      aria-expanded="false"
+                      aria-controls={`hs-show-hide-collapse-heading-${index}`}
+                      data-hs-collapse={`#hs-show-hide-collapse-heading-${index}`}
+                    >
+                      <span class="hs-collapse-open:hidden">Read more</span>
+                      <span class="hs-collapse-open:block hidden">Read less</span>
+                      <Icon
+                        name="lucide:chevron-down"
+                        class="hs-collapse-open:rotate-180 size-4 shrink-0"
+                      />
+                    </button>
+                  </p>
+                </>
+              )}
+              <ul
+                class="flex flex-wrap gap-2 print:hidden"
+                aria-label="Technologies used"
+              >
+                {experience.skills &&
+                  experience.skills.map((skill) => {
+                    const iconName = skill.toLowerCase();
+                    const skillName = skill
+                      .split(':')[1]
+                      .replace(/^language-/, '')
+                      .replace(/-/g, ' ')
+                      .replace(/\b\w/g, (l) => l.toUpperCase());
+                    return (
+                      <li class="bg-theme-primary/20 dark:bg-theme-secondary/20 border-theme-primary/20 dark:border-theme-secondary/20 flex items-center gap-1 rounded-md border border-solid px-2 py-0.5 text-xs text-neutral-800 dark:text-neutral-200">
                         <Icon
-                          name="lucide:chevron-down"
-                          class="hs-collapse-open:rotate-180 size-4 shrink-0"
-                        />
-                      </button>
-                    </p>
-                  </>
-                )}
-                <ul
-                  class="flex flex-wrap gap-2 print:hidden"
-                  aria-label="Technologies used"
-                >
-                  {experience.skills &&
-                    experience.skills.map((skill) => {
-                      const iconName = skill.toLowerCase();
-                      const skillName = skill
-                        .split(':')[1]
-                        .replace(/^language-/, '')
-                        .replace(/-/g, ' ')
-                        .replace(/\b\w/g, (l) => l.toUpperCase());
-                      return (
-                        <li class="bg-theme-primary/20 dark:bg-theme-secondary/20 border-theme-primary/20 dark:border-theme-secondary/20 flex items-center gap-1 rounded-md border border-solid px-2 py-0.5 text-xs text-neutral-800 dark:text-neutral-200">
-                          <Icon
-                            name={`${iconName}`}
-                            class="h-4 w-4"
-                          />{' '}
-                          <span>{skillName}</span>
-                        </li>
-                      );
-                    })}
-                </ul>
-              </div>
+                          name={`${iconName}`}
+                          class="h-4 w-4"
+                        />{' '}
+                        <span>{skillName}</span>
+                      </li>
+                    );
+                  })}
+              </ul>
             </div>
-          </li>
-        );
-      })
-    }
+          </div>
+        </li>
+      );
+    })}
   </ul>
 </section>

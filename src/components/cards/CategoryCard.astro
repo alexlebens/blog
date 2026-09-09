@@ -31,25 +31,19 @@ const targetUrl = url || (slug ? `/categories/${slug}/` : '#');
   <div class="relative grow overflow-hidden">
     <div class={`absolute inset-1 flex flex-col p-3 md:p-4 lg:p-5 ${size === 'normal' ? 'mask-fade-edges' : ''}`}>
       <div class="mb-4 flex shrink-0 flex-row items-center">
-        {
-          logoLight && (
-            <div class="card-hover-icon-scale mr-3">
-              <Logo
-                srcLight={logoLight}
-                srcDark={logoDark || logoLight}
-                alt={`Logo of ${title}`}
-              />
-            </div>
-          )
-        }
-        <h3 class="card-text-title-major card-hover-text-title whitespace-nowrap">
-          {title}
-        </h3>
+        {logoLight && (
+          <div class="card-hover-icon-scale mr-3">
+            <Logo
+              srcLight={logoLight}
+              srcDark={logoDark || logoLight}
+              alt={`Logo of ${title}`}
+            />
+          </div>
+        )}
+        <h3 class="card-text-title-major card-hover-text-title whitespace-nowrap">{title}</h3>
       </div>
       <div class={size === 'normal' ? 'overflow-hidden' : ''}>
-        <p class={`card-text-description ${size === 'normal' ? 'line-clamp-3' : 'mb-4'}`}>
-          {description}
-        </p>
+        <p class={`card-text-description ${size === 'normal' ? 'line-clamp-3' : 'mb-4'}`}>{description}</p>
       </div>
       <div class="card-text-description mt-auto flex shrink-0 items-center justify-between pt-1 text-xs md:pt-2">
         <span class="inline-flex items-center">
@@ -64,9 +58,7 @@ const targetUrl = url || (slug ? `/categories/${slug}/` : '#');
             name="lucide:clock"
             class="mr-1 h-4 w-4"
           />
-          <span>
-            {publishDate}
-          </span>
+          <span>{publishDate}</span>
         </div>
       </div>
     </div>

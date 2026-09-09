@@ -31,21 +31,19 @@ const innerClasses = [baseClass, innerClass].filter(Boolean).join(' ');
 ---
 
 <div class={outerClasses}>
-  {
-    href ? (
-      <a
-        href={href}
-        class={innerClasses}
-        target={openInNewTab}
-        rel={linkRel}
-        {...(shouldPrefetch ? { 'data-astro-prefetch': '' } : {})}
-      >
-        <slot />
-      </a>
-    ) : (
-      <div class={innerClasses}>
-        <slot />
-      </div>
-    )
-  }
+  {href ? (
+    <a
+      href={href}
+      class={innerClasses}
+      target={openInNewTab}
+      rel={linkRel}
+      {...(shouldPrefetch ? { 'data-astro-prefetch': '' } : {})}
+    >
+      <slot />
+    </a>
+  ) : (
+    <div class={innerClasses}>
+      <slot />
+    </div>
+  )}
 </div>

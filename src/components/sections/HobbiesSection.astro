@@ -29,9 +29,7 @@ function resolveImage(name?: string): ImageMetadata | undefined {
 <section class="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
   <!-- Desktop Animated Doodads -->
   <!-- Camera -->
-  <div
-    class="smooth-reveal pointer-events-none absolute top-4 left-4 hidden opacity-35 xl:left-12 xl:block dark:opacity-20"
-  >
+  <div class="smooth-reveal pointer-events-none absolute top-4 left-4 hidden opacity-35 xl:left-12 xl:block dark:opacity-20">
     <Icon
       name="lucide:camera"
       class="hobby-animate-hover hobby-animate-hover-1 h-12 w-12 text-amber-500"
@@ -39,9 +37,7 @@ function resolveImage(name?: string): ImageMetadata | undefined {
   </div>
 
   <!-- Mountain -->
-  <div
-    class="smooth-reveal pointer-events-none absolute top-28 left-8 hidden opacity-35 xl:left-24 xl:block dark:opacity-20"
-  >
+  <div class="smooth-reveal pointer-events-none absolute top-28 left-8 hidden opacity-35 xl:left-24 xl:block dark:opacity-20">
     <Icon
       name="lucide:mountain"
       class="hobby-animate-hover hobby-animate-hover-2 h-12 w-12 text-emerald-500"
@@ -49,9 +45,7 @@ function resolveImage(name?: string): ImageMetadata | undefined {
   </div>
 
   <!-- Server -->
-  <div
-    class="smooth-reveal pointer-events-none absolute top-4 right-4 hidden opacity-35 xl:right-12 xl:block dark:opacity-20"
-  >
+  <div class="smooth-reveal pointer-events-none absolute top-4 right-4 hidden opacity-35 xl:right-12 xl:block dark:opacity-20">
     <Icon
       name="lucide:server"
       class="hobby-animate-hover hobby-animate-hover-3 h-12 w-12 text-sky-500"
@@ -94,16 +88,14 @@ function resolveImage(name?: string): ImageMetadata | undefined {
   <!-- Cards Grid -->
   <div class="smooth-reveal mx-auto max-w-5xl">
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
-      {
-        hobbiesData.map((item) => (
-          <HobbyCard
-            title={item.title}
-            description={item.description}
-            url={item.url}
-            image={resolveImage(item.image)}
-          />
-        ))
-      }
+      {hobbiesData.map((item) => (
+        <HobbyCard
+          title={item.title}
+          description={item.description}
+          url={item.url}
+          image={resolveImage(item.image)}
+        />
+      ))}
     </div>
   </div>
 </section>

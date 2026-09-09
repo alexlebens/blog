@@ -15,7 +15,9 @@ const focusData = focusDataRaw as FocusEntry[];
 
   <div class="mx-auto max-w-6xl">
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-      {focusData.map((item) => <FocusCard {...item} />)}
+      {focusData.map((item) => (
+        <FocusCard {...item} />
+      ))}
     </div>
   </div>
 </section>

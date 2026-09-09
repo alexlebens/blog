@@ -27,31 +27,27 @@ const visitClass = visitSource ? 'card-hover-text-gitea' : 'card-hover-text-titl
 >
   <div class="w-full p-4 md:p-10">
     <div class="mb-4 flex items-center">
-      {
-        logoLight && (
-          <div class="card-hover-icon-scale mr-5">
-            <Logo
-              srcLight={logoLight}
-              srcDark={logoDark || logoLight}
-              alt={`Logo of ${title}`}
-            />
-          </div>
-        )
-      }
+      {logoLight && (
+        <div class="card-hover-icon-scale mr-5">
+          <Logo
+            srcLight={logoLight}
+            srcDark={logoDark || logoLight}
+            alt={`Logo of ${title}`}
+          />
+        </div>
+      )}
       <div class="grow text-left">
         <span class="card-text-title block text-lg">{title}</span>
         <p class="card-text-description mt-1 block">{description}</p>
       </div>
     </div>
-    {
-      highlights && (
-        <ul class="card-text-description mt-1 flex list-disc flex-col gap-2 text-sm [&>li]:ml-4">
-          {highlights.map((highlight) => (
-            <li class="marker:text-accent">{highlight}</li>
-          ))}
-        </ul>
-      )
-    }
+    {highlights && (
+      <ul class="card-text-description mt-1 flex list-disc flex-col gap-2 text-sm [&>li]:ml-4">
+        {highlights.map((highlight) => (
+          <li class="marker:text-accent">{highlight}</li>
+        ))}
+      </ul>
+    )}
     <div class="mt-4 ml-6 flex sm:mt-8">
       <div class={`card-text-title ${visitClass} text-md flex min-h-11 w-fit items-center font-semibold`}>
         {visitSource && <Icon name="simple-icons:gitea" />}

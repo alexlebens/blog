@@ -26,26 +26,24 @@ const { url, title, description, icon, logoLight, logoDark, animation = 'smooth-
 >
   <div class="w-full">
     <div class="flex items-center gap-4">
-      {
-        logoLight ? (
-          <div class="card-hover-icon-scale border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-14 sm:w-14">
-            <Logo
-              srcLight={logoLight}
-              srcDark={logoDark || logoLight}
-              alt={`Logo of ${title}`}
-              width={36}
-              height={36}
-            />
-          </div>
-        ) : icon ? (
-          <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border shadow-xs sm:h-14 sm:w-14">
-            <Icon
-              name={icon}
-              class="h-6 w-6"
-            />
-          </div>
-        ) : null
-      }
+      {logoLight ? (
+        <div class="card-hover-icon-scale border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border p-2 shadow-xs sm:h-14 sm:w-14">
+          <Logo
+            srcLight={logoLight}
+            srcDark={logoDark || logoLight}
+            alt={`Logo of ${title}`}
+            width={36}
+            height={36}
+          />
+        </div>
+      ) : icon ? (
+        <div class="border-pine-300/30 bg-pine-100/50 dark:border-pine-500/30 dark:bg-pine-900/40 text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border shadow-xs sm:h-14 sm:w-14">
+          <Icon
+            name={icon}
+            class="h-6 w-6"
+          />
+        </div>
+      ) : null}
       <div class="grow text-left">
         <span class="card-text-title card-hover-text-title block text-lg font-bold">{title}</span>
         {description && <p class="card-text-description mt-1 block text-sm">{description}</p>}

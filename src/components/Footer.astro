@@ -31,59 +31,47 @@ const currentYear = new Date().getFullYear();
               <div class="mx-auto aspect-square overflow-hidden">
                 <BrandLogo class="max-h-10 max-w-10 rounded-lg" />
               </div>
-              <span
-                class="text-header ml-3 text-lg leading-tight font-semibold tracking-tight text-balance lg:text-2xl"
-              >
+              <span class="text-header ml-3 text-lg leading-tight font-semibold tracking-tight text-balance lg:text-2xl">
                 {Global.name}
               </span>
             </div>
           </a>
-          <p class="text-primary mt-4 text-sm leading-relaxed text-pretty lg:text-base">
-            {aboutData.about.body}
-          </p>
+          <p class="text-primary mt-4 text-sm leading-relaxed text-pretty lg:text-base">{aboutData.about.body}</p>
         </div>
         <!-- Left links -->
         <div class="col-span-1 md:col-span-2">
-          <h3
-            class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']"
-          >
+          <h3 class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']">
             Site
           </h3>
           <ul class="mt-4 space-y-3">
-            {
-              NavigationLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.url}
-                    class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))
-            }
+            {NavigationLinks.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <!-- Right links -->
         <div class="col-span-1 md:col-span-3">
-          <h3
-            class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']"
-          >
+          <h3 class="text-header after:bg-main relative inline-block pb-2 text-sm font-semibold tracking-wider uppercase after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-8 after:content-['']">
             Other
           </h3>
           <ul class="mt-4 space-y-3">
-            {
-              FooterLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.url}
-                    class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))
-            }
+            {FooterLinks.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  class="text-secondary hover:text-secondary-hover inline-flex items-center overflow-hidden text-base transition-all duration-300"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
         <!-- Right image -->
@@ -102,9 +90,7 @@ const currentYear = new Date().getFullYear();
       <!-- Bottom section -->
       <div class="border-divider mt-12 border-t pt-8">
         <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
-          <p class="text-secondary text-sm">
-            &copy; {currentYear} All rights reserved.
-          </p>
+          <p class="text-secondary text-sm">&copy; {currentYear} All rights reserved.</p>
           <div class="flex items-center">
             <span class="text-secondary text-sm"> Weather provided by </span>
             <a

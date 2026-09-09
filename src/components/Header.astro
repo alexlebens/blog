@@ -53,22 +53,18 @@ const currentPath = pathname.slice(1);
         id="navbar-collapse-with-animation"
         class="hs-collapse mb-2 ml-2 hidden grow basis-full overflow-hidden transition-all duration-300 md:mb-0 md:block md:overflow-visible"
       >
-        <div
-          class="mt-5 mr-2 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-7"
-        >
-          {
-            NavigationLinks.map((item) => {
-              const isActive = currentPath === (item.url === '/' ? '' : item.url.slice(1));
-              return (
-                <a
-                  href={item.url}
-                  class={`text-sm font-medium ${isActive ? 'text-active' : 'text-secondary hover:text-secondary-hover'}`}
-                >
-                  {item.name}
-                </a>
-              );
-            })
-          }
+        <div class="mt-5 mr-2 flex flex-col gap-x-0 gap-y-4 md:mt-0 md:flex-row md:items-center md:justify-end md:gap-x-4 md:gap-y-0 md:ps-7 lg:gap-x-7">
+          {NavigationLinks.map((item) => {
+            const isActive = currentPath === (item.url === '/' ? '' : item.url.slice(1));
+            return (
+              <a
+                href={item.url}
+                class={`text-sm font-medium ${isActive ? 'text-active' : 'text-secondary hover:text-secondary-hover'}`}
+              >
+                {item.name}
+              </a>
+            );
+          })}
         </div>
       </div>
       <div class="ml-2 hidden md:flex">

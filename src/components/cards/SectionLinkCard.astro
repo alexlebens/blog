@@ -23,19 +23,17 @@ const { url, title, description, logoLight, logoDark } = Astro.props;
 >
   <div class="flex flex-col items-center gap-6 md:flex-row">
     <div class="flex shrink-0 items-center justify-center">
-      {
-        logoLight && (
-          <div class="card-hover-icon-scale">
-            <Logo
-              srcLight={logoLight}
-              srcDark={logoDark || logoLight}
-              alt={`Logo of ${title}`}
-              width={64}
-              height={64}
-            />
-          </div>
-        )
-      }
+      {logoLight && (
+        <div class="card-hover-icon-scale">
+          <Logo
+            srcLight={logoLight}
+            srcDark={logoDark || logoLight}
+            alt={`Logo of ${title}`}
+            width={64}
+            height={64}
+          />
+        </div>
+      )}
     </div>
     <div class="flex flex-col justify-center gap-3 text-center md:text-left">
       <h2 class="card-text-header text-3xl">{title}</h2>

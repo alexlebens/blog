@@ -12,9 +12,7 @@ const { posts } = Astro.props;
 ---
 
 <section class="smooth-reveal-cards flex flex-col gap-4 md:mb-20">
-  {
-    posts.map((post, index) =>
-      index % 2 === 0 ? <BlogLargeLeftCard post={post} /> : <BlogLargeRightCard post={post} />
-    )
-  }
+  {posts.map((post, index) =>
+    index % 2 === 0 ? <BlogLargeLeftCard post={post} /> : <BlogLargeRightCard post={post} />
+  )}
 </section>

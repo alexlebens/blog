@@ -184,40 +184,38 @@ const mapData = mapDataRaw as TravelEntry[];
       </div>
 
       <!-- Map Pins -->
-      {
-        mapData.map((loc) => (
-          <a
-            href={loc.postUrl || undefined}
-            class={`group absolute z-10 origin-bottom -translate-x-1/2 -translate-y-full hover:z-30 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
-            style={`left: ${loc.x}%; top: ${loc.y}%;`}
-          >
-            <MapPinIcon
-              class={`h-3 w-3 transition-all duration-300 group-hover:scale-125 md:h-3.5 md:w-3.5 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500'}`}
-            />
-            <div class="pointer-events-none invisible absolute bottom-full left-1/2 -translate-x-1/2 translate-y-1 pb-2 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-              <div
-                class:list={[
-                  'flex w-max flex-col items-center justify-center rounded-md border-[0.5px] px-3 py-1.5 shadow-2xl transition-colors duration-300',
-                  'border-pine-300/30 bg-pine-100 dark:border-pine-500/30 dark:bg-pine-900',
-                  loc.postUrl && 'dark:group-hover:bg-pine-800 group-hover:bg-neutral-100',
-                ]}
-              >
-                <div class="text-center">
-                  <h4 class="card-text-title flex items-center justify-center gap-1.5 text-xs leading-snug font-bold whitespace-nowrap">
-                    <span>{loc.name}</span>
-                    {loc.postUrl && (
-                      <Icon
-                        name="lucide:arrow-up-right"
-                        class="h-3 w-3 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
-                      />
-                    )}
-                  </h4>
-                </div>
+      {mapData.map((loc) => (
+        <a
+          href={loc.postUrl || undefined}
+          class={`group absolute z-10 origin-bottom -translate-x-1/2 -translate-y-full hover:z-30 ${loc.postUrl ? 'cursor-pointer' : 'cursor-default'}`}
+          style={`left: ${loc.x}%; top: ${loc.y}%;`}
+        >
+          <MapPinIcon
+            class={`h-3 w-3 transition-all duration-300 group-hover:scale-125 md:h-3.5 md:w-3.5 ${loc.postUrl ? 'text-blue-600 group-hover:text-blue-500 dark:group-hover:text-blue-400' : 'text-red-600 group-hover:text-red-500'}`}
+          />
+          <div class="pointer-events-none invisible absolute bottom-full left-1/2 -translate-x-1/2 translate-y-1 pb-2 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <div
+              class:list={[
+                'flex w-max flex-col items-center justify-center rounded-md border-[0.5px] px-3 py-1.5 shadow-2xl transition-colors duration-300',
+                'border-pine-300/30 bg-pine-100 dark:border-pine-500/30 dark:bg-pine-900',
+                loc.postUrl && 'dark:group-hover:bg-pine-800 group-hover:bg-neutral-100',
+              ]}
+            >
+              <div class="text-center">
+                <h4 class="card-text-title flex items-center justify-center gap-1.5 text-xs leading-snug font-bold whitespace-nowrap">
+                  <span>{loc.name}</span>
+                  {loc.postUrl && (
+                    <Icon
+                      name="lucide:arrow-up-right"
+                      class="h-3 w-3 opacity-60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                    />
+                  )}
+                </h4>
               </div>
             </div>
-          </a>
-        ))
-      }
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>

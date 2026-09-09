@@ -12,9 +12,7 @@ const {
 const { forecastDays, error } = await getFiveDayForecast(latitude, longitude, timezone);
 ---
 
-<section
-  class="relative mx-auto my-6 max-w-340 px-4 py-12 sm:px-6 md:my-10 md:py-16 lg:my-14 lg:px-8 lg:py-20 2xl:max-w-full"
->
+<section class="relative mx-auto my-6 max-w-340 px-4 py-12 sm:px-6 md:my-10 md:py-16 lg:my-14 lg:px-8 lg:py-20 2xl:max-w-full">
   <!-- Animated weather effects -->
   <div
     class="mask-fade-edges-x pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -97,33 +95,29 @@ const { forecastDays, error } = await getFiveDayForecast(latitude, longitude, ti
   <div class="relative z-10 mx-auto mb-10 max-w-2xl text-center lg:mb-14">
     <h1 class="fade-in card-text-header block">Weather in my Area</h1>
     <div class="fade-in mx-auto mt-5 max-w-3xl text-center">
-      <span class="card-text-header-description">
-        Five day forecast for {cityName}
-      </span>
+      <span class="card-text-header-description">Five day forecast for {cityName}</span>
     </div>
   </div>
-  {
-    error ? (
-      <div class="fade-in relative z-10 flex flex-wrap justify-center gap-4 lg:gap-6">
-        <div class="card-base flex h-56 w-48 flex-col items-center justify-center p-10">
-          <h1 class="card-text-header text-accent block text-center">Sorry, {error.toLowerCase()}</h1>
+  {error ? (
+    <div class="fade-in relative z-10 flex flex-wrap justify-center gap-4 lg:gap-6">
+      <div class="card-base flex h-56 w-48 flex-col items-center justify-center p-10">
+        <h1 class="card-text-header text-accent block text-center">Sorry, {error.toLowerCase()}</h1>
+      </div>
+    </div>
+  ) : (
+    <div class="relative z-10 flex flex-wrap justify-center gap-4 lg:gap-6">
+      {forecastDays.map((forecastDay, index) => (
+        <div class={index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}>
+          <WeatherCard
+            dayName={forecastDay.dayName}
+            label={forecastDay.label}
+            icon={forecastDay.icon}
+            temp={forecastDay.temp}
+          />
         </div>
-      </div>
-    ) : (
-      <div class="relative z-10 flex flex-wrap justify-center gap-4 lg:gap-6">
-        {forecastDays.map((forecastDay, index) => (
-          <div class={index === 3 ? 'hidden min-[800px]:block' : index >= 4 ? 'hidden min-[1100px]:block' : ''}>
-            <WeatherCard
-              dayName={forecastDay.dayName}
-              label={forecastDay.label}
-              icon={forecastDay.icon}
-              temp={forecastDay.temp}
-            />
-          </div>
-        ))}
-      </div>
-    )
-  }
+      ))}
+    </div>
+  )}
 </section>
 
 <style>

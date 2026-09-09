@@ -23,36 +23,32 @@ const certificates = certificatesData.sort(
   <div class="mx-8">
     <h4 class="smooth-reveal card-text-header-minor pt-5">College</h4>
     <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
-      {
-        educations.map((education) => (
-          <LinkCard
-            title={education.institution}
-            description={`${education.area} - ${new Date(education.graduationDate).getFullYear()}`}
-            url={education.url}
-            logoLight={resolveLogo(education.logo)}
-            logoDark={resolveLogo(education.logoDark)}
-          />
-        ))
-      }
+      {educations.map((education) => (
+        <LinkCard
+          title={education.institution}
+          description={`${education.area} - ${new Date(education.graduationDate).getFullYear()}`}
+          url={education.url}
+          logoLight={resolveLogo(education.logo)}
+          logoDark={resolveLogo(education.logoDark)}
+        />
+      ))}
     </div>
   </div>
 
-  {
-    certificates.length > 0 && (
-      <div class="mx-8">
-        <h4 class="smooth-reveal card-text-header-minor pt-8">Certificates</h4>
-        <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
-          {certificates.map((certificate) => (
-            <LinkCard
-              title={certificate.name}
-              description={`${certificate.issuer} - ${new Date(certificate.issuerDate).getFullYear()}`}
-              url={certificate.url}
-              logoLight={resolveLogo(certificate.logo)}
-              logoDark={resolveLogo(certificate.logoDark)}
-            />
-          ))}
-        </div>
+  {certificates.length > 0 && (
+    <div class="mx-8">
+      <h4 class="smooth-reveal card-text-header-minor pt-8">Certificates</h4>
+      <div class="grid gap-4 py-3 sm:grid-cols-1 md:grid-cols-2">
+        {certificates.map((certificate) => (
+          <LinkCard
+            title={certificate.name}
+            description={`${certificate.issuer} - ${new Date(certificate.issuerDate).getFullYear()}`}
+            url={certificate.url}
+            logoLight={resolveLogo(certificate.logo)}
+            logoDark={resolveLogo(certificate.logoDark)}
+          />
+        ))}
       </div>
-    )
-  }
+    </div>
+  )}
 </section>

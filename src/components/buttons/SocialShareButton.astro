@@ -58,22 +58,20 @@ const socialPlatforms: SocialPlatform[] = [
 ---
 
 <div class="inline-flex items-center gap-x-2">
-  {
-    socialPlatforms.map((platform) => (
-      <a
-        class="button-base-hidden group inline-flex gap-x-2 rounded-lg p-2"
-        href={platform.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={`Share on ${platform.name}`}
-      >
-        <div class="button-text-title-hidden relative flex items-center text-center">
-          <Icon
-            name={platform.icon}
-            class={`h-5 w-5 transition duration-300 ${platform.colorHover}`}
-          />
-        </div>
-      </a>
-    ))
-  }
+  {socialPlatforms.map((platform) => (
+    <a
+      class="button-base-hidden group inline-flex gap-x-2 rounded-lg p-2"
+      href={platform.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`Share on ${platform.name}`}
+    >
+      <div class="button-text-title-hidden relative flex items-center text-center">
+        <Icon
+          name={platform.icon}
+          class={`h-5 w-5 transition duration-300 ${platform.colorHover}`}
+        />
+      </div>
+    </a>
+  ))}
 </div>

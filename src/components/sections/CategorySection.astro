@@ -78,26 +78,24 @@ const categories = categoriesArray
 
 <section class="mx-auto px-4 py-10 sm:px-6 lg:px-8 lg:py-14 lg:pt-10 2xl:max-w-full">
   <div class="grid grid-flow-row-dense grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-    {
-      categories.map((category) => {
-        return (
-          <div
-            class={category.gridItemClass}
-            style={category.layoutPattern.row > 1 ? 'grid-row: span 2 / span 2;' : ''}
-          >
-            <CategoryCard
-              slug={category.id}
-              title={category.data.title}
-              description={category.data.description}
-              logoLight={resolveLogo(category.data.logoLight)!}
-              logoDark={resolveLogo(category.data.logoDark || category.data.logoLight)!}
-              count={postMap.get(category.id)?.length ?? 0}
-              publishDate={formatFromNow(postMap.get(category.id)?.[0]?.data.publishedDate || null)}
-            />
-          </div>
-        );
-      })
-    }
+    {categories.map((category) => {
+      return (
+        <div
+          class={category.gridItemClass}
+          style={category.layoutPattern.row > 1 ? 'grid-row: span 2 / span 2;' : ''}
+        >
+          <CategoryCard
+            slug={category.id}
+            title={category.data.title}
+            description={category.data.description}
+            logoLight={resolveLogo(category.data.logoLight)!}
+            logoDark={resolveLogo(category.data.logoDark || category.data.logoLight)!}
+            count={postMap.get(category.id)?.length ?? 0}
+            publishDate={formatFromNow(postMap.get(category.id)?.[0]?.data.publishedDate || null)}
+          />
+        </div>
+      );
+    })}
     <div class="col-span-full mt-8">
       <CategoryCard
         size="large"
