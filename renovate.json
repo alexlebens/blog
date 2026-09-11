@@ -7,7 +7,13 @@
   "prConcurrentLimit": 0,
   "pinDigests": true,
   "baseBranchPatterns": ["main"],
+  "separateMinorPatch": true,
   "packageRules": [
+    {
+      "description": "Do not pin digest for renovate image, track floating major tag",
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "pinDigests": false
+    },
     {
       "description": "Label dependency",
       "matchPackageNames": ["*"],
@@ -19,13 +25,6 @@
       "addLabels": ["{{{datasource}}}", "automerge"],
       "automerge": true,
       "minimumReleaseAge": "7 days"
-    },
-    {
-      "description": "Automerge renovate",
-      "matchUpdateTypes": ["digest", "patch", "minor"],
-      "matchPackageNames": ["/(^|/|-)(renovate)/"],
-      "addLabels": ["{{{datasource}}}", "automerge"],
-      "automerge": true
     }
   ]
 }
