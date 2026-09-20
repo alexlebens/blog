@@ -1,3 +1,10 @@
+## [3.49.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.1...3.49.2) (2026-09-20)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/lucide to v1.2.134 ([8922309](https://gitea.alexlebens.dev/alexlebens/blog/commit/892230927d92b24132c5ebab709f6784219bc3f1))
+
 ## [3.49.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.0...3.49.1) (2026-09-17)
 
 
