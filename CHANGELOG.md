@@ -1,3 +1,14 @@
+## [3.49.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.2...3.49.3) (2026-09-27)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([9b9d3cd](https://gitea.alexlebens.dev/alexlebens/blog/commit/9b9d3cd245f20a1ae1645fff1c09da2faf72baf9))
+* **deps:** update dependency @iconify-json/lucide to v1.2.135 ([5571439](https://gitea.alexlebens.dev/alexlebens/blog/commit/5571439cdd0c931e2fcb923947f2f7523ba7f2ae))
+* **deps:** update dependency @iconify-json/lucide to v1.2.136 ([d320afd](https://gitea.alexlebens.dev/alexlebens/blog/commit/d320afd227dea9d9a6d57e6d2a1a946cd7b25da2))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.97 ([41c5512](https://gitea.alexlebens.dev/alexlebens/blog/commit/41c55129a0666c072a20cfe30098f7d3fc355845))
+* **deps:** update dependency marked to v18.0.14 ([10c0132](https://gitea.alexlebens.dev/alexlebens/blog/commit/10c0132417a250e16ba0c1c757b3ff34694d63ab))
+
 ## [3.49.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.1...3.49.2) (2026-09-20)
 
 
