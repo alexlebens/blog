@@ -71,7 +71,7 @@ jobs:
         if: failure()
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "Build Failure - Blog"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
@@ -102,7 +102,7 @@ jobs:
         if: failure()
         with:
           url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ secrets.NTFY_TOPIC }}"
+          topic: "${{ vars.NTFY_TOPIC }}"
           title: "Guarddog Failure - Blog"
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
