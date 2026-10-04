@@ -1,3 +1,16 @@
+# [3.50.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.3...3.50.0) (2026-10-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/lucide to v1.2.137 ([cf51ef8](https://gitea.alexlebens.dev/alexlebens/blog/commit/cf51ef8be84f8788b2584da269d10472d3e4d435))
+* **deps:** update dependency astro to v7.3.5 ([6f911ff](https://gitea.alexlebens.dev/alexlebens/blog/commit/6f911ff78250460648b14c62ed30ac890f1aae5b))
+
+
+### Features
+
+* allow patch release on just chore commits ([2a92e30](https://gitea.alexlebens.dev/alexlebens/blog/commit/2a92e3022de7383a2d53b48d35c78c34454666ea))
+
 ## [3.49.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.2...3.49.3) (2026-09-27)
 
 
