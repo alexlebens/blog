@@ -1,3 +1,11 @@
+## [3.50.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.50.0...3.50.1) (2026-10-06)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.98 ([355f33c](https://gitea.alexlebens.dev/alexlebens/blog/commit/355f33c23cf2e1eac9aa6df0126cfb8d56e66711))
+* **deps:** update dependency sharp to v0.35.5 ([3e0137b](https://gitea.alexlebens.dev/alexlebens/blog/commit/3e0137b109d1a1f425ed3e55ddd3a0c8b42c2696))
+
 # [3.50.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.49.3...3.50.0) (2026-10-04)
 
 
