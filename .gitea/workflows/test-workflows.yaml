@@ -7,9 +7,9 @@ concurrency:
 on:
   pull_request:
     paths:
-      - ".gitea/scripts/lint-workflows.sh"
-      - ".gitea/workflows/**"
-      - ".pre-commit-config.yaml"
+      - '.gitea/scripts/lint-workflows.sh'
+      - '.gitea/workflows/**'
+      - '.pre-commit-config.yaml'
 
 jobs:
   lint-workflows:
