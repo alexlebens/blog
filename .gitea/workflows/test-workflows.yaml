@@ -7,8 +7,8 @@ concurrency:
 on:
   pull_request:
     paths:
-      - ".gitea/workflows/**"
-      - ".pre-commit-config.yaml"
+      - '.gitea/workflows/**'
+      - '.pre-commit-config.yaml'
 
 jobs:
   lint-workflows:
@@ -18,7 +18,7 @@ jobs:
       - name: Checkout
         uses: builtin:checkout
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
       - name: Lint Workflows (reviewdog)
         uses: reviewdog/action-actionlint@v1
@@ -35,12 +35,12 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ vars.NTFY_TOPIC }}"
-          title: "🚨 Workflow Linting Failure - Blog"
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ vars.NTFY_TOPIC }}'
+          title: '🚨 Workflow Linting Failure - Blog'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "actionlint failed for workflows in .gitea/workflows/."
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
+          details: 'actionlint failed for workflows in .gitea/workflows/.'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'

@@ -7,13 +7,13 @@ concurrency:
 on:
   pull_request:
     paths:
-      - "renovate.json"
-      - ".gitea/workflows/test-renovate.yaml"
-      - ".pre-commit-config.yaml"
+      - 'renovate.json'
+      - '.gitea/workflows/test-renovate.yaml'
+      - '.pre-commit-config.yaml'
 
 env:
-  NODE_VERSION: "24"
-  RENOVATE_VERSION: "44"
+  NODE_VERSION: '24'
+  RENOVATE_VERSION: '44'
 
 jobs:
   validate-renovate:
@@ -45,12 +45,12 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ vars.NTFY_TOPIC }}"
-          title: "🚨 Renovate Config Validation Failure - Blog"
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ vars.NTFY_TOPIC }}'
+          title: '🚨 Renovate Config Validation Failure - Blog'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "renovate-config-validator failed for renovate.json."
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/renovate.png"
+          details: 'renovate-config-validator failed for renovate.json.'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/renovate.png'
           actions: '[{"action": "view", "label": "Open Gitea", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository }}/actions/runs/${{ github.run_number }}", "clear": true}]'
