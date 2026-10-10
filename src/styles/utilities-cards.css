@@ -1,74 +1,33 @@
 @utility card-base {
-  @apply
-    bg-background-card rounded-xl
-    border border-pine-300/30 shadow-sm
-    transition-all duration-300
-    hover:bg-neutral-100 hover:shadow-md
-    dark:border-pine-500/30 dark:shadow-md
-    dark:hover:bg-pine-900/70 dark:hover:shadow-lg;
+  @apply bg-background-card border-pine-300/30 dark:border-pine-500/30 dark:hover:bg-pine-900/70 rounded-xl border shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:shadow-md dark:shadow-md dark:hover:shadow-lg;
 }
 
 @utility card-base-hidden {
-  @apply
-    rounded-2xl border border-transparent
-    transition-all duration-300
-    hover:bg-pine-600/10
-    dark:hover:bg-pine-900/50;
+  @apply hover:bg-pine-600/10 dark:hover:bg-pine-900/50 rounded-2xl border border-transparent transition-all duration-300;
 }
 
 @utility card-large-responsive {
-  @apply
-    bg-background-card rounded-xl
-    border border-pine-300/30 shadow-sm
-    transition-all duration-300
-    hover:bg-neutral-100 hover:shadow-md
-    dark:border-pine-500/30 dark:shadow-md
-    dark:hover:bg-pine-900/70 dark:hover:shadow-lg
-    p-3 sm:p-3.5
-    
-    md:rounded-2xl md:border-transparent md:shadow-none
-    md:dark:border-transparent md:dark:shadow-none
-    md:bg-transparent md:dark:bg-transparent
-    md:hover:shadow-none md:dark:hover:shadow-none
-    md:hover:bg-pine-600/10 md:dark:hover:bg-pine-900/50
-    md:p-8;
+  @apply bg-background-card border-pine-300/30 dark:border-pine-500/30 dark:hover:bg-pine-900/70 md:hover:bg-pine-600/10 md:dark:hover:bg-pine-900/50 rounded-xl border p-3 shadow-sm transition-all duration-300 hover:bg-neutral-100 hover:shadow-md sm:p-3.5 md:rounded-2xl md:border-transparent md:bg-transparent md:p-8 md:shadow-none md:hover:shadow-none dark:shadow-md dark:hover:shadow-lg md:dark:border-transparent md:dark:bg-transparent md:dark:shadow-none md:dark:hover:shadow-none;
 }
 
 @utility card-base-hidden-md {
-  @apply
-    bg-background-card rounded-b-2xl
-    transition-all duration-300
-    group-hover:bg-neutral-100
-    md:bg-transparent md:group-hover:bg-transparent
-    dark:group-hover:bg-pine-900/70
-    md:dark:group-hover:bg-transparent;
+  @apply bg-background-card dark:group-hover:bg-pine-900/70 rounded-b-2xl transition-all duration-300 group-hover:bg-neutral-100 md:bg-transparent md:group-hover:bg-transparent md:dark:group-hover:bg-transparent;
 }
 
 @utility card-hover-icon-color {
-  @apply
-    text-primary transition-all duration-300
-    group-hover:text-main;
+  @apply text-primary group-hover:text-main transition-all duration-300;
 }
 
 @utility card-hover-icon-scale {
-  @apply
-    drop-shadow-md
-    transition-transform duration-300 will-change-transform
-    group-hover:scale-105 group-hover:scale-3d;
+  @apply drop-shadow-md transition-transform duration-300 will-change-transform group-hover:scale-105 group-hover:scale-3d;
 }
 
 @utility card-text-header {
-  @apply
-    text-header text-4xl leading-tight
-    font-bold tracking-tight text-balance
-    md:text-5xl;
+  @apply text-header text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl;
 }
 
 @utility card-text-header-minor {
-  @apply
-    text-header text-2xl leading-tight
-    font-semibold tracking-tight text-balance
-    md:text-3xl;
+  @apply text-header text-2xl leading-tight font-semibold tracking-tight text-balance md:text-3xl;
 }
 
 @utility card-text-header-description {
@@ -80,28 +39,19 @@
 }
 
 @utility card-text-title-major {
-  @apply
-    text-header text-4xl leading-tight
-    font-bold tracking-tight text-balance
-    md:text-3xl;
+  @apply text-header text-4xl leading-tight font-bold tracking-tight text-balance md:text-3xl;
 }
 
 @utility card-hover-text-title {
-  @apply
-    transition-all duration-300
-    group-hover:text-main;
+  @apply group-hover:text-main transition-all duration-300;
 }
 
 @utility card-hover-text-neutral {
-  @apply
-    transition-all duration-300
-    group-hover:text-primary-hover;
+  @apply group-hover:text-primary-hover transition-all duration-300;
 }
 
 @utility card-hover-text-gitea {
-  @apply
-    transition-all duration-300
-    group-hover:text-brand-gitea-primary;
+  @apply group-hover:text-brand-gitea-primary transition-all duration-300;
 }
 
 @utility card-text-description {
@@ -109,23 +59,9 @@
 }
 
 @utility card-hover-text-description {
-  @apply
-    text-secondary-hover
-    transition-all duration-300;
+  @apply text-secondary-hover transition-all duration-300;
 }
 
 @utility postcard-base {
-  @apply
-    absolute flex flex-col
-    cursor-default select-none backface-hidden
-    rounded-xl border border-pine-300/30 dark:border-pine-500/30
-    shadow-lg
-    bg-[color-mix(in_srgb,var(--color-pine-100)_80%,var(--color-neutral-200))]
-    dark:bg-[color-mix(in_srgb,var(--color-pine-900)_40%,var(--color-pine-800))]
-    dark:hover:bg-[color-mix(in_srgb,var(--color-pine-900)_70%,var(--color-pine-800))]
-    p-3 sm:p-3.5
-    before:content-[''] before:absolute before:inset-0 before:-z-1 before:rounded-xl
-    before:opacity-0 before:transition-opacity before:duration-1000
-    before:shadow-[0_25px_35px_-10px_rgba(0,0,0,0.35),0_15px_20px_-5px_rgba(0,0,0,0.2)]
-    hover:before:opacity-100 hover:before:duration-850;
+  @apply border-pine-300/30 dark:border-pine-500/30 absolute flex cursor-default flex-col rounded-xl border bg-[color-mix(in_srgb,var(--color-pine-100)_80%,var(--color-neutral-200))] p-3 shadow-lg select-none backface-hidden before:absolute before:inset-0 before:-z-1 before:rounded-xl before:opacity-0 before:shadow-[0_25px_35px_-10px_rgba(0,0,0,0.35),0_15px_20px_-5px_rgba(0,0,0,0.2)] before:transition-opacity before:duration-1000 before:content-[''] hover:before:opacity-100 hover:before:duration-850 sm:p-3.5 dark:bg-[color-mix(in_srgb,var(--color-pine-900)_40%,var(--color-pine-800))] dark:hover:bg-[color-mix(in_srgb,var(--color-pine-900)_70%,var(--color-pine-800))];
 }

@@ -25,10 +25,10 @@ export async function getStaticPaths() {
   const renderer = {
     image({ href, title, text }: { href: string; title: string | null; text: string }) {
       return `
-        <a 
-          href="${href}" 
-          class="pswp-link" 
-          data-pswp-src="${href}" 
+        <a
+          href="${href}"
+          class="pswp-link"
+          data-pswp-src="${href}"
           target="_blank"
         >
           <img src="${href}" alt="${text}" title="${title || ''}" loading="lazy" />

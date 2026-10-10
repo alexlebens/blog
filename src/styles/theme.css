@@ -3,7 +3,7 @@
   --color-theme-primary: light-dark(var(--color-slate-blue), var(--color-slate-blue));
   --color-theme-primary-alt: light-dark(var(--color-powder), var(--color-powder));
   --color-theme-primary-text: light-dark(var(--color-neutral-100), var(--color-neutral-100));
-  
+
   --color-theme-secondary: light-dark(var(--color-olive-main), var(--color-sage-main));
   --color-theme-secondary-alt: light-dark(var(--color-olive-accent), var(--color-sage-accent));
   --color-theme-secondary-text: light-dark(var(--color-pine-950), var(--color-neutral-100));

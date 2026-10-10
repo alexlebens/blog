@@ -22,12 +22,12 @@
   --color-classic-bronze: #9e7f5e;
 
   /* Modern Pastels */
-  --color-navy: #0F293E;
-  --color-marine: #255F85;
-  --color-powder: #82B2C2;
-  --color-slate-blue: #5C8DAB;
-  --color-peach: #F7D1A1;
-  --color-terracotta: #BC8A5F;
+  --color-navy: #0f293e;
+  --color-marine: #255f85;
+  --color-powder: #82b2c2;
+  --color-slate-blue: #5c8dab;
+  --color-peach: #f7d1a1;
+  --color-terracotta: #bc8a5f;
 
   /* Light Mode Set (Olive) */
   --color-olive-main: #7d9384;
@@ -38,10 +38,10 @@
   --color-sage-accent: #5e736c;
 
   /* Brand Colors */
-  --color-brand-facebook: #1877F2;
-  --color-brand-linkedin: #0A66C2;
-  --color-brand-reddit: #FF4500;
-  --color-brand-hackernews: #F0652F;
+  --color-brand-facebook: #1877f2;
+  --color-brand-linkedin: #0a66c2;
+  --color-brand-reddit: #ff4500;
+  --color-brand-hackernews: #f0652f;
   --color-brand-email: var(--color-blue-500);
   --color-brand-gitea-primary: #609926;
   --color-brand-gitea-secondary: #4c7a33;
