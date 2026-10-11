@@ -1,3 +1,21 @@
+# [3.51.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.50.1...3.51.0) (2026-10-11)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([78f224e](https://gitea.alexlebens.dev/alexlebens/blog/commit/78f224e79ce871436731178b0b68bc004e372b77))
+* **deps:** update dependency @iconify-json/lucide to v1.2.138 ([c804f2a](https://gitea.alexlebens.dev/alexlebens/blog/commit/c804f2ad981e173a8028e693faba19d42c82f977))
+* **deps:** update dependency @iconify-json/lucide to v1.2.139 ([49dda69](https://gitea.alexlebens.dev/alexlebens/blog/commit/49dda6908bf92699155150bb5085317646f7c33c))
+* **deps:** update dependency @iconify-json/lucide to v1.2.142 ([ab9823a](https://gitea.alexlebens.dev/alexlebens/blog/commit/ab9823a95fea5a77c3f97739bedf0bc074aeb21d))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.99 ([db93561](https://gitea.alexlebens.dev/alexlebens/blog/commit/db935619fd76f62dfe27a9259deb93ca0b415881))
+* **deps:** update dependency marked to v18.1.0 ([c191eed](https://gitea.alexlebens.dev/alexlebens/blog/commit/c191eedc3ed8b92b33b45d298b945257da83d6d2))
+* **deps:** update dependency shiki to v4.5.0 ([5f2c72b](https://gitea.alexlebens.dev/alexlebens/blog/commit/5f2c72b1b1af855ebe735b25bc2c6fd47dc81e94))
+
+
+### Features
+
+* update by workflows ([9aea47f](https://gitea.alexlebens.dev/alexlebens/blog/commit/9aea47fe09715c3e9fd760d6a1db921d4b92f2cc))
+
 ## [3.50.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.50.0...3.50.1) (2026-10-06)
 
 
