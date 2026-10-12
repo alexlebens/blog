@@ -1,3 +1,17 @@
+# [3.52.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.51.1...3.52.0) (2026-10-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/lucide to v1.2.143 ([47108e1](https://gitea.alexlebens.dev/alexlebens/blog/commit/47108e1a50a7e7be44373d9b292007280e7a8721))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.100 ([8a424e9](https://gitea.alexlebens.dev/alexlebens/blog/commit/8a424e936ab7f2c1160cecc57b15b5656ef6b668))
+* **deps:** update dependency marked to v18.1.1 ([d410587](https://gitea.alexlebens.dev/alexlebens/blog/commit/d410587c57ee61f15af8a1ea8bcf5a2f5f8969ec))
+
+
+### Features
+
+* disable provenance ([3a35bf9](https://gitea.alexlebens.dev/alexlebens/blog/commit/3a35bf906431186f36602b44dc7441c1496517ba))
+
 ## [3.51.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.51.0...3.51.1) (2026-10-12)
 
 # [3.51.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.50.1...3.51.0) (2026-10-11)
