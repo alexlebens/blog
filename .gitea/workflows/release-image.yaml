@@ -147,6 +147,7 @@ jobs:
         env:
           GITEA_TOKEN: ${{ secrets.BOT_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GITEA_URL: https://gitea.alexlebens.dev
           NODE_PATH: ${{ github.workspace }}/node_modules
         run: |
           bun run semantic-release
