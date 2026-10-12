@@ -1,3 +1,5 @@
+## [3.51.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.51.0...3.51.1) (2026-10-12)
+
 # [3.51.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.50.1...3.51.0) (2026-10-11)
 
 
