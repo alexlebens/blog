@@ -213,8 +213,8 @@ jobs:
 
       - name: Create Kubeconfig
         run: |
-          mkdir $HOME/.kube
-          echo "${{ secrets.KUBECONFIG_BUILDX }}" > $HOME/.kube/config
+          mkdir -p "$HOME/.kube"
+          echo "${{ secrets.KUBECONFIG_BUILDX }}" > "$HOME/.kube/config"
 
       - name: Set up Docker Buildx
         id: buildx
