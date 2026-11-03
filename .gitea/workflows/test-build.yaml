@@ -70,7 +70,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ vars.NTFY_TOPIC }}'
-          title: 'Build Failure - Blog'
+          title: '🚨 Build Failure - Blog'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
@@ -103,7 +103,7 @@ jobs:
         with:
           url: '${{ secrets.NTFY_URL }}'
           topic: '${{ vars.NTFY_TOPIC }}'
-          title: 'Guarddog Failure - Blog'
+          title: '🚨 Guarddog Failure - Blog'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
