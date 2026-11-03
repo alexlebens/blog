@@ -11,6 +11,14 @@ on:
     branches:
       - main
 
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Git ref or branch to checkout'
+        type: string
+        default: ''
+        required: false
+
 jobs:
   test-build:
     runs-on: ubuntu-runner
