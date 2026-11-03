@@ -89,6 +89,7 @@ jobs:
         uses: SocketDev/action@v1.3.2
         with:
           mode: firewall-free
+          firewall-version: '1.16.0'
           github-token: '${{ secrets.GIT_HUB_TOKEN }}'
 
       - name: Scan and Install npm dependencies
