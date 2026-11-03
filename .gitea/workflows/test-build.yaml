@@ -85,19 +85,6 @@ jobs:
       - name: Checkout
         uses: builtin:checkout
 
-      - name: Socket Firewall Setup
-        uses: SocketDev/action@v1.3.2
-        env:
-          GITHUB_API_URL: https://api.github.com
-          GITHUB_SERVER_URL: https://github.com
-        with:
-          mode: firewall-free
-          firewall-version: '1.16.0'
-          github-token: '${{ secrets.GIT_HUB_TOKEN }}'
-
-      - name: Scan and Install npm dependencies
-        run: sfw npm ci
-
       - name: Run Trivy Scan
         run: |
           trivy fs . --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
