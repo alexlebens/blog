@@ -8,6 +8,18 @@
   "pinDigests": true,
   "baseBranchPatterns": ["main"],
   "separateMinorPatch": true,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update Socket Firewall version in Gitea workflows",
+      "managerFilePatterns": ["^\\.gitea/workflows/.*\\.ya?ml$"],
+      "matchStrings": ["firewall-version:\\s*['\"]?(?<currentValue>\\d+\\.\\d+\\.\\d+)['\"]?"],
+      "depNameTemplate": "socketdev/sfw-free",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$",
+      "versioningTemplate": "semver"
+    }
+  ],
   "packageRules": [
     {
       "description": "Do not pin digest for renovate image, track floating major tag",
