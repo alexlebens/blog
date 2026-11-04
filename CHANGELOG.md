@@ -1,3 +1,20 @@
+# [3.53.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.52.3...3.53.0) (2026-11-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.101 ([464d5f7](https://gitea.alexlebens.dev/alexlebens/blog/commit/464d5f7367193601e2875ea0d45a018d2e6a6097))
+* **deps:** update dependency marked to v18.1.2 ([faa90a4](https://gitea.alexlebens.dev/alexlebens/blog/commit/faa90a448056d6cfb7cc70065adcd57970dbedbf))
+* **deps:** update dependency shiki to v4.6.0 ([300eabd](https://gitea.alexlebens.dev/alexlebens/blog/commit/300eabd812533e51eae651af2f466019a96ebd95))
+
+
+### Features
+
+* add github token ([a41dda3](https://gitea.alexlebens.dev/alexlebens/blog/commit/a41dda33e875c41617d2b1c05e92e57537a8aa7f))
+* add overrides ([4e63bb2](https://gitea.alexlebens.dev/alexlebens/blog/commit/4e63bb202ddbfcccc754349c844e5fe5b6e1434a))
+* release-image relies on test-build workflow ([3b763cc](https://gitea.alexlebens.dev/alexlebens/blog/commit/3b763cc455c0e0b7076fc32412ef78dcafc600fd))
+* update lock ([08f3133](https://gitea.alexlebens.dev/alexlebens/blog/commit/08f3133328edec1c2e0ac289942df0c0eabd6172))
+
 ## [3.52.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.52.2...3.52.3) (2026-11-01)
 
 ## [3.52.2](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.52.1...3.52.2) (2026-10-25)
