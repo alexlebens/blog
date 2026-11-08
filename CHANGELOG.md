@@ -1,3 +1,21 @@
+# [3.54.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.53.0...3.54.0) (2026-11-08)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([e4445e8](https://gitea.alexlebens.dev/alexlebens/blog/commit/e4445e81463fe54040dfe3d6748472385b69d27d))
+* **deps:** update dependency @iconify-json/lucide to v1.2.148 ([d495b1f](https://gitea.alexlebens.dev/alexlebens/blog/commit/d495b1f6831886f560586b2964bd4b27c1b2b6ed))
+* **deps:** update dependency @iconify-json/lucide to v1.2.151 ([19feed0](https://gitea.alexlebens.dev/alexlebens/blog/commit/19feed0baab6db02855852b7e924672a54fb349e))
+* **deps:** update dependency astro to v7.4.4 ([268456a](https://gitea.alexlebens.dev/alexlebens/blog/commit/268456af5533fa8e51d9cd649344d58b3e48e4e8))
+* **deps:** update dependency astro to v7.4.5 ([387726d](https://gitea.alexlebens.dev/alexlebens/blog/commit/387726ddc6efb43181aa83929b280e77b3b0815e))
+* **deps:** update dependency marked to v18.1.3 ([239bd68](https://gitea.alexlebens.dev/alexlebens/blog/commit/239bd68a9a56f3d5344a9e211b89d6cfe8c1d89b))
+* **deps:** update tailwindcss monorepo to v4.3.4 ([8ec6432](https://gitea.alexlebens.dev/alexlebens/blog/commit/8ec64329bfa3578ba12d5f88c7aeda45c40b85ab))
+
+
+### Features
+
+* use slim runner ([2a5aafe](https://gitea.alexlebens.dev/alexlebens/blog/commit/2a5aafe83041c1fc852a82f2862d3ce4cfdc3e37))
+
 # [3.53.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.52.3...3.53.0) (2026-11-04)
 
 
