@@ -1,3 +1,19 @@
+# [3.55.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.54.0...3.55.0) (2026-11-09)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([270efc5](https://gitea.alexlebens.dev/alexlebens/blog/commit/270efc5b3748410b9758bb844fa1255c661e20cf))
+* **deps:** update dependency @iconify-json/lucide to v1.2.152 ([82e8a7e](https://gitea.alexlebens.dev/alexlebens/blog/commit/82e8a7ed12505883113964c8f0afb9aa6cb859f4))
+
+
+### Features
+
+* add AGENTS.md ([07bd851](https://gitea.alexlebens.dev/alexlebens/blog/commit/07bd851c3c7ff8a63d981ad2784b35b29c380630))
+* add mise.toml ([cd640e9](https://gitea.alexlebens.dev/alexlebens/blog/commit/cd640e90039994c874e0a800b931ed49e90a973f))
+* ignore certain mise files ([e8ecb28](https://gitea.alexlebens.dev/alexlebens/blog/commit/e8ecb28d40ec91d24d00d8dcfc88f13edd165d66))
+* move scripts to mise tasks ([2a4bc2a](https://gitea.alexlebens.dev/alexlebens/blog/commit/2a4bc2a6057f40fcd644534346ab35b7965ae9b1))
+
 # [3.54.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.53.0...3.54.0) (2026-11-08)
 
 
