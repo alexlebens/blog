@@ -123,10 +123,19 @@ jobs:
           driver: kubernetes
           driver-opts: |
             namespace=gitea
+            replicas=1
+            nodeselector=kubernetes.io/arch=amd64
+            requests.cpu=500m
+            requests.memory=512Mi
+            limits.cpu=4
+            limits.memory=4Gi
             qemu.install=true
           buildkitd-config-inline: |
+            [worker.oci]
+              max-parallelism = 4
             [registry."docker.io"]
               mirrors = ["harbor.alexlebens.dev/proxy-hub.docker/"]
+          cleanup: true
 
       - name: Check Available Platforms
         run: echo ${{ steps.buildx.outputs.platforms }}
@@ -160,8 +169,8 @@ jobs:
             COMMIT_SHA=${{ github.sha }}
             IS_RELEASE=true
           file: ./Dockerfile
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=registry,ref=${{ vars.HARBOR_HOST }}/images/blog:buildcache
+          cache-to: type=registry,ref=${{ vars.HARBOR_HOST }}/images/blog:buildcache,mode=max
 
       - name: ntfy Success
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
