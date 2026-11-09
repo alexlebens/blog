@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+#MISE description="Scan repository filesystem with Trivy for security vulnerabilities"
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)"
+REPO_ROOT="${MISE_PROJECT_ROOT:-$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || (cd -- "$SCRIPT_DIR/../../.." &>/dev/null && pwd -P))}"
+# shellcheck source=../../lib/log.sh
+source "${REPO_ROOT}/.mise/lib/log.sh"
+
+TARGET_DIR="${1:-${REPO_ROOT}}"
+EXIT_CODE="${TRIVY_EXIT_CODE:-1}"
+SEVERITY="${TRIVY_SEVERITY:-HIGH,CRITICAL}"
+
+if [ "$TARGET_DIR" = "-h" ] || [ "$TARGET_DIR" = "--help" ]; then
+  echo "Usage: mise run check:trivy [directory]"
+  echo "Scans directory for security vulnerabilities using Trivy."
+  exit 0
+fi
+
+if [ ! -d "${TARGET_DIR}" ]; then
+  log_fatal "Target directory '${TARGET_DIR}' does not exist"
+fi
+
+log_step "Running Trivy filesystem scan on ${TARGET_DIR}"
+trivy fs "${TARGET_DIR}" \
+  --severity "${SEVERITY}" \
+  --ignore-unfixed \
+  --exit-code "${EXIT_CODE}"
+
+log_success "Trivy security scan passed!"
+
