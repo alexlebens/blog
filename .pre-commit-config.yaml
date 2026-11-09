@@ -20,9 +20,5 @@ repos:
     hooks:
       - id: prettier
         name: prettier
-        entry: prettier --write --ignore-unknown --ignore-path .prettierignore
-        language: node
-        additional_dependencies:
-          - prettier@3.9.9
-          - prettier-plugin-astro@1.1.0
-          - prettier-plugin-tailwindcss@0.8.1
+        entry: mise exec -- bun run prettier --write --ignore-unknown --ignore-path .prettierignore
+        language: system
