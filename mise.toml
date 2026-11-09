@@ -1,0 +1,68 @@
+[tools]
+actionlint = "1.7.12"
+bats = "1.14.0"
+bun = "1.4.4"
+lychee = "0.24.2"
+shellcheck = "0.11.0"
+trivy = "0.76.2"
+
+# -- Development & Build
+[tasks.dev]
+description = "Start local Astro development server"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build production static site with Astro"
+run = "bun run build"
+
+[tasks.preview]
+description = "Preview built production site locally"
+run = "bun run preview"
+
+# -- Formatting & Helpers
+[tasks.format]
+description = "Format all source and markdown files with Prettier"
+run = "bun run format:write"
+
+[tasks."compress:images"]
+description = "Compress large assets using Sharp"
+run = "bun run .mise/tasks/compress-images.ts"
+
+[tasks."map:size"]
+description = "Calculate Map SVG bounding coordinates"
+run = "bun run .mise/tasks/check_bounds.ts"
+
+# -- Validation & Checks
+[tasks."check:astro"]
+description = "Typecheck Astro and TypeScript components"
+run = "bun run check"
+
+[tasks."check:lint"]
+description = "Run ESLint across source files"
+run = "bun run lint"
+
+[tasks."check:format"]
+description = "Verify formatting of source files with Prettier"
+run = "bun run format:check"
+
+[tasks."check:links"]
+description = "Check built static site for broken links using lychee"
+run = ".mise/tasks/check/links"
+
+[tasks."check:trivy"]
+description = "Scan repository filesystem with Trivy for security vulnerabilities"
+run = ".mise/tasks/check/trivy"
+
+[tasks."check:workflows"]
+description = "Validate Gitea Actions workflow YAML files with actionlint"
+run = ".mise/tasks/check/workflows"
+
+[tasks."check:all"]
+description = "Run full validation suite (format, lint, astro typecheck, build, links, workflows, trivy)"
+depends = ["check:format", "check:lint", "check:astro", "build", "check:links", "check:workflows", "check:trivy"]
+
+# -- Testing
+[tasks.test]
+description = "Run Bats test suite for .mise tasks and libraries"
+run = "bats .mise/tests/bash/"
+
