@@ -1,3 +1,10 @@
+# [3.56.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.55.0...3.56.0) (2026-11-11)
+
+
+### Features
+
+* run prettier with mise ([17a8440](https://gitea.alexlebens.dev/alexlebens/blog/commit/17a8440b79de8d4aad72d7a700a739539781fef5))
+
 # [3.55.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.54.0...3.55.0) (2026-11-09)
 
 
