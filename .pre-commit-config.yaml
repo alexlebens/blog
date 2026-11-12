@@ -6,18 +6,18 @@ repos:
       - id: trailing-whitespace
       - id: check-merge-conflict
       - id: check-json
-  - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
-    hooks:
-      - id: actionlint
-        files: ^\.gitea/workflows/.*\.ya?ml$
-        args:
-          - -ignore
-          - 'specifying action "builtin:checkout" in invalid format'
-          - -ignore
-          - 'undefined variable "gitea"'
   - repo: local
     hooks:
+      - id: jactionlint
+        name: jactionlint
+        entry: mise exec -- jactionlint --profile correctness
+        language: system
+        files: ^\.gitea/workflows/.*\.ya?ml$
+        args:
+          - --config-file
+          - .github/actionlint.yaml
+          - --ignore
+          - 'undefined variable "gitea"' 
       - id: prettier
         name: prettier
         entry: mise exec -- bun run prettier --write --ignore-unknown --ignore-path .prettierignore

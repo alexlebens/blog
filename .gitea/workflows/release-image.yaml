@@ -22,7 +22,7 @@ jobs:
       new-release-git-tag: ${{ steps.semantic.outputs.new-release-git-tag }}
     steps:
       - name: Checkout
-        uses: builtin:checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.BOT_TOKEN }}
@@ -87,7 +87,7 @@ jobs:
     if: ${{ needs.semantic.outputs.new-release-published == 'true' }}
     steps:
       - name: Checkout
-        uses: builtin:checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Login to Docker Hardened Images
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
