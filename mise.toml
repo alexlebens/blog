@@ -1,7 +1,7 @@
 [tools]
 bats = "1.14.0"
 bun = "1.4.4"
-jactionlint = "2.5.0"
+jactionlint = "2.6.0"
 lychee = "0.24.2"
 shellcheck = "0.11.0"
 trivy = "0.76.2"
