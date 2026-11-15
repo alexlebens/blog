@@ -1,3 +1,10 @@
+## [3.56.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.56.0...3.56.1) (2026-11-15)
+
+
+### Bug Fixes
+
+* **deps:** update tailwindcss monorepo to v4.3.5 ([ff531fb](https://gitea.alexlebens.dev/alexlebens/blog/commit/ff531fbced44fa394ca28b5f30b2ba7a8846fe30))
+
 # [3.56.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.55.0...3.56.0) (2026-11-11)
 
 
