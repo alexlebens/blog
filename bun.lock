@@ -15,7 +15,7 @@
         "@iconify-json/mdi": "1.2.3",
         "@iconify-json/pajamas": "1.2.15",
         "@iconify-json/simple-icons": "1.2.101",
-        "@preline/collapse": "5.0.0",
+        "@preline/collapse": "5.1.0",
         "@swup/astro": "1.8.0",
         "@tailwindcss/vite": "4.3.5",
         "astro": "7.4.7",
@@ -593,7 +593,7 @@
 
     "@pnpm/npm-conf": ["@pnpm/npm-conf@3.0.3", "", { "dependencies": { "@pnpm/config.env-replace": "^1.1.0", "@pnpm/network.ca-file": "^1.0.1", "config-chain": "^1.1.11" } }, "sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA=="],
 
-    "@preline/collapse": ["@preline/collapse@5.0.0", "", {}, "sha512-yXm2w15f5SuwmcsE2Qjj4iAobnyEkTGRUvOTdx3Q0SRMHtmM/UehgqsCzn/cGietTvi2bLVyOdTADCQxJlLIwA=="],
+    "@preline/collapse": ["@preline/collapse@5.1.0", "", {}, "sha512-5BIsRgu5ZWCRH4izZAQyA9ZcS6lzF1rfiDC5a3Sg+dGexh84CIxDck7wGdmpwfWVYz7Ka3NuOicA6cr6zg9NEw=="],
 
     "@prettier/parse-srcset": ["@prettier/parse-srcset@3.1.0", "", {}, "sha512-FIRv2rZotO9NP/r66taYqD1zICpPiBbrECqjKV/xqNotqDxF7fLzzUeK+1RSRx9Tenk0DajR/GcRmTJ2qtHaKQ=="],
 
