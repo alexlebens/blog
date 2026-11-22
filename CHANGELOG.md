@@ -1,3 +1,27 @@
+# [3.57.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.56.1...3.57.0) (2026-11-22)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([e946098](https://gitea.alexlebens.dev/alexlebens/blog/commit/e946098d190a5a4b39b325ce811dbcc4945280cb))
+* **deps:** update astro monorepo ([89115e4](https://gitea.alexlebens.dev/alexlebens/blog/commit/89115e41808c4ca1197978f3bc3641d2654ed4dc))
+* **deps:** update astro monorepo ([72c4e5e](https://gitea.alexlebens.dev/alexlebens/blog/commit/72c4e5ec872b97f5f68dbf03493119b371408ee9))
+* **deps:** update dependency @iconify-json/lucide to v1.2.153 ([a5b821a](https://gitea.alexlebens.dev/alexlebens/blog/commit/a5b821a61aea8565c07eebaaeedf601415fa7540))
+* **deps:** update dependency @iconify-json/lucide to v1.2.154 ([6195d10](https://gitea.alexlebens.dev/alexlebens/blog/commit/6195d105a7151cd0fba0a432870cce55fd50f984))
+* **deps:** update dependency @iconify-json/lucide to v1.2.155 ([894ff8f](https://gitea.alexlebens.dev/alexlebens/blog/commit/894ff8faee8f013d7297e3a591969d9f3a351ab9))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.102 ([3b7a948](https://gitea.alexlebens.dev/alexlebens/blog/commit/3b7a9480cdf09c942e64ccc8aa7a3e60a9fd344c))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.103 ([9a71634](https://gitea.alexlebens.dev/alexlebens/blog/commit/9a7163435e18e8cd7c09a5185b1874eb26cd4818))
+* **deps:** update dependency @preline/collapse to v5.1.0 ([8f5269a](https://gitea.alexlebens.dev/alexlebens/blog/commit/8f5269a9b5afef6b579b2798b29d2028062fd146))
+* **deps:** update dependency astro to v7.4.8 ([50cc353](https://gitea.alexlebens.dev/alexlebens/blog/commit/50cc353739a74fcd51bd2f4cf2f820a4d4829671))
+* **deps:** update dependency marked to v18.2.0 ([64613c9](https://gitea.alexlebens.dev/alexlebens/blog/commit/64613c9b171bfaa9c830b19475edaaa49c5be0d1))
+* **deps:** update dependency marked to v18.2.1 ([d87ef14](https://gitea.alexlebens.dev/alexlebens/blog/commit/d87ef146e0ea962270fa937bd958f76875a0aaa0))
+* **deps:** update dependency preline to v5.1.0 ([fbd6d41](https://gitea.alexlebens.dev/alexlebens/blog/commit/fbd6d41bf0c6dd495e0682e67bc154510f5da858))
+
+
+### Features
+
+* pin @emnapi/runtime ([fa0339d](https://gitea.alexlebens.dev/alexlebens/blog/commit/fa0339da335f0b585ac7d3a6fe6de3bd2de4a3c6))
+
 ## [3.56.1](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.56.0...3.56.1) (2026-11-15)
 
 
