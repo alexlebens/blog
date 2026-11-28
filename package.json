@@ -85,6 +85,6 @@
     "@emnapi/runtime": "1.11.3",
     "deepmerge-ts": "8.0.2",
     "source-map-js": "1.2.4",
-    "undici": "8.13.0"
+    "undici": "8.13.1"
   }
 }
