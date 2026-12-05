@@ -84,7 +84,7 @@
   "overrides": {
     "@emnapi/runtime": "1.11.3",
     "deepmerge-ts": "8.0.2",
-    "serialize-javascript": "7.1.4",
+    "serialize-javascript": "7.1.5",
     "source-map-js": "1.2.4",
     "undici": "8.14.0"
   }
