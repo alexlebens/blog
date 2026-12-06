@@ -1,3 +1,23 @@
+# [3.59.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.58.0...3.59.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update astro monorepo ([69cbb92](https://gitea.alexlebens.dev/alexlebens/blog/commit/69cbb92667dbf59e46bbaf58a301dfc51bde7a00))
+* **deps:** update dependency @iconify-json/lucide to v1.2.159 ([00f6c90](https://gitea.alexlebens.dev/alexlebens/blog/commit/00f6c90894df127af8cfe03ebdc2f2407db18991))
+* **deps:** update dependency @iconify-json/lucide to v1.2.160 ([76c8b0d](https://gitea.alexlebens.dev/alexlebens/blog/commit/76c8b0dc9877dd94be9c9ac4afb7b4f37580c909))
+* **deps:** update dependency @iconify-json/lucide to v1.2.161 ([3e9f736](https://gitea.alexlebens.dev/alexlebens/blog/commit/3e9f736c8dc0a7daef2b96a6d5da18cc0d8c588e))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.104 ([4576908](https://gitea.alexlebens.dev/alexlebens/blog/commit/45769086a88331646a233dbdbe8ea03774d1b883))
+* **deps:** update dependency @iconify-json/simple-icons to v1.2.105 ([0fad6ff](https://gitea.alexlebens.dev/alexlebens/blog/commit/0fad6ffc803785e331c41f65b71d502ff7e090a1))
+* **deps:** update dependency marked to v18.3.0 ([8c1c919](https://gitea.alexlebens.dev/alexlebens/blog/commit/8c1c919c0c2486d4f5c1303026ed201e2f88a79b))
+* **deps:** update dependency marked to v18.4.0 ([3de364f](https://gitea.alexlebens.dev/alexlebens/blog/commit/3de364f5271024116df955e00f1ded7be5d5d51b))
+
+
+### Features
+
+* bumo lock ([9a9425f](https://gitea.alexlebens.dev/alexlebens/blog/commit/9a9425fc81e7eb1ef5c6faf4b0401d3f39b0cdc2))
+* bump deps ([fd74add](https://gitea.alexlebens.dev/alexlebens/blog/commit/fd74adddfc99ffb8a2a0ec99603e423f5e3dde45))
+
 # [3.58.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.57.0...3.58.0) (2026-11-29)
 
 
