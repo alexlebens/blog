@@ -54,7 +54,7 @@
         "prettier": "3.10.2",
         "prettier-plugin-astro": "1.1.2",
         "prettier-plugin-tailwindcss": "0.8.1",
-        "semantic-release": "26.0.1",
+        "semantic-release": "26.0.2",
         "semantic-release-export-data": "1.2.0",
         "typescript": "6.0.3",
         "typescript-eslint": "8.74.0",
@@ -2313,7 +2313,7 @@
 
     "scrl": ["scrl@2.0.0", "", {}, "sha512-BbbVXxrOn58Ge4wjOORIRVZamssQu08ISLL/AC2z9aATIsKqZLESwZVW5YR0Yz0C7qqDRHb4yNXJlQ8yW0SGHw=="],
 
-    "semantic-release": ["semantic-release@26.0.1", "", { "dependencies": { "@semantic-release/commit-analyzer": "^14.0.0-beta.4", "@semantic-release/core": "^1.0.0-beta.13", "@semantic-release/github": "^12.0.0", "@semantic-release/npm": "^14.0.0-beta.2", "@semantic-release/release-notes-generator": "^15.0.0-beta.3", "debug": "^4.0.0", "execa": "^10.0.0", "find-versions": "^6.0.0", "lodash-es": "^4.17.21", "marked": "^15.0.0", "marked-terminal": "^7.3.0", "semver": "^7.3.2", "yargs": "^18.0.0" }, "bin": { "semantic-release": "bin/semantic-release.js" } }, "sha512-nVDjgiPeiYuHtq4sjiJJVnq9i7zyXMFNGFL8MU0GWQLE0EPq98fTogh5RzHPvqxltnezmQ8QfiYZ100DFXyPQw=="],
+    "semantic-release": ["semantic-release@26.0.2", "", { "dependencies": { "@semantic-release/commit-analyzer": "^14.0.0-beta.4", "@semantic-release/core": "^1.0.0", "@semantic-release/github": "^12.0.0", "@semantic-release/npm": "^14.0.0-beta.2", "@semantic-release/release-notes-generator": "^15.0.0-beta.3", "debug": "^4.0.0", "execa": "^10.0.0", "find-versions": "^6.0.0", "lodash-es": "^4.17.21", "marked": "^15.0.0", "marked-terminal": "^7.3.0", "semver": "^7.3.2", "yargs": "^18.0.0" }, "bin": { "semantic-release": "bin/semantic-release.js" } }, "sha512-bO+1TixcOQ9/iD1apIRYllvODLyJxAWibKdoSAj2lr5Y3FNvb221R5UQMcy2RrQXuoj+ETNn0/rsQqsU9t9DLw=="],
 
     "semantic-release-export-data": ["semantic-release-export-data@1.2.0", "", { "peerDependencies": { "semantic-release": ">=20" } }, "sha512-/9+yQWFieiN0KB7YA0TTCXHml7d2tlNLkprLjUOKf8XDQlJ6ZK9gkw0dJJ/8/kBzeuUPq8aZR2n0rYmuYCz7Xg=="],
 
