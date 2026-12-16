@@ -14,7 +14,7 @@
         "@iconify-json/lucide": "1.2.166",
         "@iconify-json/mdi": "1.2.3",
         "@iconify-json/pajamas": "1.2.15",
-        "@iconify-json/simple-icons": "1.2.106",
+        "@iconify-json/simple-icons": "1.2.107",
         "@preline/collapse": "5.1.0",
         "@swup/astro": "1.8.0",
         "@tailwindcss/vite": "4.3.5",
@@ -441,7 +441,7 @@
 
     "@iconify-json/pajamas": ["@iconify-json/pajamas@1.2.15", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-utUwcOZLNQQEmyY38lBw2VzAKIHg6sI+PuY42o73P67iEou2eafuZ4UQxHvRdcqf8h7sPm0JlsX2cWm/JkT06Q=="],
 
-    "@iconify-json/simple-icons": ["@iconify-json/simple-icons@1.2.106", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-vN9TaRtJC/tF+reZQplrgRjHn3M88End8R0+vX6Oe+eY9j+MkM+PZoLKOe/F3azT3F4mMeYZUCcMzIC66uSrSA=="],
+    "@iconify-json/simple-icons": ["@iconify-json/simple-icons@1.2.107", "", { "dependencies": { "@iconify/types": "*" } }, "sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA=="],
 
     "@iconify/tools": ["@iconify/tools@5.0.14", "", { "dependencies": { "@cyberalien/svg-utils": "^1.2.19", "@iconify/types": "^2.0.0", "@iconify/utils": "^3.1.4", "fflate": "^0.8.3", "modern-tar": "^0.8.4", "pathe": "^2.0.3", "svgo": "^4.1.0" } }, "sha512-wJ4ZE3/HZh2iBqLwG+8FOMHe7CMJAJqwSXZSpPwMdj1gZM3Z4t2hbQMVw4Vm45oQ985qn0g89PUIcDEdKTheBA=="],
 
