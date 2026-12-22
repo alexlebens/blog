@@ -1,7 +1,7 @@
 [tools]
+arbitre = "3.1.0"
 bats = "1.14.0"
 bun = "1.5.0"
-arbitre = "3.1.0"
 lychee = "0.24.2"
 node = "26.15.1"
 shellcheck = "0.12.0"
@@ -55,7 +55,7 @@ description = "Scan repository filesystem with Trivy for security vulnerabilitie
 run = ".mise/tasks/check/trivy"
 
 [tasks."check:workflows"]
-description = "Validate Gitea Actions workflow YAML files with jactionlint"
+description = "Validate Gitea Actions workflow YAML files with arbitre"
 run = ".mise/tasks/check/workflows"
 
 [tasks."check:all"]
