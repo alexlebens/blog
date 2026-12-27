@@ -1,3 +1,21 @@
+# [3.60.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.59.3...3.60.0) (2026-12-27)
+
+### Bug Fixes
+
+* **deps:** override domutils to 4.1.2 ([d273b0a](https://gitea.alexlebens.dev/alexlebens/blog/commit/d273b0ae7dcb87c4109f0de6adfb938c26b91610))
+* **deps:** remove stale @emnapi/runtime override ([d8ccd70](https://gitea.alexlebens.dev/alexlebens/blog/commit/d8ccd70d8643520484639765cc8e8bccc5582d27))
+* **deps:** update astro monorepo ([3b0edc2](https://gitea.alexlebens.dev/alexlebens/blog/commit/3b0edc2de6f1f6aa4027512afeaa4e4ec39e8b75))
+* **deps:** update dependency @iconify-json/lucide to v1.2.169 ([254e676](https://gitea.alexlebens.dev/alexlebens/blog/commit/254e676572aabcb41997d3a75dbb7994a40d1632))
+* **deps:** update dependency markdown-it to v15.2.0 ([549a4c1](https://gitea.alexlebens.dev/alexlebens/blog/commit/549a4c1b09c256fe42dd1eb5890958c7e242fbbb))
+* **deps:** update dependency markdown-it to v15.2.2 ([a3dac35](https://gitea.alexlebens.dev/alexlebens/blog/commit/a3dac35a15f37c7dfef05cad4e6e2d33a3e03b6c))
+* **deps:** update dependency shiki to v4.6.2 ([9e521cd](https://gitea.alexlebens.dev/alexlebens/blog/commit/9e521cdc61d8367689f6b9ae016e8f192213de0c))
+* **deps:** update dependency shiki to v4.8.2 ([974c8fb](https://gitea.alexlebens.dev/alexlebens/blog/commit/974c8fb4dc01e88d8f54ab82b84c48ec7258d76a))
+
+### Features
+
+* rebase ([3c66034](https://gitea.alexlebens.dev/alexlebens/blog/commit/3c66034f2e5dcd23d321203070ac820b29d8c7b5))
+* update lock ([3200716](https://gitea.alexlebens.dev/alexlebens/blog/commit/320071628af0d94ad454486428e32489b0bd205c))
+
 ## [3.59.3](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.59.2...3.59.3) (2026-12-20)
 
 ### Bug Fixes
