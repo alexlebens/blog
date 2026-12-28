@@ -7,9 +7,9 @@ concurrency:
 on:
   pull_request:
     paths:
-      - ".mise/**"
-      - "mise.toml"
-      - ".gitea/workflows/test-mise.yaml"
+      - '.mise/**'
+      - 'mise.toml'
+      - '.gitea/workflows/test-mise.yaml'
 
 jobs:
   test-mise:
@@ -38,15 +38,13 @@ jobs:
         uses: niniyas/ntfy-action@28b287a465c540fb48ff37c0b542fa0efd0ec31e # master
         if: failure()
         with:
-          url: "${{ secrets.NTFY_URL }}"
-          topic: "${{ vars.NTFY_TOPIC }}"
-          title: "🚨 Blog - Mise Script Test Failure"
+          url: '${{ secrets.NTFY_URL }}'
+          topic: '${{ vars.NTFY_TOPIC }}'
+          title: '🚨 Blog - Mise Script Test Failure'
           priority: 4
           headers: '{"Authorization": "Bearer ${{ secrets.NTFY_CRED }}"}'
           tags: action,failed
-          details: "BATS tests failed for .mise tasks and libraries in ${{ github.repository }}."
-          icon: "https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png"
-          actions:
-            '[{"action": "view", "label": "View Run", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository
+          details: 'BATS tests failed for .mise tasks and libraries in ${{ github.repository }}.'
+          icon: 'https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitea.png'
+          actions: '[{"action": "view", "label": "View Run", "url": "${{ vars.PUBLIC_URL }}/${{ github.repository
             }}/actions/runs/${{ github.run_id }}", "clear": true}]'
-
