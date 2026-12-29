@@ -19,7 +19,7 @@ MAJOR="${NEW_RELEASE_VERSION%%.*}"
 MAJOR_MINOR="${NEW_RELEASE_VERSION%.*}"
 IMAGE_REPO="${HARBOR_HOST}/images/blog"
 
-buildctl-daemonless.sh build \
+buildctl --addr "${BUILDKIT_HOST:-tcp://buildkitd.gitlab:1234}" build \
   --frontend dockerfile.v0 \
   --local context=. \
   --local dockerfile=. \

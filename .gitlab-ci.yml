@@ -123,10 +123,10 @@ build-and-push:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
   image:
-    name: harbor.alexlebens.dev/proxy-hub.docker/moby/buildkit:rootless
+    name: harbor.alexlebens.dev/proxy-hub.docker/moby/buildkit:v0.35.2
     entrypoint: ['']
   variables:
-    BUILDKITD_FLAGS: '--oci-worker-no-process-sandbox'
+    BUILDKIT_HOST: 'tcp://buildkitd.gitlab:1234'
   script:
     - ./.mise/tasks/ci/build-image
 
