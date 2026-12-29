@@ -25,6 +25,7 @@ log_step "Running Trivy filesystem scan on ${TARGET_DIR}"
 trivy fs "${TARGET_DIR}" \
   --severity "${SEVERITY}" \
   --ignore-unfixed \
+  --skip-dirs "${TARGET_DIR}/.cache" \
   --exit-code "${EXIT_CODE}"
 
 log_success "Trivy security scan passed!"

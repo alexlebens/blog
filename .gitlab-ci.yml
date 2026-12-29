@@ -7,11 +7,24 @@ workflow:
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
 
+variables:
+  MISE_DATA_DIR: '$CI_PROJECT_DIR/.cache/mise'
+  MISE_CACHE_DIR: '$CI_PROJECT_DIR/.cache/mise-cache'
+  BUN_INSTALL_CACHE_DIR: '$CI_PROJECT_DIR/.cache/bun'
+
 stages:
   - test
   - release
   - build
   - renovate
+
+.mise-cache: &mise-cache
+  key:
+    files:
+      - mise.toml
+  paths:
+    - .cache/mise
+    - .cache/mise-cache
 
 .test-rules: &test-rules
   rules:
@@ -30,16 +43,18 @@ test-build:
   stage: test
   <<: *test-rules
   cache:
-    key:
-      files:
-        - bun.lock
-        - astro.config.mjs
-    paths:
-      - .astro
-      - node_modules/.vite
+    - *mise-cache
+    - key:
+        files:
+          - bun.lock
+          - astro.config.mjs
+      paths:
+        - .astro
+        - node_modules/.vite
+        - .cache/bun
   script:
     - mise install
-    - bun install --frozen-lockfile
+    - mise x -- bun install --frozen-lockfile
     - mise run check:format
     - mise run check:astro
     - mise run check:lint
@@ -49,6 +64,8 @@ test-build:
 security-trivy:
   stage: test
   <<: *test-rules
+  cache:
+    - *mise-cache
   script:
     - mise install
     - mise run check:trivy
@@ -68,6 +85,8 @@ test-mise:
         - '.mise/**'
         - 'mise.toml'
         - '.gitlab-ci.yml'
+  cache:
+    - *mise-cache
   before_script:
     - git clone --depth 1 https://github.com/bats-core/bats-support.git .mise/tests/bash/test_helper/bats-support
     - git clone --depth 1 https://github.com/bats-core/bats-assert.git .mise/tests/bash/test_helper/bats-assert
@@ -90,9 +109,11 @@ test-renovate:
         - 'renovate.json'
         - '.pre-commit-config.yaml'
         - '.gitlab-ci.yml'
+  cache:
+    - *mise-cache
   script:
     - mise install
-    - npx -y --package "renovate@45" renovate-config-validator --strict renovate.json
+    - mise x -- npx -y --package "renovate@45" renovate-config-validator --strict renovate.json
 
 semantic-release:
   stage: release
@@ -102,12 +123,14 @@ semantic-release:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  cache:
+    - *mise-cache
   variables:
     GIT_DEPTH: '0'
     GITLAB_URL: 'https://gitlab.alexlebens.dev'
   script:
     - mise install
-    - bun install --frozen-lockfile
+    - mise x -- bun install --frozen-lockfile
     - ./.mise/tasks/ci/release
   artifacts:
     reports:
