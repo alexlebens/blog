@@ -1,3 +1,13 @@
+# [3.61.0](https://gitlab.alexlebens.dev/homelab/blog/compare/3.60.0...3.61.0) (2026-12-29)
+
+### Bug Fixes
+
+* **ci:** clone bats-support and bats-assert in test-mise ([059617a](https://gitlab.alexlebens.dev/homelab/blog/commit/059617a9fbdecd5f85c87548ca1e9299a67e4891))
+
+### Features
+
+* prettier ([d8976c4](https://gitlab.alexlebens.dev/homelab/blog/commit/d8976c4d791dfa316fc24f061e738d755e13694e))
+
 # [3.60.0](https://gitea.alexlebens.dev/alexlebens/blog/compare/3.59.3...3.60.0) (2026-12-27)
 
 ### Bug Fixes
