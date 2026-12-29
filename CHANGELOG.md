@@ -1,3 +1,5 @@
+## [3.61.1](https://gitlab.alexlebens.dev/homelab/blog/compare/3.61.0...3.61.1) (2026-12-29)
+
 # [3.61.0](https://gitlab.alexlebens.dev/homelab/blog/compare/3.60.0...3.61.0) (2026-12-29)
 
 ### Bug Fixes
