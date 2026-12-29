@@ -5,7 +5,7 @@
   "homepage": "https://www.alexlebens.dev",
   "repository": {
     "type": "git",
-    "url": "https://gitlab.alexlebens.dev/home/blog"
+    "url": "https://gitlab.alexlebens.dev/homelab/blog"
   },
   "license": "MIT",
   "scripts": {
