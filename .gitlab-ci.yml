@@ -68,6 +68,9 @@ test-mise:
         - '.mise/**'
         - 'mise.toml'
         - '.gitlab-ci.yml'
+  before_script:
+    - git clone --depth 1 https://github.com/bats-core/bats-support.git .mise/tests/bash/test_helper/bats-support
+    - git clone --depth 1 https://github.com/bats-core/bats-assert.git .mise/tests/bash/test_helper/bats-assert
   script:
     - mise install
     - mise run test
