@@ -8,16 +8,6 @@ repos:
       - id: check-json
   - repo: local
     hooks:
-      - id: arbitre
-        name: arbitre
-        entry: mise exec -- arbitre --profile correctness
-        language: system
-        files: ^\.gitea/workflows/.*\.ya?ml$
-        args:
-          - --config-file
-          - .github/actionlint.yaml
-          - --ignore
-          - 'undefined variable "gitea"'
       - id: prettier
         name: prettier
         entry: mise exec -- bun run prettier --write --ignore-unknown --ignore-path .prettierignore

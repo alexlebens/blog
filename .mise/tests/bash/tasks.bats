@@ -36,14 +36,3 @@ setup() {
   assert_failure
   assert_output --partial "does not exist"
 }
-
-# -----------------------------------------------------------------------------
-# check:workflows
-# -----------------------------------------------------------------------------
-
-@test "check:workflows: --help prints usage" {
-  run "${PROJECT_ROOT}/.mise/tasks/check/workflows" --help
-  assert_success
-  assert_output --partial "Usage: mise run check:workflows"
-}
-

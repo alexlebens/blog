@@ -1,5 +1,4 @@
 [tools]
-arbitre = "3.1.0"
 bats = "1.14.0"
 bun = "1.5.0"
 lychee = "0.24.2"
@@ -54,13 +53,9 @@ run = ".mise/tasks/check/links"
 description = "Scan repository filesystem with Trivy for security vulnerabilities"
 run = ".mise/tasks/check/trivy"
 
-[tasks."check:workflows"]
-description = "Validate Gitea Actions workflow YAML files with arbitre"
-run = ".mise/tasks/check/workflows"
-
 [tasks."check:all"]
-description = "Run full validation suite (format, lint, astro typecheck, build, links, workflows, trivy)"
-depends = ["check:format", "check:lint", "check:astro", "build", "check:links", "check:workflows", "check:trivy"]
+description = "Run full validation suite (format, lint, astro typecheck, build, links, trivy)"
+depends = ["check:format", "check:lint", "check:astro", "build", "check:links", "check:trivy"]
 
 # -- Testing
 [tasks.test]

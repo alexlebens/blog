@@ -1,0 +1,276 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+stages:
+  - test
+  - release
+  - build
+  - renovate
+
+.ntfy-helper: &ntfy-helper |
+  notify_ntfy() {
+    local title="$1"
+    local priority="$2"
+    local tags="$3"
+    local message="$4"
+    if [ -z "${NTFY_URL:-}" ] || [ -z "${NTFY_TOPIC:-}" ]; then
+      return 0
+    fi
+    curl -fsS \
+      -H "Authorization: Bearer ${NTFY_CRED:-}" \
+      -H "Title: ${title}" \
+      -H "Priority: ${priority}" \
+      -H "Tags: ${tags}" \
+      -H "Icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitlab.png" \
+      -H "Actions: view, Open GitLab, ${CI_PIPELINE_URL}, clear=true" \
+      -d "${message}" \
+      "${NTFY_URL%/}/${NTFY_TOPIC}" || true
+  }
+
+.test-rules: &test-rules
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "renovate"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        compare_to: 'refs/heads/main'
+        paths:
+          - '**/*'
+
+test-build:
+  stage: test
+  <<: *test-rules
+  cache:
+    key:
+      files:
+        - bun.lock
+        - astro.config.mjs
+    paths:
+      - .astro
+      - node_modules/.vite
+  script:
+    - mise install
+    - bun install --frozen-lockfile
+    - mise run check:format
+    - mise run check:astro
+    - mise run check:lint
+    - mise run build
+    - mise run check:links
+  after_script:
+    - *ntfy-helper
+    - |
+      if [ "${CI_JOB_STATUS}" = "failed" ]; then
+        notify_ntfy "Build Failure - Blog" "4" "action,failed" "Build has failed for ${CI_PROJECT_PATH} on ${CI_COMMIT_REF_NAME}."
+      fi
+
+security-trivy:
+  stage: test
+  <<: *test-rules
+  script:
+    - mise install
+    - mise run check:trivy
+  after_script:
+    - *ntfy-helper
+    - |
+      if [ "${CI_JOB_STATUS}" = "failed" ]; then
+        notify_ntfy "Security Failure - Blog" "4" "action,failed" "Security scan failed for ${CI_PROJECT_PATH} on ${CI_COMMIT_REF_NAME}."
+      fi
+
+test-mise:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - '.mise/**'
+        - 'mise.toml'
+        - '.gitlab-ci.yml'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - '.mise/**'
+        - 'mise.toml'
+        - '.gitlab-ci.yml'
+  script:
+    - mise install
+    - mise run test
+  after_script:
+    - *ntfy-helper
+    - |
+      if [ "${CI_JOB_STATUS}" = "failed" ]; then
+        notify_ntfy "Blog - Mise Script Test Failure" "4" "action,failed" "BATS tests failed for .mise tasks and libraries in ${CI_PROJECT_PATH}."
+      fi
+
+test-renovate:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      changes:
+        - 'renovate.json'
+        - '.pre-commit-config.yaml'
+        - '.gitlab-ci.yml'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - 'renovate.json'
+        - '.pre-commit-config.yaml'
+        - '.gitlab-ci.yml'
+  script:
+    - mise install
+    - npx -y --package "renovate@45" renovate-config-validator --strict renovate.json
+  after_script:
+    - *ntfy-helper
+    - |
+      if [ "${CI_JOB_STATUS}" = "failed" ]; then
+        notify_ntfy "Renovate Config Validation Failure - Blog" "4" "action,failed" "renovate-config-validator failed for renovate.json."
+      fi
+
+semantic-release:
+  stage: release
+  needs:
+    - test-build
+    - security-trivy
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  variables:
+    GIT_DEPTH: '0'
+    GITLAB_URL: 'https://gitlab.alexlebens.dev'
+  script:
+    - mise install
+    - bun install --frozen-lockfile
+    - git config user.name "GitLab Release Bot"
+    - git config user.email "release-bot@alexlebens.dev"
+    - git remote set-url origin "http://oauth2:${GITLAB_TOKEN}@gitlab-webservice-default.gitlab:8181/${CI_PROJECT_PATH}.git"
+    - git checkout -B "${CI_COMMIT_REF_NAME}" "${CI_COMMIT_SHA}"
+    - BEFORE_VERSION="$(bun -e "console.log(require('./package.json').version)")"
+    - bun run semantic-release
+    - AFTER_VERSION="$(bun -e "console.log(require('./package.json').version)")"
+    - |
+      if [ "${BEFORE_VERSION}" != "${AFTER_VERSION}" ]; then
+        echo "NEW_RELEASE_PUBLISHED=true" > release.env
+        echo "NEW_RELEASE_VERSION=${AFTER_VERSION}" >> release.env
+      else
+        echo "NEW_RELEASE_PUBLISHED=false" > release.env
+        echo "NEW_RELEASE_VERSION=" >> release.env
+      fi
+    - cat release.env
+  artifacts:
+    reports:
+      dotenv: release.env
+    expire_in: 1 hour
+  after_script:
+    - *ntfy-helper
+    - |
+      if [ "${CI_JOB_STATUS}" = "failed" ]; then
+        notify_ntfy "Semantic Release Failure - Blog" "4" "action,failed" "Semantic Release has failed for ${CI_PROJECT_PATH} on branch ${CI_COMMIT_REF_NAME}."
+      elif [ -f release.env ] && grep -q '^NEW_RELEASE_PUBLISHED=false$' release.env; then
+        notify_ntfy "Release Skipped - Blog" "4" "action,skipped" "Semantic Release evaluated ${CI_PROJECT_PATH} but no new version was required."
+      fi
+
+build-and-push:
+  stage: build
+  needs:
+    - job: semantic-release
+      artifacts: true
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "release" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $RUN_RELEASE == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  image:
+    name: harbor.alexlebens.dev/proxy-hub.docker/moby/buildkit:rootless
+    entrypoint: ['']
+  variables:
+    BUILDKITD_FLAGS: '--oci-worker-no-process-sandbox'
+  before_script:
+    - |
+      if [ "${NEW_RELEASE_PUBLISHED:-false}" != "true" ]; then
+        echo "No new release published; skipping image build."
+        exit 0
+      fi
+      mkdir -p "${HOME}/.docker"
+      DH_REG="${DH_REGISTRY:-dhi.io}"
+      HARBOR_AUTH="$(printf '%s:%s' "${HARBOR_USERNAME}" "${HARBOR_PASSWORD}" | base64 | tr -d '\n')"
+      DH_AUTH="$(printf '%s:%s' "${DH_USERNAME}" "${DH_TOKEN}" | base64 | tr -d '\n')"
+      printf '{"auths":{"%s":{"auth":"%s"},"%s":{"auth":"%s"}}}\n' \
+        "${HARBOR_HOST}" "${HARBOR_AUTH}" \
+        "${DH_REG}" "${DH_AUTH}" > "${HOME}/.docker/config.json"
+  script:
+    - |
+      if [ "${NEW_RELEASE_PUBLISHED:-false}" != "true" ]; then
+        echo "No new release published; skipping image build."
+        exit 0
+      fi
+      MAJOR="${NEW_RELEASE_VERSION%%.*}"
+      MAJOR_MINOR="${NEW_RELEASE_VERSION%.*}"
+      IMAGE_REPO="${HARBOR_HOST}/images/blog"
+      buildctl-daemonless.sh build \
+        --frontend dockerfile.v0 \
+        --local context=. \
+        --local dockerfile=. \
+        --opt platform=linux/amd64 \
+        --opt "build-arg:APP_VERSION=${NEW_RELEASE_VERSION}" \
+        --opt "build-arg:COMMIT_SHA=${CI_COMMIT_SHA}" \
+        --opt "build-arg:IS_RELEASE=true" \
+        --import-cache "type=registry,ref=${IMAGE_REPO}:buildcache" \
+        --export-cache "type=registry,ref=${IMAGE_REPO}:buildcache,mode=max" \
+        --output "type=image,\"name=${IMAGE_REPO}:${NEW_RELEASE_VERSION},${IMAGE_REPO}:${MAJOR_MINOR},${IMAGE_REPO}:${MAJOR},${IMAGE_REPO}:latest,${IMAGE_REPO}:${CI_COMMIT_REF_SLUG},${IMAGE_REPO}:${CI_COMMIT_SHA}\",push=true"
+  after_script:
+    - |
+      if [ "${NEW_RELEASE_PUBLISHED:-false}" != "true" ]; then
+        exit 0
+      fi
+      if [ -z "${NTFY_URL:-}" ] || [ -z "${NTFY_TOPIC:-}" ]; then
+        exit 0
+      fi
+      if command -v curl >/dev/null 2>&1; then
+        if [ "${CI_JOB_STATUS}" = "success" ]; then
+          curl -fsS \
+            -H "Authorization: Bearer ${NTFY_CRED:-}" \
+            -H "Title: Release Success - Blog" \
+            -H "Priority: 3" \
+            -H "Tags: action,successfully,completed" \
+            -H "Icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitlab.png" \
+            -d "Image for Blog (${NEW_RELEASE_VERSION}) has been released to Harbor!" \
+            "${NTFY_URL%/}/${NTFY_TOPIC}" || true
+        else
+          curl -fsS \
+            -H "Authorization: Bearer ${NTFY_CRED:-}" \
+            -H "Title: Release Failure - Blog" \
+            -H "Priority: 4" \
+            -H "Tags: action,failed" \
+            -H "Icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/gitlab.png" \
+            -H "Actions: view, Open GitLab, ${CI_PIPELINE_URL}, clear=true" \
+            -d "Image for Blog has failed to be released." \
+            "${NTFY_URL%/}/${NTFY_TOPIC}" || true
+        fi
+      fi
+
+renovate:
+  stage: renovate
+  resource_group: renovate
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "renovate"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+  image:
+    name: ghcr.io/renovatebot/renovate:45
+    entrypoint: ['']
+  variables:
+    RENOVATE_PLATFORM: 'gitlab'
+    RENOVATE_ENDPOINT: 'http://gitlab-webservice-default.gitlab:8181/api/v4'
+    RENOVATE_REPOSITORIES: '${CI_PROJECT_PATH}'
+    RENOVATE_GIT_AUTHOR: 'Renovate Bot <renovate-bot@alexlebens.dev>'
+    RENOVATE_INTERNAL_HOST_ACCESS: 'allow'
+    RENOVATE_REGISTRY_ALIASES: '{"dhi.io": "dhi.io"}'
+    RENOVATE_HOST_RULES: '[{"matchHost":"dhi.io","hostType":"docker","username":"${RENOVATE_DHI_USER}","password":"${RENOVATE_DHI_TOKEN}"}]'
+  script:
+    - renovate
